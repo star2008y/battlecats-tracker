@@ -5,6 +5,7 @@ PONOS 與 battlecatsstats 都沒有 CORS，瀏覽器不能直接抓，
 所以由 GitHub Actions 每 5 分鐘跑這支，網頁只讀 data.json。
 """
 import concurrent.futures
+import html as html_mod
 import json
 import os
 import re
@@ -370,6 +371,69 @@ def fetch_bcs(prev):
     return names, snapshots, diffs
 
 
+BCS_STAGE_PREFIX = {"zero": "ND", "colosseum": "SR", "gauntlet": "A",
+                    "event": "S", "tower": "V", "collab": "C",
+                    "collab-gauntlet": "CA", "legend": "N",
+                    "true-legend": "NA", "labyrinth": "B"}
+
+
+def fetch_bcs_updates(versions):
+    """Battle Cats Stats 版本更新頁（公開版本資訊，自己抓）：
+    /updates/16-1 這類頁面列該版新貓/三階/四階/本能/超本能/新敵人/新關卡。
+    回 {version: {"jp_only": bool, cat: [{num, name, ...}]}}。失敗回 {}，
+    之後仍靠快照 diff 累積，不拿舊資料冒充。"""
+    wanted = {"16.0"}
+    for region in ("jp", "tw"):
+        cur = short_version((versions.get(region) or {}).get("version"))
+        if cur and version_key(cur) >= (16, 0):
+            wanted.add(cur)
+    # 16.0 到現行版之間的小版本也抓（JP 通常領先）
+    top = max((version_key(v) for v in wanted), default=(16, 0))
+    for minor in range(0, top[1] + 1):
+        wanted.add(f"16.{minor}")
+    out = {}
+    section_cat = {"New Units": "units", "New True Form": "form3",
+                   "New Ultra Form": "form4", "New Talents": "talents",
+                   "New Ultra Talents": "ultraTalents",
+                   "New Enemies": "enemies", "New Stages": "stages"}
+    for version in sorted(wanted, key=version_key):
+        try:
+            page = get_html("https://battlecatsstats.com/updates/"
+                            + version.replace(".", "-"))
+        except Exception:
+            continue
+        entry = {"jp_only": "Japanese version only" in page}
+        cat = None
+        for m in re.finditer(
+                r'<h2[^>]*>(.*?)</h2>|href="(/unit/(\d+)/(\d+)|/enemy/(\d+)|/stage/([a-z-]+)/(\d+)(?:/\d+)?)"[^>]*>(.*?)</a>',
+                page, re.S):
+            if m.group(1) is not None:
+                cat = section_cat.get(strip_tags(m.group(1)))
+                continue
+            if not cat:
+                continue
+            name = html_mod.unescape(strip_tags(m.group(8) or ""))
+            # 強化類連結文字後面接數值變化，只留名字
+            name = re.split(r" HP | Damage | DPS ", name)[0].strip()
+            if m.group(3):
+                item = {"num": int(m.group(3)), "name": name,
+                        "form": int(m.group(4))}
+            elif m.group(5):
+                item = {"num": int(m.group(5)), "name": name}
+            else:
+                prefix = BCS_STAGE_PREFIX.get(m.group(6))
+                if not prefix:
+                    continue
+                item = {"key": prefix, "num": int(m.group(7)), "name": name}
+            bucket = entry.setdefault(cat, [])
+            if not any(x["num"] == item["num"] and x.get("key") == item.get("key")
+                       for x in bucket):
+                bucket.append(item)
+        if any(k in entry for k in section_cat.values()):
+            out[version] = entry
+    return out
+
+
 def fetch_versions(prev):
     """遊戲版本：App Store 官方查詢（日版/台版分開）。失敗沿用舊值。"""
     versions = dict((prev or {}).get("versions", {}))
@@ -436,10 +500,12 @@ def version_key(v):
         return (0,)
 
 
-def build_log(prev, items, fresh, versions, enemy_names, unit_diffs, now):
-    """版本 Log：地區 -> 版本（16.0 起）-> {stages, enemies, abilities}。
-    新發現歸到當時版本累積保存；第一次建立時把目前最新關卡/敵人/能力
-    歸到現行版本標「基準」，16.0 區只放能確認的，確認不到誠實留空。"""
+def build_log(prev, items, fresh, versions, enemy_names, unit_diffs, now,
+              unit_snapshots=None, bcs_updates=None):
+    """版本 Log：地區 -> 版本（16.0 起）-> 十區。
+    版本新增以 Battle Cats Stats 版本更新頁＋PONOS 探測編號尾段推導，
+    能確認才列；「各類型最新一張」不是該版新增，不再這樣歸類。
+    之後的新發現與快照 diff 歸到當時版本累積保存。"""
     log = (prev or {}).get("log") or {}
     for region in ("jp", "tw"):
         log.setdefault(region, [])
@@ -483,41 +549,127 @@ def build_log(prev, items, fresh, versions, enemy_names, unit_diffs, now):
                 "url": f["url"], "detail": f.get("detail"),
                 "baseline": baseline, "foundAt": now}
 
-    first = not (prev or {}).get("log")
-    if first:
-        for region in ("jp", "tw"):
-            cur = short_version((versions.get(region) or {}).get("version")) or "16.0"
-            sec = section(region, cur)
-            # 最新關卡頁（每種前綴最新一張）當基準
-            for prefix, _name in STAGE_PREFIXES:
-                item = by_region_key.get((region, prefix))
-                if item and item.get("current") and item.get("detail"):
-                    sec["stages"].append(stage_entry(
-                        {"key": prefix, "name": item["name"],
-                         "num": item["current"], "url": item["url"],
-                         "detail": item["detail"]}, baseline=True))
-            # 最新能力當基準
-            ab_item = by_region_key.get((region, "zukan_icon"))
-            if ab_item and ab_item.get("current"):
-                sec["abilities"].append(
-                    ability_entry(ab_item, ab_item["current"], baseline=True))
-            # 16.0 區先建好（從 16.0 開始記）
-            section(region, "16.0")
-        # 最新敵人歸日版現行版本基準（敵人 icon 日台共用）
-        jp_cur = short_version((versions.get("jp") or {}).get("version")) or "16.1"
-        en_item = by_region_key.get(("jp", "enemy_icon"))
-        if en_item and en_item.get("current"):
-            section("jp", jp_cur)["enemies"].append(
-                enemy_entry("jp", en_item["current"], baseline=True))
-        # 能確認屬於 16.0 的：台版 16.0 圖鑑已有能力 51，
-        # 代表日版 16.0 時也已有，歸日版 16.0 基準
-        jp_ab = by_region_key.get(("jp", "zukan_icon"))
-        tw_ab = by_region_key.get(("tw", "zukan_icon"))
-        if jp_ab and tw_ab and tw_ab.get("current"):
-            n = tw_ab["current"]
-            if n < (jp_ab.get("current") or 0):
-                section("jp", "16.0")["abilities"].append(
-                    ability_entry(jp_ab, n, baseline=True))
+    # 清掉舊版錯誤歸類：baseline 關卡是「各類型最新一張」，不是該版新增
+    for region in ("jp", "tw"):
+        for sec in log[region]:
+            sec["stages"] = [x for x in sec["stages"] if not x.get("baseline")]
+            for cat in ("enemies", "abilities", "gachaImages"):
+                for x in sec[cat]:
+                    if x.get("baseline"):
+                        x["baseline"] = False
+                        x.setdefault("source", "PONOS 官網探測")
+
+    snapshots = unit_snapshots or {}
+
+    def unit_ok(region, cat, item):
+        snap = (snapshots.get(region) or {}).get(str(item["num"]))
+        if not snap:
+            return False
+        if cat == "form3":
+            return 2 in snap.get("forms", [])
+        if cat == "form4":
+            return 3 in snap.get("forms", [])
+        if cat == "talents":
+            return bool(snap.get("talents"))
+        if cat == "ultraTalents":
+            return bool(snap.get("ultra"))
+        return True
+
+    def merge(region, version, cat, entry):
+        sec = section(region, version)
+        key = (entry.get("key"), entry["num"])
+        for i, x in enumerate(sec[cat]):
+            if (x.get("key"), x["num"]) == key:
+                # 補齊名稱/細節，保留原 foundAt
+                for k, v in entry.items():
+                    if v and not x.get(k):
+                        x[k] = v
+                x["baseline"] = False
+                return
+        sec[cat].append(entry)
+
+    # Battle Cats Stats 版本頁推導的真正版本新增（每次抓取冪等合併）
+    for version, upd in sorted((bcs_updates or {}).items(),
+                               key=lambda kv: version_key(kv[0])):
+        regions = ["jp"] if upd.get("jp_only") else ["jp", "tw"]
+        for region in regions:
+            cur = short_version((versions.get(region) or {}).get("version"))
+            if cur and version_key(version) > version_key(cur):
+                continue  # 該地區還沒到這個版本
+            section(region, version)
+            for cat in ("units", "form3", "form4", "talents", "ultraTalents"):
+                for item in upd.get(cat, []):
+                    if unit_ok(region, cat, item):
+                        snap = snapshots[region][str(item["num"])]
+                        merge(region, version, cat, {
+                            "num": item["num"],
+                            "name": snap.get("name") or item["name"],
+                            "baseline": False, "foundAt": now,
+                            "source": "Battle Cats Stats 版本頁"})
+            for item in upd.get("enemies", []):
+                names = enemy_names.get(region) or {}
+                if region == "tw" and str(item["num"]) not in names:
+                    continue
+                e = enemy_entry(region, item["num"])
+                e["name"] = e["name"] or item["name"]
+                e["source"] = "Battle Cats Stats 版本頁＋PONOS 敵人圖"
+                merge(region, version, "enemies", e)
+            for item in upd.get("stages", []):
+                seg = "tw/" if region == "tw" else ""
+                url = f"{PONOS}stage/{seg}{item['key']}{item['num']:03d}.html"
+                detail = parse_stage_page(url)
+                if region == "tw" and not detail:
+                    continue  # 台版還沒上這張圖
+                name = dict(STAGE_PREFIXES).get(item["key"], item["key"])
+                merge(region, version, "stages", {
+                    "key": item["key"], "name": name, "num": item["num"],
+                    "url": url, "detail": detail, "baseline": False,
+                    "foundAt": now,
+                    "source": "Battle Cats Stats 版本頁＋PONOS 關卡頁"})
+
+    # 編號尾段推導：版本頁沒列、但編號落在兩版之間的（能確認範圍才列）
+    # JP 16.0：15.7 新貓到 878、16.1 新貓從 889 起，中間 879-888 為 16.0 新增
+    jp_snap = snapshots.get("jp") or {}
+    for num in range(879, 889):
+        if str(num) in jp_snap:
+            merge("jp", "16.0", "units", {
+                "num": num, "name": jp_snap[str(num)].get("name"),
+                "baseline": False, "foundAt": now,
+                "source": "編號尾段推導（15.7 後、16.1 前）"})
+    # 敵人尾段：16.0 新敵人到 799（看守系列＋14周年蛋糕），
+    # 16.1 從 800 起；803 圖已上官網但名稱資料還沒跟上
+    for region in ("jp", "tw"):
+        names = enemy_names.get(region) or {}
+        for num in range(793, 800):
+            if str(num) in names:
+                e = enemy_entry(region, num)
+                e["source"] = "編號尾段推導（16.1 新敵人 800 之前）"
+                merge(region, "16.0", "enemies", e)
+    # 台版 16.0：Eternis 的靈魂 888 與本體 887 同版進台版快照
+    tw_snap = snapshots.get("tw") or {}
+    if "888" in tw_snap:
+        merge("tw", "16.0", "units", {
+            "num": 888, "name": tw_snap["888"].get("name"),
+            "baseline": False, "foundAt": now,
+            "source": "台版快照尾段（與 887 同版）"})
+    en_item = by_region_key.get(("jp", "enemy_icon"))
+    if en_item and (en_item.get("current") or 0) >= 803:
+        e = enemy_entry("jp", 803)
+        e["source"] = "PONOS 敵人圖已上線，名稱待資料更新"
+        merge("jp", "16.1", "enemies", e)
+    # 能力：PONOS 圖鑑現行最新能力歸現行版本，台版 16.0 已有 51
+    for region in ("jp", "tw"):
+        cur = short_version((versions.get(region) or {}).get("version")) or "16.0"
+        ab_item = by_region_key.get((region, "zukan_icon"))
+        if ab_item and ab_item.get("current"):
+            a = ability_entry(ab_item, ab_item["current"])
+            a["source"] = "PONOS 圖鑑"
+            merge(region, cur, "abilities", a)
+    jp_ab = by_region_key.get(("jp", "zukan_icon"))
+    if jp_ab:
+        a = ability_entry(jp_ab, 51)
+        a["source"] = "PONOS 圖鑑（台版 16.0 已實裝）"
+        merge("jp", "16.0", "abilities", a)
 
     # 新發現歸到當時版本（去重）
     for f in fresh:
@@ -546,8 +698,17 @@ def build_log(prev, items, fresh, versions, enemy_names, unit_diffs, now):
         cur = short_version((versions.get(region) or {}).get("version")) or "16.0"
         item = by_region_key.get((region, "intro_chara"))
         sec = section(region, cur)
-        if item and item.get("current") and not sec["gachaImages"]:
-            sec["gachaImages"].append(gacha_entry(region, item["current"], baseline=True))
+        if (item and item.get("current") and not sec["gachaImages"]
+                and item["current"] in {u["num"] for u in sec["units"]}):
+            g = gacha_entry(region, item["current"])
+            g["note"] = "官網新角禮包圖；遊戲內轉蛋橫幅只在程式資料裡，公開來源抓不到"
+            sec["gachaImages"].append(g)
+        # 禮包圖編號對不上該版新貓的（舊版禮包）不留在這個版本
+        unit_nums = {u["num"] for u in sec["units"]}
+        sec["gachaImages"] = [g for g in sec["gachaImages"]
+                              if g["num"] in unit_nums]
+        for g in sec["gachaImages"]:
+            g.setdefault("note", "官網新角禮包圖；遊戲內轉蛋橫幅只在程式資料裡，公開來源抓不到")
 
     # 貓咪快照 diff 歸到當時版本（去重）
     for region in ("jp", "tw"):
@@ -615,7 +776,13 @@ def main():
                                                                    {"gachas": [], "stages": []})
 
     # 版本 Log：地區 -> 版本（16.0 起）-> 關卡/敵人/能力，累積不覆蓋
-    log = build_log(prev, items, fresh, versions, enemy_names, unit_diffs, now)
+    bcs_updates = fetch_bcs_updates(versions)
+    log = build_log(prev, items, fresh, versions, enemy_names, unit_diffs, now,
+                    unit_snapshots=unit_snapshots, bcs_updates=bcs_updates)
+    for region, secs in log.items():
+        for sec in secs:
+            for st in sec["stages"]:
+                attach_enemy_names(st.get("detail"), region, enemy_names)
     for item in items:
         item.pop("abilities", None)  # 全表不存進 data.json，Log 裡已有名稱
 

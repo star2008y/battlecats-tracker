@@ -229,12 +229,12 @@ function catHtml(region, key, label, items){
       ${st.detail ? stageDetailHtml(st.detail, region) : ""}</div>`).join("");
   else if (key === "gachaImages") body = items.map(g => `<div style="margin:10px 0">
       <a href="${esc(g.page)}" target="_blank" rel="noopener"><img class="gacha-img" loading="lazy" src="${esc(g.url)}" alt="" onerror="this.style.opacity=.2"></a>
-      <div class="meta">新角禮包 #${g.num}${g.baseline ? "・基準" : "・NEW"}</div></div>`).join("");
+      <div class="meta">新角禮包 #${g.num}${g.note ? "・" + esc(g.note) : ""}</div></div>`).join("");
   else body = `<div class="icon-row">${items.map(x => `<div class="icon-item">
       ${x.url ? `<img loading="lazy" src="${esc(x.url)}" alt="" onerror="this.style.opacity=.2">` : ""}
       <div><strong>${esc(x.name || ("#" + x.num))}</strong>${x.baseline ? '<span class="badge">基準</span>' : '<span class="badge new">NEW</span>'}
       <div class="meta">${key === "enemies" ? "敵人 #" + x.num : key === "abilities" ? esc(x.desc || "") :
-        "#" + x.num + (x.changes ? "・" + esc(x.changes.join("、")) : "")}</div></div></div>`).join("")}</div>`;
+        "#" + x.num + (x.changes ? "・" + esc(x.changes.join("、")) : "") + (x.source ? "・" + esc(x.source) : "")}</div></div></div>`).join("")}</div>`;
   return `<h3>${label}</h3>${body}`;
 }
 function renderVerLog(){

@@ -14,7 +14,7 @@ Muse 小程序「貓戰活動追蹤」：狀態看板、全部/台版/日版篩�
 - `data.json`：抓回來的資料與貓咪快照，由排程自動更新，不要手改
 - `scripts/fetch.py`：探 PONOS 官網新頁面/敵人 icon/能力 icon/新角禮包圖、
   解析關卡內容、抓 App Store 版本號、抓 Battle Cats Stats 資料檔
-  （敵人名稱＋貓咪數值快照比對出新增貓咪/三階/四階/本能/超本能/數值調整），
+  （敵人名稱＋貓咪數值快照比對、版本更新頁推導各版新增貓咪/三階/四階/本能/超本能/敵人/關卡），
   新發現歸到當時版本累積保存
 - `.github/workflows/update.yml`：GitHub Actions 每 5 分鐘自動跑 fetch 並 commit
 
