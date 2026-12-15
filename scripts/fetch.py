@@ -22,13 +22,17 @@ PONOS = "https://ponosgames.com/information/appli/battlecats/"
 STAGE_PREFIXES = [
     ("S", "活動關卡"),
     ("C", "合作關卡"),
+    ("CA", "合作強襲"),
     ("A", "強襲關卡"),
     ("V", "貓咪塔"),
     ("NA", "真・傳奇關卡"),
     ("ND", "零傳奇關卡"),
     ("N", "傳奇關卡"),
     ("B", "地底迷宮"),
-    ("CA", "合作強襲"),
+    ("H", "發掘地圖"),
+    ("SR", "異次元競技場"),
+    ("PR", "積分規則"),
+    ("Q", "超獸"),
 ]
 
 # 編號有跳號的項目，從基準往前探測的範圍
@@ -111,9 +115,11 @@ def parse_stage_page(url):
 
 def find_max_sequential(url_of, lo=1):
     """編號連續的項目：從 lo 指數探測＋二分，找最大存在的編號。回 (max, ok)。"""
-    if head_status(url_of(lo)) != 200:
+    status = head_status(url_of(lo))
+    if status != 200:
         if lo == 1:
-            return None, False
+            # 403/404 = 這類頁面還沒上傳（如台版積分規則），不是抓取失敗
+            return (0, True) if status in (403, 404) else (None, False)
         return find_max_sequential(url_of, 1)  # 基準失效，從頭找
     step = 1
     while head_status(url_of(lo + step)) == 200:
@@ -165,13 +171,24 @@ def build_watchers(prev):
                        f"{PONOS}purchase/{seg}android/intro_chara{n}.html")(seg),
             "baseline": prev_max.get((region, "intro_chara")) or (890 if region == "jp" else 866),
         })
-    # 敵人 icon（日台共用同一目錄）
-    watchers.append({
-        "region": "jp", "regionLabel": "日版", "key": "enemy_icon",
-        "name": "新敵人", "mode": "scan", "image": True,
-        "url_of": lambda n: f"{PONOS}stage/img/enemy/enemy_icon_{n}.png",
-        "baseline": prev_max.get(("jp", "enemy_icon")) or 803,
-    })
+        # 敵人 icon（台版有自己的目錄，編號落後日版）
+        watchers.append({
+            "region": region, "regionLabel": label, "key": "enemy_icon",
+            "name": "新敵人", "mode": "scan", "image": True,
+            "url_of": (lambda seg: lambda n:
+                       f"{PONOS}stage/{seg}img/enemy/enemy_icon_{n}.png")(seg),
+            "baseline": prev_max.get((region, "enemy_icon")) or (803 if region == "jp" else 793),
+        })
+        # 頁面型監測（幫助選單／貓咪圖鑑）：只看還抓不抓得到
+        for key, name, path in [
+                ("help", "幫助選單", f"help/{seg}index.html"),
+                ("zukan_page", "貓咪圖鑑", f"zukan/{seg}index.html")]:
+            watchers.append({
+                "region": region, "regionLabel": label, "key": key,
+                "name": name, "mode": "page",
+                "url_of": (lambda path: lambda n: PONOS + path)(path),
+                "baseline": None,
+            })
     # 效果能力 icon：日版 zukan/img/、台版共用 ../img/（同一目錄），
     # 但台版圖鑑頁只列到台版已實裝的，用圖鑑頁解析判斷各地區最新能力
     for region, label, base in [("jp", "日版", 52), ("tw", "台版", 51)]:
@@ -208,6 +225,8 @@ def check_watcher(w):
         current, ok = find_max_sequential(url_of, lo=w["baseline"] or 1)
         if ok and w["baseline"] and current > w["baseline"]:
             new_found = list(range(w["baseline"] + 1, current + 1))
+    elif w["mode"] == "page":
+        current, ok = None, head_status(url_of(0)) == 200
     elif w["mode"] == "ability":
         abilities = fetch_abilities(w["region"])
         ok = bool(abilities)
@@ -221,7 +240,7 @@ def check_watcher(w):
         "region": w["region"], "regionLabel": w["regionLabel"],
         "key": w["key"], "name": w["name"],
         "current": current, "next": (current + 1) if current else None,
-        "url": url_of(current) if current else None,
+        "url": url_of(current) if current else (url_of(0) if w["mode"] == "page" else None),
         "ok": ok, "image": bool(w.get("image")),
         # 最新一頁的關卡內容直接解析好，網頁不用點去看空白頁
         "detail": parse_stage_page(url_of(current)) if (is_stage and current) else None,
@@ -238,23 +257,93 @@ def check_watcher(w):
     return item, finds
 
 
-def fetch_enemy_names(prev):
-    """敵人名稱：PONOS 圖鑑只有貓咪角色、沒有敵人名稱，改從
-    Battle Cats Stats 敵人資料檔抓（編號=enemy_icon 編號）。
-    資產檔名帶 hash，每次從頁面 JS 重新探測。失敗沿用舊對照。"""
+def fetch_bcs_bundle():
+    """Battle Cats Stats 資產檔名帶 hash，每次從頁面 JS 重新探測。"""
+    html = get_html("https://battlecatsstats.com/jp/enemies")
+    bundle = ""
+    for u in sorted(set(re.findall(r'/assets/[A-Za-z0-9_-]+\.js', html))):
+        try:
+            bundle += get_html("https://battlecatsstats.com" + u)
+        except Exception:
+            pass
+    for u in sorted(set(re.findall(r'\./(fetchIndexes-[A-Za-z0-9_-]+\.js)', bundle))):
+        bundle += get_html("https://battlecatsstats.com/assets/" + u)
+    return bundle
+
+
+STAT_FIELDS = [("hp", "HP"), ("attackPower", "攻擊力"), ("attackRange", "射程"),
+               ("cost", "生產成本"), ("rechargeTime", "再生產"), ("speed", "移動速度")]
+
+
+def unit_snapshot(rows):
+    """把 units 資料檔壓成快照：{unitId: {name, forms, talents, ultra, stats}}。
+    formNumber 2=三階、3=四階；talents/ultraTalents 在 unit 欄位裡。"""
+    snap = {}
+    for r in rows:
+        uid = str(int(r["unitId"]))
+        e = snap.setdefault(uid, {"name": r.get("displayName"), "forms": [],
+                                  "talents": [], "ultra": [], "stats": {}})
+        form = r["formNumber"]
+        if form not in e["forms"]:
+            e["forms"].append(form)
+        e["forms"].sort()
+        if form == max(e["forms"]):
+            e["name"] = r.get("displayName") or e["name"]
+        u = r.get("unit") or {}
+        for t in u.get("talents") or []:
+            if t.get("abilityId") not in e["talents"]:
+                e["talents"].append(t.get("abilityId"))
+        for t in u.get("ultraTalents") or []:
+            if t.get("abilityId") not in e["ultra"]:
+                e["ultra"].append(t.get("abilityId"))
+        e["stats"][str(form)] = [u.get(f) for f, _ in STAT_FIELDS]
+    return snap
+
+
+def diff_units(prev_snap, snap):
+    """比對上次快照，回 {units, form3, form4, talents, ultraTalents, statChanges}。
+    第一次（無快照）只建基準、不報新增，避免把既有內容冒充新發現。"""
+    out = {"units": [], "form3": [], "form4": [], "talents": [],
+           "ultraTalents": [], "statChanges": []}
+    if not prev_snap:
+        return out
+    for uid in sorted(snap, key=int):
+        e = snap[uid]
+        old = prev_snap.get(uid)
+        entry = {"num": int(uid), "name": e["name"]}
+        if old is None:
+            out["units"].append(entry)
+            continue
+        if 2 in e["forms"] and 2 not in old["forms"]:
+            out["form3"].append(entry)
+        if 3 in e["forms"] and 3 not in old["forms"]:
+            out["form4"].append(entry)
+        if e["talents"] and not old["talents"]:
+            out["talents"].append(entry)
+        if e["ultra"] and not old["ultra"]:
+            out["ultraTalents"].append(entry)
+        changes = []
+        for form, vals in e["stats"].items():
+            old_vals = old["stats"].get(form)
+            if not old_vals:
+                continue
+            for (field, label), nv, ov in zip(STAT_FIELDS, vals, old_vals):
+                if nv != ov:
+                    changes.append(f"{int(form)+1}階{label} {ov}→{nv}")
+        if changes:
+            out["statChanges"].append(dict(entry, changes=changes))
+    return out
+
+
+def fetch_bcs(prev):
+    """敵人名稱＋貓咪快照：PONOS 圖鑑沒有敵人名稱、也沒有完整貓咪數值，
+    改從 Battle Cats Stats 資料檔抓（遊戲伺服器下發資料整理版）。
+    失敗沿用舊對照/舊快照，diff 為空。回 (enemy_names, snapshots, diffs)。"""
     names = {r: dict((prev or {}).get("enemyNames", {}).get(r, {})) for r in ("jp", "tw")}
+    snapshots = {r: (prev or {}).get("unitSnapshot", {}).get(r) for r in ("jp", "tw")}
+    diffs = {r: diff_units(None, {}) for r in ("jp", "tw")}
     try:
-        html = get_html("https://battlecatsstats.com/jp/enemies")
-        js_urls = sorted(set(re.findall(r'/assets/[A-Za-z0-9_-]+\.js', html)))
-        bundle = ""
-        for u in js_urls:
-            try:
-                bundle += get_html("https://battlecatsstats.com" + u)
-            except Exception:
-                pass
-        # loader 只 import fetchIndexes，再往下一層
-        for u in sorted(set(re.findall(r'\./(fetchIndexes-[A-Za-z0-9_-]+\.js)', bundle))):
-            bundle += get_html("https://battlecatsstats.com/assets/" + u)
+        bundle = fetch_bcs_bundle()
         var_file = dict(re.findall(r'([a-z])=`(/assets/enemies-[A-Za-z0-9_-]+\.json)`', bundle))
         region_var = {}
         for region, var in re.findall(r'"\.\./\.\./data/(jp|tw)/enemies\.json":([a-z])', bundle):
@@ -267,9 +356,18 @@ def fetch_enemy_names(prev):
             got = {str(int(r["enemyId"])): r["name"] for r in rows if r.get("name")}
             if got:
                 names[region] = got
+        # units 檔：{en:`/assets/units-*.json`,jp:...,tw:...}
+        m = re.search(r'\{en:`(/assets/units-[A-Za-z0-9_-]+\.json)`,jp:`(/assets/units-[A-Za-z0-9_-]+\.json)`,kr:`/assets/units-[A-Za-z0-9_-]+\.json`,tw:`(/assets/units-[A-Za-z0-9_-]+\.json)`\}', bundle)
+        if m:
+            for region, path in [("jp", m.group(2)), ("tw", m.group(3))]:
+                rows = get_json("https://battlecatsstats.com" + path)
+                snap = unit_snapshot(rows)
+                if snap:
+                    diffs[region] = diff_units(snapshots[region], snap)
+                    snapshots[region] = snap
     except Exception:
         pass
-    return names
+    return names, snapshots, diffs
 
 
 def fetch_versions(prev):
@@ -338,7 +436,7 @@ def version_key(v):
         return (0,)
 
 
-def build_log(prev, items, fresh, versions, enemy_names, now):
+def build_log(prev, items, fresh, versions, enemy_names, unit_diffs, now):
     """版本 Log：地區 -> 版本（16.0 起）-> {stages, enemies, abilities}。
     新發現歸到當時版本累積保存；第一次建立時把目前最新關卡/敵人/能力
     歸到現行版本標「基準」，16.0 區只放能確認的，確認不到誠實留空。"""
@@ -346,12 +444,19 @@ def build_log(prev, items, fresh, versions, enemy_names, now):
     for region in ("jp", "tw"):
         log.setdefault(region, [])
     by_region_key = {(i["region"], i["key"]): i for i in items}
+    for region in ("jp", "tw"):
+        for sec in log[region]:
+            for k in ("units", "form3", "form4", "talents", "ultraTalents",
+                      "statChanges", "gachaImages"):
+                sec.setdefault(k, [])
 
     def section(region, version):
         for s in log[region]:
             if s["version"] == version:
                 return s
-        s = {"version": version, "stages": [], "enemies": [], "abilities": []}
+        s = {"version": version, "stages": [], "enemies": [], "abilities": [],
+             "units": [], "form3": [], "form4": [], "talents": [],
+             "ultraTalents": [], "statChanges": [], "gachaImages": []}
         log[region].append(s)
         return s
 
@@ -366,6 +471,12 @@ def build_log(prev, items, fresh, versions, enemy_names, now):
         return {"num": num, "name": ab.get("name"), "desc": ab.get("desc"),
                 "url": f"{PONOS}zukan/img/zukan_icon{num:02d}.png",
                 "baseline": baseline, "foundAt": now}
+
+    def gacha_entry(region, num, baseline=False):
+        suffix = "_tw" if region == "tw" else ""
+        return {"num": num, "baseline": baseline, "foundAt": now,
+                "url": f"{PONOS}purchase/img/ticket/img_intro_chara{num}{suffix}.png",
+                "page": f"{PONOS}purchase/{'tw/' if region == 'tw' else ''}android/intro_chara{num}.html"}
 
     def stage_entry(f, baseline=False):
         return {"key": f["key"], "name": f["name"], "num": f["num"],
@@ -422,10 +533,32 @@ def build_log(prev, items, fresh, versions, enemy_names, now):
         elif f["key"] == "enemy_icon":
             if not any(e["num"] == f["num"] for e in sec["enemies"]):
                 sec["enemies"].insert(0, enemy_entry(region, f["num"]))
+        elif f["key"] == "intro_chara":
+            if not any(g["num"] == f["num"] for g in sec["gachaImages"]):
+                sec["gachaImages"].insert(0, gacha_entry(region, f["num"]))
         elif f["key"] == "zukan_icon":
             item = by_region_key.get((region, "zukan_icon"), {})
             if not any(a["num"] == f["num"] for a in sec["abilities"]):
                 sec["abilities"].insert(0, ability_entry(item, f["num"]))
+
+    # 轉蛋圖基準：最新一張新角禮包圖（之後新圖由 fresh 進來）
+    for region in ("jp", "tw"):
+        cur = short_version((versions.get(region) or {}).get("version")) or "16.0"
+        item = by_region_key.get((region, "intro_chara"))
+        sec = section(region, cur)
+        if item and item.get("current") and not sec["gachaImages"]:
+            sec["gachaImages"].append(gacha_entry(region, item["current"], baseline=True))
+
+    # 貓咪快照 diff 歸到當時版本（去重）
+    for region in ("jp", "tw"):
+        cur = short_version((versions.get(region) or {}).get("version")) or "16.0"
+        if version_key(cur) < (16, 0):
+            continue
+        sec = section(region, cur)
+        for cat, entries in (unit_diffs.get(region) or {}).items():
+            for e in entries:
+                if not any(x["num"] == e["num"] for x in sec[cat]):
+                    sec[cat].insert(0, dict(e, baseline=False, foundAt=now))
 
     # 只留 16.0 起，版本由新到舊
     for region in ("jp", "tw"):
@@ -459,11 +592,12 @@ def main():
     # 新發現：舊紀錄保留（最多 200 筆），新的加在前面並標時間
     old_finds = (prev or {}).get("finds", [])
     seen = {(f["region"], f["key"], f["num"]) for f in old_finds}
-    fresh = [dict(f, foundAt=now) for f in finds
+    fresh = [dict(f, foundAt=now, kind="new",
+                  title=(f.get("detail") or {}).get("mapName")) for f in finds
              if (f["region"], f["key"], f["num"]) not in seen]
     all_finds = (fresh + old_finds)[:200]
 
-    enemy_names = fetch_enemy_names(prev)
+    enemy_names, unit_snapshots, unit_diffs = fetch_bcs(prev)
     versions = fetch_versions(prev)
     for item in items:
         attach_enemy_names(item.get("detail"), item["region"], enemy_names)
@@ -481,7 +615,7 @@ def main():
                                                                    {"gachas": [], "stages": []})
 
     # 版本 Log：地區 -> 版本（16.0 起）-> 關卡/敵人/能力，累積不覆蓋
-    log = build_log(prev, items, fresh, versions, enemy_names, now)
+    log = build_log(prev, items, fresh, versions, enemy_names, unit_diffs, now)
     for item in items:
         item.pop("abilities", None)  # 全表不存進 data.json，Log 裡已有名稱
 
@@ -489,6 +623,7 @@ def main():
         "updatedAt": now,
         "versions": versions,
         "enemyNames": enemy_names,
+        "unitSnapshot": unit_snapshots,
         "watchers": items,
         "finds": all_finds,
         "log": log,
