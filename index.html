@@ -3,323 +3,182 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>貓戰活動追蹤｜貓咪大戰爭</title>
-<meta name="description" content="貓咪大戰爭台版／日版活動追蹤：PONOS 官網新頁面、轉蛋與活動關卡排程。">
+<meta name="description" content="貓咪大戰爭台版／日版更新紀錄：依版本分區的新關卡、新敵人、新能力，自己抓 PONOS 官網資料。">
 <link rel="stylesheet" href="https://ui.master.co/base.css">
 <link rel="stylesheet" href="https://ui.master.co/standalone.css">
 <style>
-:root{color-scheme:light dark;--accent:#4c8dff;--bg:light-dark(#fff,#111113);--surface:light-dark(#fff,#17171a);--surface2:light-dark(#f4f4f5,#1e1e22);--text:light-dark(#18181b,#f4f4f5);--muted:light-dark(#63636b,#a3a3ad);--border:light-dark(#e4e4e7,#29292f)}
+:root{color-scheme:light dark;--accent:#2f6fb2;--bg:light-dark(#f4f6fa,#10141c);--surface:light-dark(#fff,#1a2130);--surface2:light-dark(#e8edf5,#232d42);--text:light-dark(#18202e,#e8edf6);--muted:light-dark(#5b6a80,#93a3ba);--border:light-dark(#d5dde9,#2e3a52)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif;line-height:1.75;background:var(--bg);color:var(--text)}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-html,body,.drawer{scrollbar-width:none;-ms-overflow-style:none}
-html::-webkit-scrollbar,body::-webkit-scrollbar,.drawer::-webkit-scrollbar{display:none;width:0;height:0}
-header.site{position:sticky;top:0;z-index:20;height:64px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
-.bar{height:64px;padding:0 16px;display:flex;align-items:center;gap:12px}
-.brand{font-weight:800;font-size:1.15rem;color:var(--text);white-space:nowrap}
-.brand:hover{text-decoration:none}
-.burger{flex:0 0 auto;width:42px;height:42px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:var(--surface);border:1px solid var(--border);border-radius:11px;cursor:pointer;padding:0}
-.burger span{display:block;width:19px;height:2px;border-radius:2px;background:var(--text)}
-.top-search{flex:1;max-width:520px;margin:0 auto;position:relative}
-.top-search input{width:100%;height:40px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);padding:0 14px 0 36px;font-size:.95rem;outline:none}
-.top-search input:focus{border-color:var(--accent)}
-.top-search::before{content:"⌕";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:1.1rem}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
-.overlay.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;left:0;bottom:0;width:min(300px,86vw);background:var(--bg);border-right:1px solid var(--border);z-index:50;transform:translateX(-105%);transition:transform .22s ease;overflow-y:auto;padding:20px 22px 36px}
-.drawer.open{transform:translateX(0)}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.drawer-head strong{font-size:1.35rem;font-weight:800}
-.drawer-close{width:38px;height:38px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);cursor:pointer}
-.drawer h3{margin:22px 0 6px;font-size:.85rem;font-weight:800;color:var(--muted);letter-spacing:.06em}
-.drawer a{display:block;color:var(--text);font-size:.92rem;padding:7px 10px;margin-left:8px;border-left:1px solid var(--border);border-radius:0 9px 9px 0}
-.drawer a:hover{background:var(--surface2);text-decoration:none}
-.drawer a.active{color:var(--accent);border-left-color:var(--accent);font-weight:700}
-main{max-width:860px;margin:0 auto;padding:28px 20px 70px}
-h1{font-size:2rem;margin:0 0 6px;line-height:1.3}
-h2{font-size:1.35rem;margin:40px 0 8px;scroll-margin-top:80px}
-h2:first-of-type{margin-top:26px}
-.muted{color:var(--muted)}
-.meta{color:var(--muted);font-size:.92rem}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 4px}
-.seg{display:inline-flex;border:1px solid var(--border);border-radius:999px;overflow:hidden}
-.seg button{border:0;background:var(--surface);color:var(--muted);padding:8px 20px;font-size:.95rem;cursor:pointer;font-weight:600}
-.seg button.active{background:var(--accent);color:#fff}
-ul.doc{list-style:none;margin:10px 0;padding:0}
-ul.doc li{padding:9px 2px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-ul.doc li .grow{flex:1;min-width:200px}
-ul.doc .when{color:var(--muted);font-size:.88rem;white-space:nowrap}
-code{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:.86rem}
-.badge{vertical-align:middle}
-.enemy-icon{width:44px;height:44px;object-fit:contain;vertical-align:middle}
-.enemy{display:inline-flex;flex-direction:column;align-items:center;width:76px;margin:2px;text-align:center;vertical-align:top}
-.enemy small{font-size:.72rem;color:var(--muted);line-height:1.35;word-break:break-word}
-.ver-grid{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.ver-grid .btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-details.log{border-bottom:1px solid var(--border);padding:10px 2px}
-details.log summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-details.log summary .grow{flex:1}
-.empty{color:var(--muted);padding:14px 2px}
-footer{max-width:860px;margin:0 auto;padding:0 20px 44px;font-size:.88rem;color:var(--muted)}
-@media(min-width:1024px){
-  .burger,.drawer-close,.overlay{display:none!important}
-  .drawer{transform:none;width:300px}
-  main,footer{margin-left:300px;max-width:920px}
-  .bar{padding:0 28px}
-}
-@media(max-width:560px){h1{font-size:1.6rem}.brand{font-size:1rem}main{padding-top:20px}}
+html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 48px}
+header.site{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.bar{max-width:980px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.15rem;white-space:nowrap}
+.bar .sp{flex:1}
+.search{flex:1 1 160px;max-width:320px;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-size:.95rem}
+h1{font-size:1.5rem;margin:22px 0 4px}
+.sub{color:var(--muted);margin:0 0 14px;font-size:.92rem}
+.tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.tab{padding:7px 20px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:700;cursor:pointer;font-size:.95rem}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.region-head{background:var(--accent);color:#fff;border-radius:12px 12px 0 0;padding:10px 16px;font-weight:800;display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.region-body{border:1px solid var(--border);border-top:none;border-radius:0 0 12px 12px;background:var(--surface);padding:14px}
+.ver-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ver-btn{padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:1rem;font-weight:700;cursor:pointer;text-align:left}
+.ver-btn small{display:block;font-weight:400;color:var(--muted);font-size:.8rem;margin-top:2px}
+.ver-btn.active{border-color:var(--accent);outline:2px solid var(--accent)}
+.ver-detail{margin-top:16px}
+.ver-detail h3{margin:18px 0 8px;font-size:1.05rem}
+.map{border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--bg)}
+.map>summary{cursor:pointer;font-weight:700}
+.badge{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--surface2);border:1px solid var(--border);font-size:.75rem;color:var(--muted);vertical-align:2px;margin-left:6px}
+.badge.new{background:var(--accent);color:#fff;border-color:var(--accent)}
+.stage{border-top:1px dashed var(--border);padding:10px 0 4px}
+.stage:first-of-type{border-top:none}
+.stage-name{font-weight:700}
+.meta{color:var(--muted);font-size:.88rem}
+.enemies{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
+.enemy{width:76px;text-align:center;font-size:.72rem;color:var(--muted);word-break:break-word}
+.enemy img{width:52px;height:52px;object-fit:contain;background:var(--surface);border:1px solid var(--border);border-radius:10px}
+.icon-row{display:flex;flex-wrap:wrap;gap:12px}
+.icon-item{display:flex;gap:10px;align-items:center;border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--bg);max-width:100%}
+.icon-item img{width:52px;height:52px;object-fit:contain}
+.icon-item .desc{color:var(--muted);font-size:.85rem}
+.empty{color:var(--muted);padding:8px 0}
+footer{color:var(--muted);font-size:.85rem;margin-top:30px;border-top:1px solid var(--border);padding-top:14px}
+.err{background:light-dark(#fdecec,#3a1d1d);border:1px solid light-dark(#f2b8b8,#6e3434);border-radius:12px;padding:10px 14px;margin:12px 0}
+@media(max-width:560px){.ver-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}.enemy{width:64px}}
 </style>
 </head>
 <body>
-<header class="site">
-  <div class="bar">
-    <button class="burger" id="burger" aria-label="開啟選單"><span></span><span></span><span></span></button>
-    <a class="brand" href="#top">貓戰活動追蹤</a>
-    <div class="top-search"><input id="search" type="search" placeholder="搜尋活動、轉蛋、編號…" aria-label="搜尋"></div>
-    <button class="btn btn-sm" id="refresh">重新整理</button>
-  </div>
-</header>
-<div class="overlay" id="overlay"></div>
-<nav class="drawer" id="drawer" aria-label="目錄">
-  <div class="drawer-head"><strong>貓戰活動追蹤</strong><button class="drawer-close" id="drawerClose" aria-label="關閉選單">✕</button></div>
-  <h3>總覽</h3>
-  <a href="#log">更新紀錄 Log</a>
-  <a href="#finds">最新發現</a>
-  <a href="#gacha">轉蛋排程</a>
-  <a href="#stages">活動關卡排程</a>
-  <h3>監測</h3>
-  <a href="#watchers">監測項目</a>
-  <a href="#about">說明</a>
-</nav>
-<main id="top">
-  <h1>貓咪大戰爭活動追蹤</h1>
-  <p class="muted">直接抓 PONOS 官網預先上傳的活動頁面編號，加上遊戲下發的轉蛋與活動排程，台版、日版分開看。官方還沒發文的活動，這裡可能先看到。</p>
-  <div class="toolbar">
-    <div class="seg" role="tablist" aria-label="版本切換">
-      <button id="tabTw" class="active">台版</button>
-      <button id="tabJp">日版</button>
-    </div>
-    <span class="meta" id="updatedAt">載入中…</span>
-  </div>
+<header class="site"><div class="bar">
+  <span class="brand">🐱 貓戰活動追蹤</span>
+  <span class="sp"></span>
+  <input class="search" id="search" type="search" placeholder="搜尋關卡／敵人／能力">
+  <button class="btn" id="refreshBtn" type="button">重新整理</button>
+</div></header>
+
+<main class="wrap">
+  <h1>更新紀錄 Log</h1>
+  <p class="sub" id="status">載入中…</p>
   <div id="errors"></div>
-
-  <h2 id="log">更新紀錄 Log</h2>
-  <p class="meta">每次抓取有新東西就獨立一筆，台版／日版分開，依當時遊戲版本歸類。點版本按鈕只看該版本，點一筆展開內容。</p>
-  <div class="toolbar">
-    <div class="seg" role="tablist" aria-label="Log 地區">
-      <button id="logAll" class="active">ALL</button>
-      <button id="logJp">JA 日版</button>
-      <button id="logTw">TW 台版</button>
-    </div>
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-region="all" type="button">ALL</button>
+    <button class="tab" data-region="jp" type="button">JA</button>
+    <button class="tab" data-region="tw" type="button">TW</button>
   </div>
-  <div class="ver-grid" id="verGrid"></div>
-  <div id="logList"></div>
-
-  <h2 id="finds">最新發現</h2>
-  <p class="meta">PONOS 官網新上傳的頁面或圖示，出現就會記在這裡。</p>
-  <ul class="doc" id="findList"></ul>
-
-  <h2 id="gacha">轉蛋排程</h2>
-  <p class="meta">遊戲已下發的轉蛋期間，含即將開始的。</p>
-  <ul class="doc" id="gachaList"></ul>
-
-  <h2 id="stages">活動關卡排程</h2>
-  <p class="meta">遊戲已下發的活動關卡期間；部分地圖只有代碼、沒有名稱。</p>
-  <ul class="doc" id="stageList"></ul>
-
-  <h2 id="watchers">監測項目</h2>
-  <p class="meta">每項目前的最大編號，下一號一上傳就會被發現。</p>
-  <ul class="doc" id="watcherList"></ul>
-
-  <h2 id="about">說明</h2>
-  <ul class="doc">
-    <li><span class="grow">資料由 GitHub Actions 每 5 分鐘自動抓取更新（GitHub 排程最快就是 5 分鐘）。</span></li>
-    <li><span class="grow">PONOS 官網頁面是官方預先上傳的，編號出現不代表活動已開始，開始時間看排程。</span></li>
-    <li><span class="grow">轉蛋與活動排程整理自遊戲下發資料，只涵蓋已下發的期間。</span></li>
-    <li><span class="grow">貓戰沒有兌換碼：序號系統自 5.6.0 版已廢止，網路上的兌換碼站不要信。</span></li>
-  </ul>
+  <div id="log"></div>
+  <footer>
+    資料自己抓：PONOS 官網新頁面探測＋關卡頁解析（關卡內容在官網被隱藏、要在遊戲內才顯示，這裡直接抽出來）、官方圖鑑能力、App Store 版本號；敵人名稱對照 Battle Cats Stats（英文名，太新的敵人還沒名稱只顯示編號）。
+    從 v16.0 開始記錄；標「基準」的是開始記錄時已存在的最新內容，之後抓到的新關卡／新敵人／新能力會歸到當時版本。
+    每 5 分鐘自動更新一次（GitHub Actions）。
+  </footer>
 </main>
-<footer>非官方網站，與 PONOS 無關。資料來源：PONOS 官網、Battle Cats Stats、App Store（版本號）。敵人名稱為英文名（官方圖鑑沒有敵人名稱）。</footer>
 
 <script>
-"use strict";
-let DATA = null;
-let region = "tw";
-let logRegion = "all";
-let logVersion = null;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let DATA = null, regionFilter = "all", query = "";
+const openVer = {};
 
-function fmtDate(d, t) {
-  const s = String(d);
-  const date = s.slice(0,4) + "/" + s.slice(4,6) + "/" + s.slice(6,8);
-  const time = t ? " " + String(Math.floor(t/100)).padStart(2,"0") + ":" + String(t%100).padStart(2,"0") : "";
-  return date + time;
+function enemyHtml(e){
+  return `<div class="enemy"><img loading="lazy" src="${esc(e.url)}" alt="" onerror="this.style.opacity=.25"><div>${esc(e.name || ("#" + e.num))}</div><div>#${e.num}</div></div>`;
 }
-function fmtTime(iso) {
-  const d = new Date(iso);
-  return isNaN(d) ? iso : d.toLocaleString("zh-TW", {timeZone:"Asia/Taipei", hour12:false});
+function stageMapHtml(st){
+  const d = st.detail || {};
+  const stages = (d.stages || []).map(s => `
+    <div class="stage">
+      <div class="stage-name">${esc(s.name)}</div>
+      <div class="meta">${s.energy ? "統率力 " + esc(s.energy) : ""}${s.difficulty ? "・難度 " + esc(s.difficulty) : ""}${s.drop ? "・掉落：" + esc(s.drop) : ""}</div>
+      ${s.enemies && s.enemies.length ? `<div class="meta">出現敵人</div><div class="enemies">${s.enemies.map(enemyHtml).join("")}</div>` : ""}
+    </div>`).join("");
+  return `<details class="map">
+    <summary>${esc(d.mapName || st.name)} <span class="badge">${esc(st.key)}${st.num}</span>${st.baseline ? '<span class="badge">基準</span>' : '<span class="badge new">NEW</span>'} <span class="meta">${esc(d.total || "")}</span></summary>
+    ${stages || '<div class="empty">這頁沒有解析到關卡內容</div>'}
+    <div class="meta"><a href="${esc(st.url)}" target="_blank" rel="noopener">官方關卡頁</a>（瀏覽器開是空白，要在遊戲內看）</div>
+  </details>`;
 }
-const ENEMY_ICON = n => "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_" + n + ".png";
-function detailHtml(d) {
-  if (!d) return "";
-  const head = (d.mapName ? "<strong>" + esc(d.mapName) + "</strong>" : "") +
-    (d.total ? ' <span class="when">' + esc(d.total) + "</span>" : "");
-  const rows = (d.stages || []).map(s =>
-    "<li><span class=\"grow\">" + esc(s.name) +
-    (s.energy ? ' <code>統率力 ' + esc(s.energy) + "</code>" : "") +
-    (s.difficulty ? ' <code>' + esc(s.difficulty) + "</code>" : "") +
-    (s.drop ? '<br><span class="when">掉落：' + esc(s.drop) + "</span>" : "") +
-    (s.enemies && s.enemies.length
-      ? '<br>' + s.enemies.map(e => {
-          const num = (e && typeof e === "object") ? e.num : e;
-          const name = (e && typeof e === "object" && e.name) ? e.name : "";
-          return '<span class="enemy"><img class="enemy-icon" loading="lazy" src="' + ENEMY_ICON(num) +
-            '" alt="' + esc(name || ("敵人 " + num)) + '" onerror="this.onerror=null;this.src=\'https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_' + num + '.png\';this.onerror=function(){this.style.display=\'none\'}">' +
-            "<small>" + esc(name) + (name ? "<br>" : "") + "#" + num + "</small></span>";
-        }).join("")
-      : "") +
-    "</span></li>").join("");
-  return '<details style="flex-basis:100%"><summary>' + head + "（點開看關卡內容）</summary>" +
-    '<ul class="doc">' + rows + "</ul></details>";
+function matchQ(text){ return !query || String(text).toLowerCase().includes(query); }
+function verCounts(s){ return `關卡 ${s.stages.length}・敵人 ${s.enemies.length}・能力 ${s.abilities.length}`; }
+function verDetailHtml(region, s){
+  const stages = s.stages.filter(st => matchQ(JSON.stringify(st)));
+  const enemies = s.enemies.filter(e => matchQ((e.name || "") + " " + e.num));
+  const abilities = s.abilities.filter(a => matchQ((a.name || "") + " " + (a.desc || "") + " " + a.num));
+  let h = "";
+  h += `<h3>新關卡</h3>` + (stages.length ? stages.map(stageMapHtml).join("") : '<div class="empty">這個版本還沒有記錄到新關卡</div>');
+  h += `<h3>新敵人</h3>` + (enemies.length
+    ? `<div class="icon-row">${enemies.map(e => `<div class="icon-item"><img loading="lazy" src="${esc(e.url)}" alt="" onerror="this.style.opacity=.25"><div><strong>${esc(e.name || ("#" + e.num))}</strong>${e.baseline ? '<span class="badge">基準</span>' : '<span class="badge new">NEW</span>'}<div class="desc">敵人 #${e.num}</div></div></div>`).join("")}</div>`
+    : '<div class="empty">這個版本還沒有記錄到新敵人</div>');
+  h += `<h3>新能力</h3>` + (abilities.length
+    ? `<div class="icon-row">${abilities.map(a => `<div class="icon-item"><img loading="lazy" src="${esc(a.url)}" alt="" onerror="this.style.opacity=.25"><div><strong>${esc(a.name || ("能力 " + a.num))}</strong>${a.baseline ? '<span class="badge">基準</span>' : '<span class="badge new">NEW</span>'}<div class="desc">${esc(a.desc || "")}</div></div></div>`).join("")}</div>`
+    : '<div class="empty">這個版本還沒有記錄到新能力</div>');
+  return h;
 }
-function query() { return $("search").value.trim().toLowerCase(); }
-function match(text) { const q = query(); return !q || text.toLowerCase().includes(q); }
-
-function renderLog() {
-  const updates = (DATA.updates || []).filter(u => logRegion === "all" || u.region === logRegion);
-  const versions = [...new Set(updates.map(u => u.region + "|" + (u.version || "未知版本")))];
-  $("verGrid").innerHTML = versions.map(v => {
-    const [r, ver] = v.split("|");
-    const label = (r === "jp" ? "JA " : "TW ") + "v" + ver;
-    return '<button class="btn btn-sm' + (logVersion === v ? " active" : "") +
-      '" data-ver="' + esc(v) + '">' + esc(label) + "</button>";
-  }).join("");
-  $("verGrid").querySelectorAll("button").forEach(b => b.onclick = () => {
-    logVersion = (logVersion === b.dataset.ver) ? null : b.dataset.ver;
-    renderLog();
-  });
-  const shown = updates.filter(u => !logVersion || (u.region + "|" + (u.version || "未知版本")) === logVersion);
-  $("logList").innerHTML = shown.length ? shown.map(u => {
-    const parts = [];
-    if (u.versionChanged) parts.push("版本更新到 v" + u.version);
-    if (u.baseline) parts.push("開始追蹤（基準）");
-    if (u.finds && u.finds.length) parts.push("新發現 " + u.finds.length + " 筆");
-    if (u.newGachas && u.newGachas.length) parts.push("新轉蛋 " + u.newGachas.length + " 檔");
-    if (u.newStageCount) parts.push("新活動排程 " + u.newStageCount + " 筆");
-    const body =
-      (u.finds || []).map(f =>
-        '<li><span class="grow"><span class="badge badge-success">NEW</span> ' + esc(f.name) +
-        " <code>" + esc(f.key) + f.num + "</code>" +
-        (f.detail && f.detail.mapName ? " " + esc(f.detail.mapName) : "") +
-        ' <a href="' + esc(f.url) + '" target="_blank" rel="noopener">原始頁</a></span>' +
-        detailHtml(f.detail) + "</li>").join("") +
-      (u.newGachas || []).map(t => '<li><span class="grow">轉蛋：' + esc(t) + "</span></li>").join("") +
-      (u.newStageCount ? '<li><span class="grow">新增活動關卡排程 ' + u.newStageCount + ' 筆，見下方排程區。</span></li>' : "");
-    return '<details class="log"><summary><span class="badge ' + (u.region === "jp" ? "badge-info" : "badge-warning") + '">' +
-      esc(u.regionLabel) + '</span><span class="grow"><strong>v' + esc(u.version || "未知") + "</strong> " +
-      esc(parts.join("、") || "更新") + '</span><span class="when">' + esc(fmtTime(u.at)) + "</span></summary>" +
-      '<ul class="doc">' + (body || '<li class="empty">這筆沒有明細。</li>') + "</ul></details>";
-  }).join("") : '<p class="empty">還沒有更新紀錄。</p>';
-}
-function setLogRegion(r) {
-  logRegion = r; logVersion = null;
-  $("logAll").classList.toggle("active", r === "all");
-  $("logJp").classList.toggle("active", r === "jp");
-  $("logTw").classList.toggle("active", r === "tw");
-  renderLog();
-}
-
-function render() {
+function render(){
   if (!DATA) return;
-  $("updatedAt").textContent = "最後更新：" + fmtTime(DATA.updatedAt) + "（台北時間）";
-  renderLog();
-  $("errors").innerHTML = (DATA.errors && DATA.errors.length)
-    ? '<div class="alert alert-warning"><div class="alert-body"><div class="alert-title">部分資料抓取失敗</div><div class="alert-description">' +
-      DATA.errors.map(esc).join("；") + "。顯示的是上次成功的資料。</div></div></div>"
-    : "";
-
-  const finds = (DATA.finds || []).filter(f => f.region === region &&
-    match(f.name + " " + f.key + f.num + " " + (f.title || "")));
-  $("findList").innerHTML = finds.length ? finds.map(f =>
-    "<li>" +
-    (f.image ? '<img class="enemy-icon" src="' + esc(f.url) + '" alt="敵人圖示 ' + f.num + '">' : "") +
-    '<span class="grow"><span class="badge badge-success">NEW</span> ' +
-    esc(f.name) + " <code>" + esc(f.key) + f.num + "</code>" +
-    (f.detail && f.detail.mapName ? " " + esc(f.detail.mapName) : "") +
-    ' <a href="' + esc(f.url) + '" target="_blank" rel="noopener">原始頁</a></span>' +
-    '<span class="when">' + esc(fmtTime(f.foundAt)) + "</span>" + detailHtml(f.detail) + "</li>"
-  ).join("") : '<li class="empty">目前還沒有新發現，監測中。</li>';
-
-  const sched = (DATA.schedule || {})[region] || {gachas:[], stages:[]};
-  const gachas = sched.gachas.filter(g => match(g.text || ""));
-  $("gachaList").innerHTML = gachas.length ? gachas.map(g =>
-    '<li><span class="grow">' + esc(g.text || ("轉蛋 #" + g.setId)) +
-    (g.guaranteed ? ' <span class="badge badge-warning">必中</span>' : "") +
-    (g.stepUp ? ' <span class="badge badge-info">階梯</span>' : "") +
-    '</span><span class="when">' + fmtDate(g.startDate, g.startTime) + " ～ " + fmtDate(g.endDate, g.endTime) + "</span></li>"
-  ).join("") : '<li class="empty">沒有符合的轉蛋排程。</li>';
-
-  const stages = sched.stages.filter(s => match((s.mapIds || []).join(" ")));
-  $("stageList").innerHTML = stages.length ? stages.slice(0, 120).map(s =>
-    '<li><span class="grow">地圖 <code>' + esc((s.mapIds || []).join(", ")) + '</code></span>' +
-    '<span class="when">' + fmtDate(s.startDate, s.startTime) + " ～ " + fmtDate(s.endDate, s.endTime) + "</span></li>"
-  ).join("") + (stages.length > 120 ? '<li class="empty">只顯示前 120 筆，用搜尋找地圖代碼。</li>' : "")
-  : '<li class="empty">沒有符合的活動關卡排程。</li>';
-
-  const watchers = (DATA.watchers || []).filter(w => w.region === region &&
-    match(w.name + " " + w.key + w.current));
-  $("watcherList").innerHTML = watchers.length ? watchers.map(w =>
-    "<li>" +
-    (w.image && w.url ? '<img class="enemy-icon" src="' + esc(w.url) + '" alt="最新敵人圖示">' : "") +
-    '<span class="grow">' + esc(w.name) + " <code>" + esc(w.key) + (w.current ?? "？") + "</code>" +
-    (w.detail && w.detail.mapName ? " " + esc(w.detail.mapName) : "") +
-    (w.url ? ' <a href="' + esc(w.url) + '" target="_blank" rel="noopener">原始頁</a>' : "") +
-    '</span><span class="when">' + (w.ok ? "監測中，下一號 " + esc(w.key) + w.next : "抓取失敗") + "</span>" +
-    detailHtml(w.detail) + "</li>"
-  ).join("") : '<li class="empty">沒有符合的監測項目。</li>';
+  const regions = regionFilter === "all" ? ["jp", "tw"] : [regionFilter];
+  const labels = {jp: "JA VER.（日版）", tw: "TW VER.（台版）"};
+  $("log").innerHTML = regions.map(region => {
+    const secs = (DATA.log || {})[region] || [];
+    const cur = (DATA.versions || {})[region];
+    const btns = secs.map(s => {
+      const key = region + ":" + s.version;
+      const isOpen = openVer[key] ?? (s === secs[0]);
+      return `<button class="ver-btn${isOpen ? " active" : ""}" data-ver="${key}" type="button">v${esc(s.version)}<small>${verCounts(s)}</small></button>`;
+    }).join("");
+    const details = secs.map(s => {
+      const key = region + ":" + s.version;
+      const isOpen = openVer[key] ?? (s === secs[0]);
+      return isOpen ? `<div class="ver-detail"><h3 style="font-size:1.2rem">v${esc(s.version)} 新增內容</h3>${verDetailHtml(region, s)}</div>` : "";
+    }).join("");
+    return `<section>
+      <div class="region-head"><span>${labels[region]}</span><span class="badge">${secs.length}</span></div>
+      <div class="region-body">
+        <div class="meta" style="margin-bottom:10px">目前版本 ${esc(cur ? cur.version : "?")}，從 v16.0 開始記錄</div>
+        <div class="ver-grid">${btns || '<div class="empty">還沒有紀錄</div>'}</div>
+        ${details}
+      </div>
+    </section>`;
+  }).join("");
+  document.querySelectorAll(".ver-btn").forEach(b => b.onclick = () => {
+    const key = b.dataset.ver;
+    const region = key.split(":")[0];
+    const secs = (DATA.log || {})[region] || [];
+    const wasOpen = openVer[key] ?? (secs[0] && key === region + ":" + secs[0].version);
+    secs.forEach(s => openVer[region + ":" + s.version] = false);
+    openVer[key] = !wasOpen;
+    render();
+  });
 }
-
-async function load() {
-  $("updatedAt").textContent = "載入中…";
+async function load(){
+  $("status").textContent = "載入中…";
   try {
-    const r = await fetch("data.json?t=" + Date.now(), {cache:"no-store"});
+    const r = await fetch("data.json?t=" + Date.now(), {cache: "no-store"});
     if (!r.ok) throw new Error("HTTP " + r.status);
     DATA = await r.json();
+    const t = new Date(DATA.updatedAt);
+    $("status").textContent = "最後更新：" + t.toLocaleString("zh-TW", {timeZone: "Asia/Taipei"}) +
+      "（台北時間）・JA v" + ((DATA.versions.jp || {}).version || "?") +
+      "・TW v" + ((DATA.versions.tw || {}).version || "?");
+    $("errors").innerHTML = (DATA.errors || []).length
+      ? `<div class="err">抓取警告：${DATA.errors.map(esc).join("；")}</div>` : "";
     render();
   } catch (e) {
-    $("updatedAt").textContent = "載入 data.json 失敗：" + e.message + "，稍後再重新整理。";
+    $("status").textContent = "資料載入失敗：" + e.message + "，按重新整理再試一次。";
   }
 }
-
-function setRegion(r) {
-  region = r;
-  $("tabTw").classList.toggle("active", r === "tw");
-  $("tabJp").classList.toggle("active", r === "jp");
+$("tabs").addEventListener("click", e => {
+  const b = e.target.closest(".tab"); if (!b) return;
+  regionFilter = b.dataset.region;
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === b));
   render();
-}
-$("tabTw").onclick = () => setRegion("tw");
-$("tabJp").onclick = () => setRegion("jp");
-$("refresh").onclick = load;
-$("logAll").onclick = () => setLogRegion("all");
-$("logJp").onclick = () => setLogRegion("jp");
-$("logTw").onclick = () => setLogRegion("tw");
-$("search").oninput = render;
-
-const drawer = $("drawer"), overlay = $("overlay");
-function closeDrawer(){ drawer.classList.remove("open"); overlay.classList.remove("open"); }
-$("burger").onclick = () => { drawer.classList.add("open"); overlay.classList.add("open"); };
-$("drawerClose").onclick = closeDrawer;
-overlay.onclick = closeDrawer;
-drawer.querySelectorAll("a").forEach(a => a.onclick = () => {
-  drawer.querySelectorAll("a").forEach(x => x.classList.remove("active"));
-  a.classList.add("active");
-  closeDrawer();
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
-
+$("search").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); render(); });
+$("refreshBtn").onclick = load;
 load();
 </script>
 </body>

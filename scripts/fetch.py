@@ -168,21 +168,52 @@ def build_watchers(prev):
     # 敵人 icon（日台共用同一目錄）
     watchers.append({
         "region": "jp", "regionLabel": "日版", "key": "enemy_icon",
-        "name": "敵人圖示", "mode": "scan", "image": True,
+        "name": "新敵人", "mode": "scan", "image": True,
         "url_of": lambda n: f"{PONOS}stage/img/enemy/enemy_icon_{n}.png",
         "baseline": prev_max.get(("jp", "enemy_icon")) or 803,
     })
+    # 效果能力 icon：日版 zukan/img/、台版共用 ../img/（同一目錄），
+    # 但台版圖鑑頁只列到台版已實裝的，用圖鑑頁解析判斷各地區最新能力
+    for region, label, base in [("jp", "日版", 52), ("tw", "台版", 51)]:
+        watchers.append({
+            "region": region, "regionLabel": label, "key": "zukan_icon",
+            "name": "新能力", "mode": "ability", "image": True,
+            "url_of": lambda n: f"{PONOS}zukan/img/zukan_icon{n:02d}.png",
+            "baseline": prev_max.get((region, "zukan_icon")) or base,
+        })
     return watchers
+
+
+def fetch_abilities(region):
+    """從 PONOS 圖鑑頁解析效果能力 {編號: {name, desc}}。失敗回 {}。"""
+    url = f"{PONOS}zukan/{'tw/' if region == 'tw' else ''}index.html"
+    try:
+        html = get_html(url)
+    except Exception:
+        return {}
+    out = {}
+    for num, name, desc in re.findall(
+            r'zukan_icon(\d+)\.png"[^>]*>\s*<span[^>]*>(.*?)</span><br\s*/?>(.*?)</p>',
+            html, re.S):
+        out[int(num)] = {"name": strip_tags(name), "desc": strip_tags(desc)}
+    return out
 
 
 def check_watcher(w):
     url_of = w["url_of"]
     new_found = []
+    abilities = {}
     if w["mode"] == "seq":
         # 有上次基準就從基準開始探，通常只要查下一號
         current, ok = find_max_sequential(url_of, lo=w["baseline"] or 1)
         if ok and w["baseline"] and current > w["baseline"]:
             new_found = list(range(w["baseline"] + 1, current + 1))
+    elif w["mode"] == "ability":
+        abilities = fetch_abilities(w["region"])
+        ok = bool(abilities)
+        current = max(abilities) if abilities else w["baseline"]
+        if ok and current > w["baseline"]:
+            new_found = [n for n in sorted(abilities) if n > w["baseline"]]
     else:
         current, new_found, ok = scan_ahead(url_of, w["baseline"])
     is_stage = w["key"] in {p for p, _ in STAGE_PREFIXES}
@@ -194,12 +225,15 @@ def check_watcher(w):
         "ok": ok, "image": bool(w.get("image")),
         # 最新一頁的關卡內容直接解析好，網頁不用點去看空白頁
         "detail": parse_stage_page(url_of(current)) if (is_stage and current) else None,
+        "ability": abilities.get(current) if abilities else None,
+        "abilities": {str(k): v for k, v in abilities.items()},
     }
     finds = [{
         "region": w["region"], "regionLabel": w["regionLabel"],
         "key": w["key"], "name": w["name"], "num": n,
         "url": url_of(n), "image": bool(w.get("image")),
         "detail": parse_stage_page(url_of(n)) if is_stage else None,
+        "ability": abilities.get(n) if abilities else None,
     } for n in new_found]
     return item, finds
 
@@ -289,6 +323,118 @@ def fetch_schedule(region):
     return {"gachas": gachas, "stages": stages}
 
 
+def short_version(v):
+    """16.1.0 -> 16.1（JDB 式版本分區）。"""
+    if not v:
+        return None
+    parts = str(v).split(".")
+    return ".".join(parts[:2]) if len(parts) >= 2 else str(v)
+
+
+def version_key(v):
+    try:
+        return tuple(int(x) for x in str(v).split("."))
+    except Exception:
+        return (0,)
+
+
+def build_log(prev, items, fresh, versions, enemy_names, now):
+    """版本 Log：地區 -> 版本（16.0 起）-> {stages, enemies, abilities}。
+    新發現歸到當時版本累積保存；第一次建立時把目前最新關卡/敵人/能力
+    歸到現行版本標「基準」，16.0 區只放能確認的，確認不到誠實留空。"""
+    log = (prev or {}).get("log") or {}
+    for region in ("jp", "tw"):
+        log.setdefault(region, [])
+    by_region_key = {(i["region"], i["key"]): i for i in items}
+
+    def section(region, version):
+        for s in log[region]:
+            if s["version"] == version:
+                return s
+        s = {"version": version, "stages": [], "enemies": [], "abilities": []}
+        log[region].append(s)
+        return s
+
+    def enemy_entry(region, num, baseline=False):
+        table = enemy_names.get(region) or enemy_names.get("jp") or {}
+        return {"num": num, "name": table.get(str(num)),
+                "url": f"{PONOS}stage/img/enemy/enemy_icon_{num}.png",
+                "baseline": baseline, "foundAt": now}
+
+    def ability_entry(item, num, baseline=False):
+        ab = (item.get("abilities") or {}).get(str(num)) or {}
+        return {"num": num, "name": ab.get("name"), "desc": ab.get("desc"),
+                "url": f"{PONOS}zukan/img/zukan_icon{num:02d}.png",
+                "baseline": baseline, "foundAt": now}
+
+    def stage_entry(f, baseline=False):
+        return {"key": f["key"], "name": f["name"], "num": f["num"],
+                "url": f["url"], "detail": f.get("detail"),
+                "baseline": baseline, "foundAt": now}
+
+    first = not (prev or {}).get("log")
+    if first:
+        for region in ("jp", "tw"):
+            cur = short_version((versions.get(region) or {}).get("version")) or "16.0"
+            sec = section(region, cur)
+            # 最新關卡頁（每種前綴最新一張）當基準
+            for prefix, _name in STAGE_PREFIXES:
+                item = by_region_key.get((region, prefix))
+                if item and item.get("current") and item.get("detail"):
+                    sec["stages"].append(stage_entry(
+                        {"key": prefix, "name": item["name"],
+                         "num": item["current"], "url": item["url"],
+                         "detail": item["detail"]}, baseline=True))
+            # 最新能力當基準
+            ab_item = by_region_key.get((region, "zukan_icon"))
+            if ab_item and ab_item.get("current"):
+                sec["abilities"].append(
+                    ability_entry(ab_item, ab_item["current"], baseline=True))
+            # 16.0 區先建好（從 16.0 開始記）
+            section(region, "16.0")
+        # 最新敵人歸日版現行版本基準（敵人 icon 日台共用）
+        jp_cur = short_version((versions.get("jp") or {}).get("version")) or "16.1"
+        en_item = by_region_key.get(("jp", "enemy_icon"))
+        if en_item and en_item.get("current"):
+            section("jp", jp_cur)["enemies"].append(
+                enemy_entry("jp", en_item["current"], baseline=True))
+        # 能確認屬於 16.0 的：台版 16.0 圖鑑已有能力 51，
+        # 代表日版 16.0 時也已有，歸日版 16.0 基準
+        jp_ab = by_region_key.get(("jp", "zukan_icon"))
+        tw_ab = by_region_key.get(("tw", "zukan_icon"))
+        if jp_ab and tw_ab and tw_ab.get("current"):
+            n = tw_ab["current"]
+            if n < (jp_ab.get("current") or 0):
+                section("jp", "16.0")["abilities"].append(
+                    ability_entry(jp_ab, n, baseline=True))
+
+    # 新發現歸到當時版本（去重）
+    for f in fresh:
+        region = f["region"]
+        cur = short_version((versions.get(region) or {}).get("version")) or "16.0"
+        if version_key(cur) < (16, 0):
+            continue
+        sec = section(region, cur)
+        if f["key"] in {p for p, _ in STAGE_PREFIXES}:
+            if not any(s["key"] == f["key"] and s["num"] == f["num"]
+                       for s in sec["stages"]):
+                sec["stages"].insert(0, stage_entry(f))
+        elif f["key"] == "enemy_icon":
+            if not any(e["num"] == f["num"] for e in sec["enemies"]):
+                sec["enemies"].insert(0, enemy_entry(region, f["num"]))
+        elif f["key"] == "zukan_icon":
+            item = by_region_key.get((region, "zukan_icon"), {})
+            if not any(a["num"] == f["num"] for a in sec["abilities"]):
+                sec["abilities"].insert(0, ability_entry(item, f["num"]))
+
+    # 只留 16.0 起，版本由新到舊
+    for region in ("jp", "tw"):
+        log[region] = sorted(
+            [s for s in log[region] if version_key(s["version"]) >= (16, 0)],
+            key=lambda s: version_key(s["version"]), reverse=True)
+    return log
+
+
 def main():
     prev = None
     if os.path.exists(OUT):
@@ -334,31 +480,10 @@ def main():
             schedule[region] = (prev or {}).get("schedule", {}).get(region,
                                                                    {"gachas": [], "stages": []})
 
-    # 更新紀錄：每次抓取有新東西就獨立一筆，台版/日版分開，舊紀錄保留
-    updates = list((prev or {}).get("updates", []))
-    prev_versions = (prev or {}).get("versions", {})
-    for region, label in [("jp", "日版"), ("tw", "台版")]:
-        region_fresh = [f for f in fresh if f["region"] == region]
-        old_sig = schedule_signature((prev or {}).get("schedule", {}).get(region, {}))
-        new_sched = [g for g in schedule[region]["gachas"]
-                     if ("g", g.get("setId"), g.get("startDate"), g.get("endDate")) not in old_sig] if prev else []
-        new_stage_count = sum(1 for s_ in schedule[region]["stages"]
-                              if ("s", tuple(s_.get("mapIds", [])), s_.get("startDate"), s_.get("endDate")) not in old_sig) if prev else 0
-        version = (versions.get(region) or {}).get("version")
-        version_changed = bool(prev and version and
-                               (prev_versions.get(region) or {}).get("version") not in (None, version))
-        if region_fresh or new_sched or new_stage_count or version_changed or not (prev or {}).get("updates"):
-            updates.insert(0, {
-                "at": now, "region": region, "regionLabel": label,
-                "version": version,
-                "versionChanged": version_changed,
-                "finds": [{k: f.get(k) for k in ("key", "name", "num", "url", "image", "detail")}
-                          for f in region_fresh],
-                "newGachas": [g.get("text") for g in new_sched],
-                "newStageCount": new_stage_count,
-                "baseline": not prev or not (prev or {}).get("updates"),
-            })
-    updates = updates[:100]
+    # 版本 Log：地區 -> 版本（16.0 起）-> 關卡/敵人/能力，累積不覆蓋
+    log = build_log(prev, items, fresh, versions, enemy_names, now)
+    for item in items:
+        item.pop("abilities", None)  # 全表不存進 data.json，Log 裡已有名稱
 
     data = {
         "updatedAt": now,
@@ -366,7 +491,7 @@ def main():
         "enemyNames": enemy_names,
         "watchers": items,
         "finds": all_finds,
-        "updates": updates,
+        "log": log,
         "schedule": schedule,
         "errors": errors,
     }

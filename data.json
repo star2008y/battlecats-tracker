@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15T14:59:08.147798+00:00",
+ "updatedAt": "2026-12-15T15:22:06.017662+00:00",
  "versions": {
   "jp": {
    "version": "16.1.0",
@@ -1627,7 +1627,8 @@
       ]
      }
     ]
-   }
+   },
+   "ability": null
   },
   {
    "region": "jp",
@@ -1764,7 +1765,8 @@
       ]
      }
     ]
-   }
+   },
+   "ability": null
   },
   {
    "region": "jp",
@@ -1941,7 +1943,8 @@
       ]
      }
     ]
-   }
+   },
+   "ability": null
   },
   {
    "region": "jp",
@@ -2854,7 +2857,8 @@
       ]
      }
     ]
-   }
+   },
+   "ability": null
   },
   {
    "region": "jp",
@@ -2911,7 +2915,8 @@
       ]
      }
     ]
-   }
+   },
+   "ability": null
   },
   {
    "region": "jp",
@@ -3152,7 +3157,8 @@
       ]
      }
     ]
-   }
+   },
+   "ability": null
   },
   {
    "region": "jp",
@@ -3213,7 +3219,8 @@
       ]
      }
     ]
-   }
+   },
+   "ability": null
   },
   {
    "region": "jp",
@@ -3350,7 +3357,8 @@
       ]
      }
     ]
-   }
+   },
+   "ability": null
   },
   {
    "region": "jp",
@@ -3607,7 +3615,8 @@
       ]
      }
     ]
-   }
+   },
+   "ability": null
   },
   {
    "region": "jp",
@@ -3619,7 +3628,8 @@
    "url": "https://ponosgames.com/information/appli/battlecats/purchase/android/intro_chara890.html",
    "ok": true,
    "image": false,
-   "detail": null
+   "detail": null,
+   "ability": null
   },
   {
    "region": "tw",
@@ -3748,7 +3758,8 @@
       ]
      }
     ]
-   }
+   },
+   "ability": null
   },
   {
    "region": "tw",
@@ -4065,7 +4076,8 @@
       ]
      }
     ]
-   }
+   },
+   "ability": null
   },
   {
    "region": "tw",
@@ -4470,7 +4482,8 @@
       ]
      }
     ]
-   }
+   },
+   "ability": null
   },
   {
    "region": "tw",
@@ -5383,7 +5396,8 @@
       ]
      }
     ]
-   }
+   },
+   "ability": null
   },
   {
    "region": "tw",
@@ -5440,7 +5454,8 @@
       ]
      }
     ]
-   }
+   },
+   "ability": null
   },
   {
    "region": "tw",
@@ -5685,7 +5700,8 @@
       ]
      }
     ]
-   }
+   },
+   "ability": null
   },
   {
    "region": "tw",
@@ -5746,7 +5762,8 @@
       ]
      }
     ]
-   }
+   },
+   "ability": null
   },
   {
    "region": "tw",
@@ -5883,7 +5900,8 @@
       ]
      }
     ]
-   }
+   },
+   "ability": null
   },
   {
    "region": "tw",
@@ -6140,7 +6158,8 @@
       ]
      }
     ]
-   }
+   },
+   "ability": null
   },
   {
    "region": "tw",
@@ -6152,46 +6171,4717 @@
    "url": "https://ponosgames.com/information/appli/battlecats/purchase/tw/android/intro_chara866.html",
    "ok": true,
    "image": false,
-   "detail": null
+   "detail": null,
+   "ability": null
   },
   {
    "region": "jp",
    "regionLabel": "日版",
    "key": "enemy_icon",
-   "name": "敵人圖示",
+   "name": "新敵人",
    "current": 803,
    "next": 804,
    "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_803.png",
    "ok": true,
    "image": true,
-   "detail": null
+   "detail": null,
+   "ability": null
+  },
+  {
+   "region": "jp",
+   "regionLabel": "日版",
+   "key": "zukan_icon",
+   "name": "新能力",
+   "current": 52,
+   "next": 53,
+   "url": "https://ponosgames.com/information/appli/battlecats/zukan/img/zukan_icon52.png",
+   "ok": true,
+   "image": true,
+   "detail": null,
+   "ability": {
+    "name": "妨害効果アップ",
+    "desc": "この能力を持ったキャラクターの体力が一定以下になると、妨害効果が強化されます。"
+   }
+  },
+  {
+   "region": "tw",
+   "regionLabel": "台版",
+   "key": "zukan_icon",
+   "name": "新能力",
+   "current": 51,
+   "next": 52,
+   "url": "https://ponosgames.com/information/appli/battlecats/zukan/img/zukan_icon51.png",
+   "ok": true,
+   "image": true,
+   "detail": null,
+   "ability": {
+    "name": "生產時間縮短",
+    "desc": "縮短角色的生產所需時間。本角色每生產2次時會獲得此能力（效果無法重複）"
+   }
   }
  ],
  "finds": [],
- "updates": [
-  {
-   "at": "2026-12-15T14:59:08.147798+00:00",
-   "region": "tw",
-   "regionLabel": "台版",
-   "version": "16.0.0",
-   "versionChanged": false,
-   "finds": [],
-   "newGachas": [],
-   "newStageCount": 0,
-   "baseline": true
-  },
-  {
-   "at": "2026-12-15T14:59:08.147798+00:00",
-   "region": "jp",
-   "regionLabel": "日版",
-   "version": "16.1.0",
-   "versionChanged": false,
-   "finds": [],
-   "newGachas": [],
-   "newStageCount": 0,
-   "baseline": true
-  }
- ],
+ "log": {
+  "jp": [
+   {
+    "version": "16.1",
+    "stages": [
+     {
+      "key": "S",
+      "name": "活動關卡",
+      "num": 443,
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/S443.html",
+      "detail": {
+       "mapName": "お祭りにゃんこ ～春節編～",
+       "total": "全5ステージ",
+       "stages": [
+        {
+         "name": "太陰暦のお正月らしい",
+         "energy": "60",
+         "difficulty": "★1",
+         "drop": "伝説の縁起物×1を必ず獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 106,
+           "name": "Fireworks Guys (High-Yield)"
+          },
+          {
+           "num": 107,
+           "name": "Fireworks Guys (Low-Yield)"
+          },
+          {
+           "num": 598,
+           "name": "Firecracker"
+          }
+         ]
+        },
+        {
+         "name": "大玉花火でド派手にお祝い",
+         "energy": "80",
+         "difficulty": "★3",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（何回でも） ・伝説の縁起物×1 ・伝説の縁起物×2",
+         "enemies": [
+          {
+           "num": 106,
+           "name": "Fireworks Guys (High-Yield)"
+          },
+          {
+           "num": 107,
+           "name": "Fireworks Guys (Low-Yield)"
+          },
+          {
+           "num": 598,
+           "name": "Firecracker"
+          },
+          {
+           "num": 4,
+           "name": "Pigge"
+          },
+          {
+           "num": 48,
+           "name": "St. Pigge the 2nd"
+          }
+         ]
+        },
+        {
+         "name": "赤い袋でお年玉ねだり",
+         "energy": "100",
+         "difficulty": "★4",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（何回でも） ・伝説の縁起物×1 ・伝説の縁起物×2",
+         "enemies": [
+          {
+           "num": 106,
+           "name": "Fireworks Guys (High-Yield)"
+          },
+          {
+           "num": 107,
+           "name": "Fireworks Guys (Low-Yield)"
+          },
+          {
+           "num": 14,
+           "name": "B.B.Bunny"
+          },
+          {
+           "num": 598,
+           "name": "Firecracker"
+          },
+          {
+           "num": 11,
+           "name": "One Horn"
+          },
+          {
+           "num": 23,
+           "name": "Evil Emperor Nyandam"
+          }
+         ]
+        },
+        {
+         "name": "挨拶回りは長寿祈願",
+         "energy": "125",
+         "difficulty": "★6",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（何回でも） ・伝説の縁起物×2 ・伝説の縁起物×3",
+         "enemies": [
+          {
+           "num": 106,
+           "name": "Fireworks Guys (High-Yield)"
+          },
+          {
+           "num": 107,
+           "name": "Fireworks Guys (Low-Yield)"
+          },
+          {
+           "num": 4,
+           "name": "Pigge"
+          },
+          {
+           "num": 598,
+           "name": "Firecracker"
+          },
+          {
+           "num": 48,
+           "name": "St. Pigge the 2nd"
+          },
+          {
+           "num": 11,
+           "name": "One Horn"
+          },
+          {
+           "num": 49,
+           "name": "J.K. Bun Bun"
+          }
+         ]
+        },
+        {
+         "name": "帰省で全国大移動",
+         "energy": "150",
+         "difficulty": "★8",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（何回でも） ・伝説の縁起物×2 ・伝説の縁起物×3",
+         "enemies": [
+          {
+           "num": 106,
+           "name": "Fireworks Guys (High-Yield)"
+          },
+          {
+           "num": 107,
+           "name": "Fireworks Guys (Low-Yield)"
+          },
+          {
+           "num": 598,
+           "name": "Firecracker"
+          }
+         ]
+        }
+       ]
+      },
+      "baseline": true,
+      "foundAt": "2026-12-15T15:19:34.299616+00:00"
+     },
+     {
+      "key": "C",
+      "name": "合作關卡",
+      "num": 276,
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/C276.html",
+      "detail": {
+       "mapName": "挑戦！飛天御剣流修業",
+       "total": "全3ステージ",
+       "stages": [
+        {
+         "name": "この俺から一本取ってみろ",
+         "energy": "150",
+         "difficulty": "★10",
+         "drop": "なし",
+         "enemies": [
+          {
+           "num": 118,
+           "name": "Ginger Snache"
+          },
+          {
+           "num": 592,
+           "name": "Red EnerG"
+          },
+          {
+           "num": 182,
+           "name": "Scissoroo"
+          },
+          {
+           "num": 791,
+           "name": "比古清十郎"
+          },
+          {
+           "num": 178,
+           "name": "Elizabeth the LVIth"
+          },
+          {
+           "num": 14,
+           "name": "B.B.Bunny"
+          },
+          {
+           "num": 184,
+           "name": "Mistress Celeboodle"
+          },
+          {
+           "num": 722,
+           "name": "Puffzerker"
+          }
+         ]
+        },
+        {
+         "name": "本気で打ち込んで来い",
+         "energy": "150",
+         "difficulty": "★11",
+         "drop": "なし",
+         "enemies": [
+          {
+           "num": 147,
+           "name": "Metal Doge"
+          },
+          {
+           "num": 22,
+           "name": "Mooth"
+          },
+          {
+           "num": 207,
+           "name": "Brollow"
+          },
+          {
+           "num": 123,
+           "name": "Pigeon de Sable"
+          },
+          {
+           "num": 56,
+           "name": "Metal One Horn"
+          },
+          {
+           "num": 791,
+           "name": "比古清十郎"
+          },
+          {
+           "num": 609,
+           "name": "Golem Sunfish"
+          }
+         ]
+        },
+        {
+         "name": "俺が教えられるのはここまでだ",
+         "energy": "150",
+         "difficulty": "★12",
+         "drop": "なし",
+         "enemies": [
+          {
+           "num": 469,
+           "name": "The Thrillerz"
+          },
+          {
+           "num": 584,
+           "name": "Miz Devil"
+          },
+          {
+           "num": 5,
+           "name": "Jackie Peng"
+          },
+          {
+           "num": 791,
+           "name": "比古清十郎"
+          },
+          {
+           "num": 427,
+           "name": "Cadaver Bear"
+          },
+          {
+           "num": 309,
+           "name": "Coffin Zoge"
+          },
+          {
+           "num": 636,
+           "name": "Devil Wife"
+          },
+          {
+           "num": 586,
+           "name": "Midnite D."
+          },
+          {
+           "num": 289,
+           "name": "Zory"
+          }
+         ]
+        }
+       ]
+      },
+      "baseline": true,
+      "foundAt": "2026-12-15T15:19:34.299616+00:00"
+     },
+     {
+      "key": "A",
+      "name": "強襲關卡",
+      "num": 82,
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/A082.html",
+      "detail": {
+       "mapName": "ことよろにゃ強襲！(ΦωΦ)",
+       "total": "全10ステージ",
+       "stages": [
+        {
+         "name": "未年 Lv.1",
+         "energy": "30",
+         "difficulty": "★1",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・にゃんこチケット×1",
+         "enemies": [
+          {
+           "num": 801,
+           "name": "Sheep Doge"
+          },
+          {
+           "num": 126,
+           "name": "Sunrise Doge"
+          }
+         ]
+        },
+        {
+         "name": "未年 Lv.2",
+         "energy": "40",
+         "difficulty": "★2",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・トレジャーレーダー×1",
+         "enemies": [
+          {
+           "num": 801,
+           "name": "Sheep Doge"
+          },
+          {
+           "num": 126,
+           "name": "Sunrise Doge"
+          }
+         ]
+        },
+        {
+         "name": "未年 Lv.3",
+         "energy": "50",
+         "difficulty": "★3",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・おかめはちもく×1",
+         "enemies": [
+          {
+           "num": 801,
+           "name": "Sheep Doge"
+          },
+          {
+           "num": 126,
+           "name": "Sunrise Doge"
+          }
+         ]
+        },
+        {
+         "name": "未年 Lv.4",
+         "energy": "60",
+         "difficulty": "★4",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋250,000",
+         "enemies": [
+          {
+           "num": 801,
+           "name": "Sheep Doge"
+          },
+          {
+           "num": 126,
+           "name": "Sunrise Doge"
+          }
+         ]
+        },
+        {
+         "name": "未年 Lv.5",
+         "energy": "70",
+         "difficulty": "★5",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・にゃんこチケット×1",
+         "enemies": [
+          {
+           "num": 801,
+           "name": "Sheep Doge"
+          },
+          {
+           "num": 126,
+           "name": "Sunrise Doge"
+          }
+         ]
+        },
+        {
+         "name": "未年 Lv.6",
+         "energy": "80",
+         "difficulty": "★6",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋500,000",
+         "enemies": [
+          {
+           "num": 801,
+           "name": "Sheep Doge"
+          },
+          {
+           "num": 126,
+           "name": "Sunrise Doge"
+          }
+         ]
+        },
+        {
+         "name": "未年 Lv.7",
+         "energy": "90",
+         "difficulty": "★7",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・ネコボン×1",
+         "enemies": [
+          {
+           "num": 801,
+           "name": "Sheep Doge"
+          },
+          {
+           "num": 126,
+           "name": "Sunrise Doge"
+          }
+         ]
+        },
+        {
+         "name": "未年 Lv.8",
+         "energy": "100",
+         "difficulty": "★8",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・スニャイパー×1",
+         "enemies": [
+          {
+           "num": 801,
+           "name": "Sheep Doge"
+          },
+          {
+           "num": 126,
+           "name": "Sunrise Doge"
+          }
+         ]
+        },
+        {
+         "name": "未年 Lv.9",
+         "energy": "110",
+         "difficulty": "★9",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋1,000,000",
+         "enemies": [
+          {
+           "num": 801,
+           "name": "Sheep Doge"
+          },
+          {
+           "num": 126,
+           "name": "Sunrise Doge"
+          }
+         ]
+        },
+        {
+         "name": "未年 Lv.MAX",
+         "energy": "120",
+         "difficulty": "★9",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・レアチケット×1",
+         "enemies": [
+          {
+           "num": 801,
+           "name": "Sheep Doge"
+          },
+          {
+           "num": 126,
+           "name": "Sunrise Doge"
+          }
+         ]
+        }
+       ]
+      },
+      "baseline": true,
+      "foundAt": "2026-12-15T15:19:34.299616+00:00"
+     },
+     {
+      "key": "V",
+      "name": "貓咪塔",
+      "num": 11,
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/V011.html",
+      "detail": {
+       "mapName": "魅惑の堕天楼",
+       "total": "全30ステージ",
+       "stages": [
+        {
+         "name": "1階",
+         "energy": "40",
+         "difficulty": "★1",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・スピードアップ×1",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 3,
+           "name": "Hippoe"
+          }
+         ]
+        },
+        {
+         "name": "2階",
+         "energy": "40",
+         "difficulty": "★1",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・ネコボン×1",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 14,
+           "name": "B.B.Bunny"
+          },
+          {
+           "num": 4,
+           "name": "Pigge"
+          },
+          {
+           "num": 8,
+           "name": "Sir Seal"
+          }
+         ]
+        },
+        {
+         "name": "3階",
+         "energy": "40",
+         "difficulty": "★2",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・ニャンピュータ×1",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 1,
+           "name": "Snache"
+          },
+          {
+           "num": 2,
+           "name": "Those Guys"
+          },
+          {
+           "num": 15,
+           "name": "Squire Rel"
+          },
+          {
+           "num": 13,
+           "name": "Croco"
+          },
+          {
+           "num": 6,
+           "name": "Gory"
+          }
+         ]
+        },
+        {
+         "name": "4階",
+         "energy": "40",
+         "difficulty": "★2",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・おかめはちもく×1",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 4,
+           "name": "Pigge"
+          },
+          {
+           "num": 15,
+           "name": "Squire Rel"
+          },
+          {
+           "num": 11,
+           "name": "One Horn"
+          }
+         ]
+        },
+        {
+         "name": "5階",
+         "energy": "80",
+         "difficulty": "★2",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・にゃんこチケット×5",
+         "enemies": [
+          {
+           "num": 22,
+           "name": "Mooth"
+          },
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 13,
+           "name": "Croco"
+          },
+          {
+           "num": 9,
+           "name": "Le'boin"
+          }
+         ]
+        },
+        {
+         "name": "6階",
+         "energy": "80",
+         "difficulty": "★3",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・スニャイパー×1",
+         "enemies": [
+          {
+           "num": 1,
+           "name": "Snache"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          },
+          {
+           "num": 15,
+           "name": "Squire Rel"
+          }
+         ]
+        },
+        {
+         "name": "7階",
+         "energy": "80",
+         "difficulty": "★3",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・リーダーシップ×1",
+         "enemies": [
+          {
+           "num": 13,
+           "name": "Croco"
+          },
+          {
+           "num": 2,
+           "name": "Those Guys"
+          },
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 12,
+           "name": "Teacher Bear"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          }
+         ]
+        },
+        {
+         "name": "8階",
+         "energy": "80",
+         "difficulty": "★4",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・ネコビタンA×5",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 114,
+           "name": "Gabriel"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          },
+          {
+           "num": 17,
+           "name": "Shy Boy"
+          }
+         ]
+        },
+        {
+         "name": "9階",
+         "energy": "80",
+         "difficulty": "★4",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・レアチケット×1",
+         "enemies": [
+          {
+           "num": 284,
+           "name": "Zoge"
+          },
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 289,
+           "name": "Zory"
+          },
+          {
+           "num": 48,
+           "name": "St. Pigge the 2nd"
+          },
+          {
+           "num": 292,
+           "name": "Zroco"
+          }
+         ]
+        },
+        {
+         "name": "10階",
+         "energy": "120",
+         "difficulty": "★5",
+         "drop": "バリスタにゃんこを必ず獲得できます。（１回だけ）",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 775,
+           "name": "Mind-Controlled Silver Ranger"
+          },
+          {
+           "num": 15,
+           "name": "Squire Rel"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          }
+         ]
+        },
+        {
+         "name": "11階",
+         "energy": "120",
+         "difficulty": "★5",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・ネコビタンB×5",
+         "enemies": [
+          {
+           "num": 46,
+           "name": "Doge Dark"
+          },
+          {
+           "num": 51,
+           "name": "Gory Dark"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          },
+          {
+           "num": 52,
+           "name": "Shadow Boxer K"
+          }
+         ]
+        },
+        {
+         "name": "12階",
+         "energy": "120",
+         "difficulty": "★5",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・ネコビタンC×3",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 14,
+           "name": "B.B.Bunny"
+          },
+          {
+           "num": 47,
+           "name": "Metal Hippoe"
+          },
+          {
+           "num": 751,
+           "name": "Malizabeth"
+          },
+          {
+           "num": 753,
+           "name": "Baron Face"
+          },
+          {
+           "num": 33,
+           "name": "Otta-smack-u"
+          }
+         ]
+        },
+        {
+         "name": "13階",
+         "energy": "120",
+         "difficulty": "★6",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・緑マタタビの種×5",
+         "enemies": [
+          {
+           "num": 118,
+           "name": "Ginger Snache"
+          },
+          {
+           "num": 23,
+           "name": "Evil Emperor Nyandam"
+          },
+          {
+           "num": 554,
+           "name": "Cerberus Kids"
+          },
+          {
+           "num": 552,
+           "name": "Aku Doge"
+          },
+          {
+           "num": 751,
+           "name": "Malizabeth"
+          },
+          {
+           "num": 556,
+           "name": "Aku Gory"
+          }
+         ]
+        },
+        {
+         "name": "14階",
+         "energy": "120",
+         "difficulty": "★6",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・紫マタタビの種×5",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 1,
+           "name": "Snache"
+          },
+          {
+           "num": 46,
+           "name": "Doge Dark"
+          },
+          {
+           "num": 2,
+           "name": "Those Guys"
+          },
+          {
+           "num": 14,
+           "name": "B.B.Bunny"
+          },
+          {
+           "num": 755,
+           "name": "Countess Koryessa"
+          },
+          {
+           "num": 51,
+           "name": "Gory Dark"
+          }
+         ]
+        },
+        {
+         "name": "15階",
+         "energy": "160",
+         "difficulty": "★6",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・にゃんこチケット×5",
+         "enemies": [
+          {
+           "num": 168,
+           "name": "Kroxo"
+          },
+          {
+           "num": 753,
+           "name": "Baron Face"
+          },
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 169,
+           "name": "Hyppoh"
+          },
+          {
+           "num": 178,
+           "name": "Elizabeth the LVIth"
+          },
+          {
+           "num": 172,
+           "name": "LeMurr"
+          }
+         ]
+        },
+        {
+         "name": "16階",
+         "energy": "160",
+         "difficulty": "★7",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・赤マタタビの種×5",
+         "enemies": [
+          {
+           "num": 2,
+           "name": "Those Guys"
+          },
+          {
+           "num": 754,
+           "name": "Archbaron Face"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          },
+          {
+           "num": 52,
+           "name": "Shadow Boxer K"
+          }
+         ]
+        },
+        {
+         "name": "17階",
+         "energy": "160",
+         "difficulty": "★7",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・青マタタビの種×5",
+         "enemies": [
+          {
+           "num": 114,
+           "name": "Gabriel"
+          },
+          {
+           "num": 751,
+           "name": "Malizabeth"
+          },
+          {
+           "num": 756,
+           "name": "High Countess Koryessa"
+          },
+          {
+           "num": 115,
+           "name": "Angelic Gory"
+          }
+         ]
+        },
+        {
+         "name": "18階",
+         "energy": "160",
+         "difficulty": "★8",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・黄マタタビの種×5",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 169,
+           "name": "Hyppoh"
+          },
+          {
+           "num": 42,
+           "name": "Celeboodle"
+          },
+          {
+           "num": 182,
+           "name": "Scissoroo"
+          },
+          {
+           "num": 175,
+           "name": "Ursamajor"
+          },
+          {
+           "num": 38,
+           "name": "Bore"
+          },
+          {
+           "num": 40,
+           "name": "Rain D."
+          }
+         ]
+        },
+        {
+         "name": "19階",
+         "energy": "160",
+         "difficulty": "★8",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・レアチケット×1",
+         "enemies": [
+          {
+           "num": 754,
+           "name": "Archbaron Face"
+          },
+          {
+           "num": 146,
+           "name": "Trolly Blogger"
+          },
+          {
+           "num": 751,
+           "name": "Malizabeth"
+          },
+          {
+           "num": 755,
+           "name": "Countess Koryessa"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          }
+         ]
+        },
+        {
+         "name": "20階",
+         "energy": "200",
+         "difficulty": "★8",
+         "drop": "司令官にゃんこを必ず獲得できます。（１回だけ）",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          },
+          {
+           "num": 182,
+           "name": "Scissoroo"
+          },
+          {
+           "num": 751,
+           "name": "Malizabeth"
+          },
+          {
+           "num": 776,
+           "name": "Mind-Controlled Gold Ranger"
+          },
+          {
+           "num": 43,
+           "name": "H. Nah"
+          }
+         ]
+        },
+        {
+         "name": "21階",
+         "energy": "200",
+         "difficulty": "★9",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・緑マタタビ×3",
+         "enemies": [
+          {
+           "num": 753,
+           "name": "Baron Face"
+          },
+          {
+           "num": 18,
+           "name": "The Face"
+          },
+          {
+           "num": 553,
+           "name": "Sinner Snache"
+          },
+          {
+           "num": 17,
+           "name": "Shy Boy"
+          },
+          {
+           "num": 174,
+           "name": "I.M. Phace"
+          },
+          {
+           "num": 751,
+           "name": "Malizabeth"
+          },
+          {
+           "num": 555,
+           "name": "Condemned Peng"
+          },
+          {
+           "num": 556,
+           "name": "Aku Gory"
+          }
+         ]
+        },
+        {
+         "name": "22階",
+         "energy": "200",
+         "difficulty": "★9",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・紫マタタビ×3",
+         "enemies": [
+          {
+           "num": 607,
+           "name": "J.J. Jackrabbit"
+          },
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          },
+          {
+           "num": 751,
+           "name": "Malizabeth"
+          },
+          {
+           "num": 745,
+           "name": "Darkmadillo"
+          },
+          {
+           "num": 280,
+           "name": "Razorback"
+          },
+          {
+           "num": 185,
+           "name": "Professor A."
+          }
+         ]
+        },
+        {
+         "name": "23階",
+         "energy": "200",
+         "difficulty": "★9",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・赤マタタビ×3",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 114,
+           "name": "Gabriel"
+          },
+          {
+           "num": 254,
+           "name": "Mr. Angel"
+          },
+          {
+           "num": 205,
+           "name": "Capy"
+          },
+          {
+           "num": 125,
+           "name": "Angelic Sleipnir"
+          },
+          {
+           "num": 754,
+           "name": "Archbaron Face"
+          }
+         ]
+        },
+        {
+         "name": "24階",
+         "energy": "200",
+         "difficulty": "★9",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・青マタタビ×3",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          },
+          {
+           "num": 751,
+           "name": "Malizabeth"
+          },
+          {
+           "num": 146,
+           "name": "Trolly Blogger"
+          },
+          {
+           "num": 173,
+           "name": "Helmut Krabbe"
+          },
+          {
+           "num": 207,
+           "name": "Brollow"
+          },
+          {
+           "num": 113,
+           "name": "Heavenly Hippoe"
+          },
+          {
+           "num": 289,
+           "name": "Zory"
+          }
+         ]
+        },
+        {
+         "name": "25階",
+         "energy": "200",
+         "difficulty": "★9",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・にゃんこチケット×5",
+         "enemies": [
+          {
+           "num": 46,
+           "name": "Doge Dark"
+          },
+          {
+           "num": 52,
+           "name": "Shadow Boxer K"
+          },
+          {
+           "num": 168,
+           "name": "Kroxo"
+          },
+          {
+           "num": 210,
+           "name": "Elder Sloth"
+          },
+          {
+           "num": 175,
+           "name": "Ursamajor"
+          },
+          {
+           "num": 755,
+           "name": "Countess Koryessa"
+          }
+         ]
+        },
+        {
+         "name": "26階",
+         "energy": "200",
+         "difficulty": "★9",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・黄マタタビ×3",
+         "enemies": [
+          {
+           "num": 56,
+           "name": "Metal One Horn"
+          },
+          {
+           "num": 54,
+           "name": "Super Metal Hippoe"
+          },
+          {
+           "num": 59,
+           "name": "Sir Metal Seal"
+          },
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          },
+          {
+           "num": 751,
+           "name": "Malizabeth"
+          }
+         ]
+        },
+        {
+         "name": "27階",
+         "energy": "200",
+         "difficulty": "★10",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・キャッツアイ【EX】×3",
+         "enemies": [
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          },
+          {
+           "num": 33,
+           "name": "Otta-smack-u"
+          },
+          {
+           "num": 124,
+           "name": "Dark Otter"
+          },
+          {
+           "num": 34,
+           "name": "Kory"
+          },
+          {
+           "num": 756,
+           "name": "High Countess Koryessa"
+          }
+         ]
+        },
+        {
+         "name": "28階",
+         "energy": "200",
+         "difficulty": "★10",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・キャッツアイ【レア】×3",
+         "enemies": [
+          {
+           "num": 751,
+           "name": "Malizabeth"
+          },
+          {
+           "num": 292,
+           "name": "Zroco"
+          },
+          {
+           "num": 552,
+           "name": "Aku Doge"
+          },
+          {
+           "num": 468,
+           "name": "Zuche"
+          },
+          {
+           "num": 558,
+           "name": "Fallen Bear"
+          },
+          {
+           "num": 293,
+           "name": "Lord Gravey"
+          }
+         ]
+        },
+        {
+         "name": "29階",
+         "energy": "200",
+         "difficulty": "★10",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・キャッツアイ【激レア】×3",
+         "enemies": [
+          {
+           "num": 756,
+           "name": "High Countess Koryessa"
+          },
+          {
+           "num": 46,
+           "name": "Doge Dark"
+          },
+          {
+           "num": 51,
+           "name": "Gory Dark"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          },
+          {
+           "num": 754,
+           "name": "Archbaron Face"
+          },
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 118,
+           "name": "Ginger Snache"
+          },
+          {
+           "num": 8,
+           "name": "Sir Seal"
+          }
+         ]
+        },
+        {
+         "name": "最上階",
+         "energy": "200",
+         "difficulty": "★10",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・キャッツアイ【超激レア】×3",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          },
+          {
+           "num": 115,
+           "name": "Angelic Gory"
+          },
+          {
+           "num": 777,
+           "name": "Mesmerizing Mage Mimon"
+          },
+          {
+           "num": 40,
+           "name": "Rain D."
+          },
+          {
+           "num": 114,
+           "name": "Gabriel"
+          },
+          {
+           "num": 261,
+           "name": "Boraphim"
+          },
+          {
+           "num": 722,
+           "name": "Puffzerker"
+          }
+         ]
+        }
+       ]
+      },
+      "baseline": true,
+      "foundAt": "2026-12-15T15:19:34.299616+00:00"
+     },
+     {
+      "key": "NA",
+      "name": "真・傳奇關卡",
+      "num": 48,
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/NA048.html",
+      "detail": {
+       "mapName": "古代神樹",
+       "total": "全1ステージ",
+       "stages": [
+        {
+         "name": "起源の覚醒",
+         "energy": "300",
+         "difficulty": "★11",
+         "drop": "古びたタマゴ:N000を必ず獲得できます。（１回だけ）",
+         "enemies": [
+          {
+           "num": 632,
+           "name": "Origin Base"
+          },
+          {
+           "num": 629,
+           "name": "Zero Luza"
+          },
+          {
+           "num": 15,
+           "name": "Squire Rel"
+          },
+          {
+           "num": 412,
+           "name": "Sir Rel"
+          },
+          {
+           "num": 407,
+           "name": "Relic Doge"
+          },
+          {
+           "num": 603,
+           "name": "Wild Doge"
+          },
+          {
+           "num": 538,
+           "name": "Bore Jr."
+          },
+          {
+           "num": 42,
+           "name": "Celeboodle"
+          }
+         ]
+        }
+       ]
+      },
+      "baseline": true,
+      "foundAt": "2026-12-15T15:19:34.299616+00:00"
+     },
+     {
+      "key": "ND",
+      "name": "零傳奇關卡",
+      "num": 39,
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/ND039.html",
+      "detail": {
+       "mapName": "ブンガク山岳",
+       "total": "全6ステージ",
+       "stages": [
+        {
+         "name": "プロローグ案内所",
+         "energy": "190",
+         "difficulty": "★12",
+         "drop": "おかめはちもく×1を奇跡的に獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 360,
+           "name": "Shibalien Elite"
+          },
+          {
+           "num": 168,
+           "name": "Kroxo"
+          },
+          {
+           "num": 553,
+           "name": "Sinner Snache"
+          },
+          {
+           "num": 184,
+           "name": "Mistress Celeboodle"
+          },
+          {
+           "num": 555,
+           "name": "Condemned Peng"
+          },
+          {
+           "num": 443,
+           "name": "Mesocosmocyclone"
+          },
+          {
+           "num": 636,
+           "name": "Devil Wife"
+          },
+          {
+           "num": 179,
+           "name": "Cosmic Cyclone"
+          },
+          {
+           "num": 377,
+           "name": "Super Cosmic Cyclone"
+          }
+         ]
+        },
+        {
+         "name": "びんびんフラッグ",
+         "energy": "180",
+         "difficulty": "★12",
+         "drop": "ネコボン×1を奇跡的に獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 2,
+           "name": "Those Guys"
+          },
+          {
+           "num": 118,
+           "name": "Ginger Snache"
+          },
+          {
+           "num": 800,
+           "name": "Zir Rel"
+          },
+          {
+           "num": 288,
+           "name": "Zackie Peng"
+          },
+          {
+           "num": 768,
+           "name": "Le'Prude"
+          },
+          {
+           "num": 291,
+           "name": "Zang Roo"
+          },
+          {
+           "num": 4,
+           "name": "Pigge"
+          }
+         ]
+        },
+        {
+         "name": "ご都合主義の泉",
+         "energy": "210",
+         "difficulty": "★12",
+         "drop": "スピードアップ×1を奇跡的に獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 497,
+           "name": "Croconator"
+          },
+          {
+           "num": 46,
+           "name": "Doge Dark"
+          },
+          {
+           "num": 147,
+           "name": "Metal Doge"
+          },
+          {
+           "num": 713,
+           "name": "Prof. Owlbrowley"
+          },
+          {
+           "num": 50,
+           "name": "Bun Bun Black"
+          },
+          {
+           "num": 59,
+           "name": "Sir Metal Seal"
+          }
+         ]
+        },
+        {
+         "name": "クライマックス広場",
+         "energy": "200",
+         "difficulty": "★12",
+         "drop": "スニャイパー×1を奇跡的に獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 584,
+           "name": "Miz Devil"
+          },
+          {
+           "num": 123,
+           "name": "Pigeon de Sable"
+          },
+          {
+           "num": 556,
+           "name": "Aku Gory"
+          },
+          {
+           "num": 786,
+           "name": "Marquis Clionius"
+          },
+          {
+           "num": 697,
+           "name": "Diabrollow"
+          },
+          {
+           "num": 22,
+           "name": "Mooth"
+          },
+          {
+           "num": 272,
+           "name": "Li'l Bun Bun"
+          }
+         ]
+        },
+        {
+         "name": "どんでん返しの坂",
+         "energy": "230",
+         "difficulty": "★12",
+         "drop": "ニャンピュータ×1を奇跡的に獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 284,
+           "name": "Zoge"
+          },
+          {
+           "num": 168,
+           "name": "Kroxo"
+          },
+          {
+           "num": 285,
+           "name": "Znache"
+          },
+          {
+           "num": 182,
+           "name": "Scissoroo"
+          },
+          {
+           "num": 698,
+           "name": "Oldstrich"
+          },
+          {
+           "num": 184,
+           "name": "Mistress Celeboodle"
+          },
+          {
+           "num": 479,
+           "name": "Puffsley's Comet"
+          }
+         ]
+        },
+        {
+         "name": "エンディングゲート",
+         "energy": "250",
+         "difficulty": "★12",
+         "drop": "スピードアップ×1を奇跡的に獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 114,
+           "name": "Gabriel"
+          },
+          {
+           "num": 146,
+           "name": "Trolly Blogger"
+          },
+          {
+           "num": 450,
+           "name": "Dogumaru"
+          },
+          {
+           "num": 679,
+           "name": "Dogenstein"
+          },
+          {
+           "num": 609,
+           "name": "Golem Sunfish"
+          },
+          {
+           "num": 42,
+           "name": "Celeboodle"
+          },
+          {
+           "num": 115,
+           "name": "Angelic Gory"
+          },
+          {
+           "num": 735,
+           "name": "Ange Lackey"
+          }
+         ]
+        }
+       ]
+      },
+      "baseline": true,
+      "foundAt": "2026-12-15T15:19:34.299616+00:00"
+     },
+     {
+      "key": "N",
+      "name": "傳奇關卡",
+      "num": 48,
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/N048.html",
+      "detail": {
+       "mapName": "古代研究所",
+       "total": "全1ステージ",
+       "stages": [
+        {
+         "name": "太古の力",
+         "energy": "200",
+         "difficulty": "★9",
+         "drop": "ぶんぶんネコライダーを必ず獲得できます。（１回だけ）",
+         "enemies": [
+          {
+           "num": 272,
+           "name": "Li'l Bun Bun"
+          },
+          {
+           "num": 0,
+           "name": "Doge"
+          },
+          {
+           "num": 1,
+           "name": "Snache"
+          },
+          {
+           "num": 2,
+           "name": "Those Guys"
+          },
+          {
+           "num": 114,
+           "name": "Gabriel"
+          },
+          {
+           "num": 13,
+           "name": "Croco"
+          },
+          {
+           "num": 46,
+           "name": "Doge Dark"
+          },
+          {
+           "num": 118,
+           "name": "Ginger Snache"
+          },
+          {
+           "num": 405,
+           "name": "Mecha-Bun"
+          }
+         ]
+        }
+       ]
+      },
+      "baseline": true,
+      "foundAt": "2026-12-15T15:19:34.299616+00:00"
+     },
+     {
+      "key": "B",
+      "name": "地底迷宮",
+      "num": 51,
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/B051.html",
+      "detail": {
+       "mapName": "進化の悪マタタビ",
+       "total": "全4ステージ",
+       "stages": [
+        {
+         "name": "悪魔の呟き 超激ムズ",
+         "energy": null,
+         "difficulty": "★8",
+         "drop": "悪マタタビの種×1をごくまれに獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 552,
+           "name": "Aku Doge"
+          },
+          {
+           "num": 46,
+           "name": "Doge Dark"
+          },
+          {
+           "num": 556,
+           "name": "Aku Gory"
+          },
+          {
+           "num": 51,
+           "name": "Gory Dark"
+          },
+          {
+           "num": 149,
+           "name": "Le'noir"
+          }
+         ]
+        },
+        {
+         "name": "悪魔の呟き 極ムズ",
+         "energy": null,
+         "difficulty": "★9",
+         "drop": "悪マタタビの種×1をまれに獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 554,
+           "name": "Cerberus Kids"
+          },
+          {
+           "num": 552,
+           "name": "Aku Doge"
+          },
+          {
+           "num": 40,
+           "name": "Rain D."
+          },
+          {
+           "num": 41,
+           "name": "Dagshund"
+          },
+          {
+           "num": 33,
+           "name": "Otta-smack-u"
+          }
+         ]
+        },
+        {
+         "name": "悪魔の囁き 極ムズ",
+         "energy": null,
+         "difficulty": "★9",
+         "drop": "悪マタタビの種×1を必ず獲得できます。（何回でも）",
+         "enemies": [
+          {
+           "num": 574,
+           "name": "Aku Altar"
+          },
+          {
+           "num": 584,
+           "name": "Miz Devil"
+          },
+          {
+           "num": 114,
+           "name": "Gabriel"
+          },
+          {
+           "num": 552,
+           "name": "Aku Doge"
+          },
+          {
+           "num": 556,
+           "name": "Aku Gory"
+          },
+          {
+           "num": 160,
+           "name": "Chickful A"
+          }
+         ]
+        },
+        {
+         "name": "悪魔の囁き 超極ムズ",
+         "energy": null,
+         "difficulty": "★9",
+         "drop": "悪マタタビの種×2をまれに獲得できます。（何回でも） 悪マタタビの種×1を必ず獲得できます。（何回でも） ※ドロップ報酬が複数の場合、どれか１つだけが獲得対象となります。 ※ドロップ報酬「悪マタタビの種×2」を獲得できた場合、「悪マタタビの種×1」は獲得できません。",
+         "enemies": [
+          {
+           "num": 574,
+           "name": "Aku Altar"
+          },
+          {
+           "num": 554,
+           "name": "Cerberus Kids"
+          },
+          {
+           "num": 584,
+           "name": "Miz Devil"
+          },
+          {
+           "num": 553,
+           "name": "Sinner Snache"
+          },
+          {
+           "num": 555,
+           "name": "Condemned Peng"
+          },
+          {
+           "num": 558,
+           "name": "Fallen Bear"
+          }
+         ]
+        }
+       ]
+      },
+      "baseline": true,
+      "foundAt": "2026-12-15T15:19:34.299616+00:00"
+     },
+     {
+      "key": "CA",
+      "name": "合作強襲",
+      "num": 27,
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/CA027.html",
+      "detail": {
+       "mapName": "強襲！巨大パックマン",
+       "total": "全10ステージ",
+       "stages": [
+        {
+         "name": "ROUND 1",
+         "energy": "50",
+         "difficulty": "★3",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・XP＋100,000",
+         "enemies": [
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 3,
+           "name": "Hippoe"
+          },
+          {
+           "num": 783,
+           "name": "Giant PAC-MAN"
+          }
+         ]
+        },
+        {
+         "name": "ROUND 2",
+         "energy": "60",
+         "difficulty": "★4",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・ネコビタンA×3",
+         "enemies": [
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 3,
+           "name": "Hippoe"
+          },
+          {
+           "num": 783,
+           "name": "Giant PAC-MAN"
+          }
+         ]
+        },
+        {
+         "name": "ROUND 3",
+         "energy": "70",
+         "difficulty": "★5",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・ネコビタンB×3",
+         "enemies": [
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 3,
+           "name": "Hippoe"
+          },
+          {
+           "num": 783,
+           "name": "Giant PAC-MAN"
+          }
+         ]
+        },
+        {
+         "name": "ROUND 4",
+         "energy": "80",
+         "difficulty": "★6",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・ネコビタンC×3",
+         "enemies": [
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 3,
+           "name": "Hippoe"
+          },
+          {
+           "num": 783,
+           "name": "Giant PAC-MAN"
+          }
+         ]
+        },
+        {
+         "name": "ROUND 5",
+         "energy": "90",
+         "difficulty": "★7",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・レアチケット×1",
+         "enemies": [
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 3,
+           "name": "Hippoe"
+          },
+          {
+           "num": 783,
+           "name": "Giant PAC-MAN"
+          }
+         ]
+        },
+        {
+         "name": "ROUND 6",
+         "energy": "100",
+         "difficulty": "★8",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・キャッツアイ【EX】×1",
+         "enemies": [
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 42,
+           "name": "Celeboodle"
+          },
+          {
+           "num": 780,
+           "name": "Clyde Gory"
+          },
+          {
+           "num": 781,
+           "name": "Pinky Bear"
+          },
+          {
+           "num": 783,
+           "name": "Giant PAC-MAN"
+          }
+         ]
+        },
+        {
+         "name": "ROUND 7",
+         "energy": "110",
+         "difficulty": "★8",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・キャッツアイ【レア】×1",
+         "enemies": [
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 42,
+           "name": "Celeboodle"
+          },
+          {
+           "num": 780,
+           "name": "Clyde Gory"
+          },
+          {
+           "num": 781,
+           "name": "Pinky Bear"
+          },
+          {
+           "num": 783,
+           "name": "Giant PAC-MAN"
+          }
+         ]
+        },
+        {
+         "name": "ROUND 8",
+         "energy": "120",
+         "difficulty": "★9",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・キャッツアイ【激レア】×1",
+         "enemies": [
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 42,
+           "name": "Celeboodle"
+          },
+          {
+           "num": 780,
+           "name": "Clyde Gory"
+          },
+          {
+           "num": 781,
+           "name": "Pinky Bear"
+          },
+          {
+           "num": 783,
+           "name": "Giant PAC-MAN"
+          }
+         ]
+        },
+        {
+         "name": "ROUND 9",
+         "energy": "130",
+         "difficulty": "★9",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・キャッツアイ【超激レア】×1",
+         "enemies": [
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 42,
+           "name": "Celeboodle"
+          },
+          {
+           "num": 780,
+           "name": "Clyde Gory"
+          },
+          {
+           "num": 781,
+           "name": "Pinky Bear"
+          },
+          {
+           "num": 783,
+           "name": "Giant PAC-MAN"
+          }
+         ]
+        },
+        {
+         "name": "ROUND 10",
+         "energy": "140",
+         "difficulty": "★10",
+         "drop": "以下のアイテムから１つを必ず獲得できます。（１回だけ） ・キャッツアイ【伝説】×1",
+         "enemies": [
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 42,
+           "name": "Celeboodle"
+          },
+          {
+           "num": 780,
+           "name": "Clyde Gory"
+          },
+          {
+           "num": 781,
+           "name": "Pinky Bear"
+          },
+          {
+           "num": 783,
+           "name": "Giant PAC-MAN"
+          }
+         ]
+        }
+       ]
+      },
+      "baseline": true,
+      "foundAt": "2026-12-15T15:19:34.299616+00:00"
+     }
+    ],
+    "enemies": [
+     {
+      "num": 803,
+      "name": null,
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_803.png",
+      "baseline": true,
+      "foundAt": "2026-12-15T15:19:34.299616+00:00"
+     }
+    ],
+    "abilities": [
+     {
+      "num": 52,
+      "name": "妨害効果アップ",
+      "desc": "この能力を持ったキャラクターの体力が一定以下になると、妨害効果が強化されます。",
+      "url": "https://ponosgames.com/information/appli/battlecats/zukan/img/zukan_icon52.png",
+      "baseline": true,
+      "foundAt": "2026-12-15T15:19:34.299616+00:00"
+     }
+    ]
+   },
+   {
+    "version": "16.0",
+    "stages": [],
+    "enemies": [],
+    "abilities": [
+     {
+      "num": 51,
+      "name": "生産時間短縮",
+      "desc": "生産時間を短縮する能力が2回生産ごとに付与されます。（重複不可）",
+      "url": "https://ponosgames.com/information/appli/battlecats/zukan/img/zukan_icon51.png",
+      "baseline": true,
+      "foundAt": "2026-12-15T15:19:34.299616+00:00"
+     }
+    ]
+   }
+  ],
+  "tw": [
+   {
+    "version": "16.0",
+    "stages": [
+     {
+      "key": "S",
+      "name": "活動關卡",
+      "num": 435,
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/tw/S435.html",
+      "detail": {
+       "mapName": "暑假的最後趕作業",
+       "total": "全部3關卡",
+       "stages": [
+        {
+         "name": "8/29 觀察研究&勞作&習題",
+         "energy": "30",
+         "difficulty": "★1",
+         "drop": "百分之百獲得傳說的捕蟲網×5。(僅限1次)",
+         "enemies": [
+          {
+           "num": 0,
+           "name": "Doge"
+          },
+          {
+           "num": 1,
+           "name": "Snache"
+          },
+          {
+           "num": 14,
+           "name": "B.B.Bunny"
+          },
+          {
+           "num": 7,
+           "name": "Baa Baa"
+          },
+          {
+           "num": 4,
+           "name": "Pigge"
+          },
+          {
+           "num": 8,
+           "name": "Sir Seal"
+          }
+         ]
+        },
+        {
+         "name": "8/30 讀書心得&生活日記",
+         "energy": "50",
+         "difficulty": "★2",
+         "drop": "百分之百獲得傳說的捕蟲網×5。(僅限1次)",
+         "enemies": [
+          {
+           "num": 2,
+           "name": "Those Guys"
+          },
+          {
+           "num": 3,
+           "name": "Hippoe"
+          },
+          {
+           "num": 5,
+           "name": "Jackie Peng"
+          },
+          {
+           "num": 10,
+           "name": "Kang Roo"
+          },
+          {
+           "num": 8,
+           "name": "Sir Seal"
+          },
+          {
+           "num": 6,
+           "name": "Gory"
+          },
+          {
+           "num": 12,
+           "name": "Teacher Bear"
+          }
+         ]
+        },
+        {
+         "name": "8/31 逃避現實",
+         "energy": "100",
+         "difficulty": "★4",
+         "drop": "百分之百獲得稀有券×1。(僅限1次)",
+         "enemies": [
+          {
+           "num": 2,
+           "name": "Those Guys"
+          },
+          {
+           "num": 7,
+           "name": "Baa Baa"
+          },
+          {
+           "num": 13,
+           "name": "Croco"
+          },
+          {
+           "num": 46,
+           "name": "Doge Dark"
+          },
+          {
+           "num": 15,
+           "name": "Squire Rel"
+          },
+          {
+           "num": 10,
+           "name": "Kang Roo"
+          },
+          {
+           "num": 41,
+           "name": "Dagshund"
+          },
+          {
+           "num": 22,
+           "name": "Mooth"
+          },
+          {
+           "num": 31,
+           "name": "Master A."
+          }
+         ]
+        }
+       ]
+      },
+      "baseline": true,
+      "foundAt": "2026-12-15T15:19:34.299616+00:00"
+     },
+     {
+      "key": "C",
+      "name": "合作關卡",
+      "num": 272,
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/tw/C272.html",
+      "detail": {
+       "mapName": "PAC-MAN與貓咪",
+       "total": "全部10關卡",
+       "stages": [
+        {
+         "name": "開始前進不停歇",
+         "energy": "30",
+         "difficulty": "★2",
+         "drop": "無獎勵",
+         "enemies": [
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 0,
+           "name": "Doge"
+          },
+          {
+           "num": 6,
+           "name": "Gory"
+          },
+          {
+           "num": 780,
+           "name": "Clyde Gory"
+          }
+         ]
+        },
+        {
+         "name": "傳送通道的彼端",
+         "energy": "40",
+         "difficulty": "★3",
+         "drop": "無獎勵",
+         "enemies": [
+          {
+           "num": 1,
+           "name": "Snache"
+          },
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 2,
+           "name": "Those Guys"
+          },
+          {
+           "num": 10,
+           "name": "Kang Roo"
+          },
+          {
+           "num": 9,
+           "name": "Le'boin"
+          },
+          {
+           "num": 781,
+           "name": "Pinky Bear"
+          }
+         ]
+        },
+        {
+         "name": "將幽靈一網打盡",
+         "energy": "50",
+         "difficulty": "★3",
+         "drop": "無獎勵",
+         "enemies": [
+          {
+           "num": 781,
+           "name": "Pinky Bear"
+          },
+          {
+           "num": 15,
+           "name": "Squire Rel"
+          },
+          {
+           "num": 14,
+           "name": "B.B.Bunny"
+          },
+          {
+           "num": 11,
+           "name": "One Horn"
+          },
+          {
+           "num": 780,
+           "name": "Clyde Gory"
+          }
+         ]
+        },
+        {
+         "name": "直線移動的美學",
+         "energy": "60",
+         "difficulty": "★4",
+         "drop": "無獎勵",
+         "enemies": [
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 46,
+           "name": "Doge Dark"
+          },
+          {
+           "num": 780,
+           "name": "Clyde Gory"
+          },
+          {
+           "num": 48,
+           "name": "St. Pigge the 2nd"
+          },
+          {
+           "num": 31,
+           "name": "Master A."
+          }
+         ]
+        },
+        {
+         "name": "能量球你在哪裡",
+         "energy": "80",
+         "difficulty": "★5",
+         "drop": "無獎勵",
+         "enemies": [
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 9,
+           "name": "Le'boin"
+          },
+          {
+           "num": 2,
+           "name": "Those Guys"
+          },
+          {
+           "num": 42,
+           "name": "Celeboodle"
+          },
+          {
+           "num": 782,
+           "name": "Blinky Kory"
+          }
+         ]
+        },
+        {
+         "name": "無止盡邊走邊吃",
+         "energy": "100",
+         "difficulty": "★5",
+         "drop": "無獎勵",
+         "enemies": [
+          {
+           "num": 15,
+           "name": "Squire Rel"
+          },
+          {
+           "num": 39,
+           "name": "THE SLOTH"
+          },
+          {
+           "num": 780,
+           "name": "Clyde Gory"
+          },
+          {
+           "num": 781,
+           "name": "Pinky Bear"
+          },
+          {
+           "num": 41,
+           "name": "Dagshund"
+          }
+         ]
+        },
+        {
+         "name": "不逃跑正面迎戰",
+         "energy": "120",
+         "difficulty": "★6",
+         "drop": "無獎勵",
+         "enemies": [
+          {
+           "num": 46,
+           "name": "Doge Dark"
+          },
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 40,
+           "name": "Rain D."
+          },
+          {
+           "num": 52,
+           "name": "Shadow Boxer K"
+          },
+          {
+           "num": 33,
+           "name": "Otta-smack-u"
+          },
+          {
+           "num": 781,
+           "name": "Pinky Bear"
+          }
+         ]
+        },
+        {
+         "name": "拿高分的邀請函",
+         "energy": "150",
+         "difficulty": "★7",
+         "drop": "無獎勵",
+         "enemies": [
+          {
+           "num": 168,
+           "name": "Kroxo"
+          },
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 171,
+           "name": "Maawth"
+          },
+          {
+           "num": 184,
+           "name": "Mistress Celeboodle"
+          },
+          {
+           "num": 782,
+           "name": "Blinky Kory"
+          }
+         ]
+        },
+        {
+         "name": "豆子還是貓罐頭",
+         "energy": "180",
+         "difficulty": "★8",
+         "drop": "無獎勵",
+         "enemies": [
+          {
+           "num": 14,
+           "name": "B.B.Bunny"
+          },
+          {
+           "num": 113,
+           "name": "Heavenly Hippoe"
+          },
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 781,
+           "name": "Pinky Bear"
+          },
+          {
+           "num": 118,
+           "name": "Ginger Snache"
+          },
+          {
+           "num": 115,
+           "name": "Angelic Gory"
+          },
+          {
+           "num": 17,
+           "name": "Shy Boy"
+          },
+          {
+           "num": 38,
+           "name": "Bore"
+          }
+         ]
+        },
+        {
+         "name": "再也吃不下去了",
+         "energy": "200",
+         "difficulty": "★8",
+         "drop": "無獎勵",
+         "enemies": [
+          {
+           "num": 292,
+           "name": "Zroco"
+          },
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 780,
+           "name": "Clyde Gory"
+          },
+          {
+           "num": 285,
+           "name": "Znache"
+          },
+          {
+           "num": 290,
+           "name": "Zir Zeal"
+          },
+          {
+           "num": 782,
+           "name": "Blinky Kory"
+          }
+         ]
+        }
+       ]
+      },
+      "baseline": true,
+      "foundAt": "2026-12-15T15:19:34.299616+00:00"
+     },
+     {
+      "key": "A",
+      "name": "強襲關卡",
+      "num": 78,
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/tw/A078.html",
+      "detail": {
+       "mapName": "貓咪們的大逆襲",
+       "total": "全部15關卡",
+       "stages": [
+        {
+         "name": "殺意 Lv.1",
+         "energy": "50",
+         "difficulty": "★1",
+         "drop": "有機會獲得殺意貓。(僅限1次)",
+         "enemies": [
+          {
+           "num": 312,
+           "name": "Corrupted Cat Base"
+          },
+          {
+           "num": 311,
+           "name": "Killer Cat"
+          }
+         ]
+        },
+        {
+         "name": "殺意 Lv.2",
+         "energy": "60",
+         "difficulty": "★2",
+         "drop": "有機會獲得殺意坦克貓。(僅限1次)",
+         "enemies": [
+          {
+           "num": 312,
+           "name": "Corrupted Cat Base"
+          },
+          {
+           "num": 633,
+           "name": "Killer Tank Cat"
+          },
+          {
+           "num": 311,
+           "name": "Killer Cat"
+          }
+         ]
+        },
+        {
+         "name": "殺意 Lv.3",
+         "energy": "70",
+         "difficulty": "★3",
+         "drop": "有時候獲得殺意貓。(僅限1次)",
+         "enemies": [
+          {
+           "num": 312,
+           "name": "Corrupted Cat Base"
+          },
+          {
+           "num": 311,
+           "name": "Killer Cat"
+          }
+         ]
+        },
+        {
+         "name": "殺意 Lv.4",
+         "energy": "80",
+         "difficulty": "★4",
+         "drop": "有時候獲得殺意坦克貓。(僅限1次)",
+         "enemies": [
+          {
+           "num": 312,
+           "name": "Corrupted Cat Base"
+          },
+          {
+           "num": 633,
+           "name": "Killer Tank Cat"
+          },
+          {
+           "num": 311,
+           "name": "Killer Cat"
+          }
+         ]
+        },
+        {
+         "name": "殺意 Lv.5",
+         "energy": "90",
+         "difficulty": "★5",
+         "drop": "百分之百獲得殺意貓。(僅限1次)",
+         "enemies": [
+          {
+           "num": 312,
+           "name": "Corrupted Cat Base"
+          },
+          {
+           "num": 311,
+           "name": "Killer Cat"
+          }
+         ]
+        },
+        {
+         "name": "殺意 Lv.6",
+         "energy": "100",
+         "difficulty": "★6",
+         "drop": "有機會獲得殺意噁心貓。(僅限1次)",
+         "enemies": [
+          {
+           "num": 678,
+           "name": "Killer Axe Cat Base"
+          },
+          {
+           "num": 633,
+           "name": "Killer Tank Cat"
+          },
+          {
+           "num": 770,
+           "name": "Killer Cowbird Cat"
+          },
+          {
+           "num": 719,
+           "name": "Killer Gross Cat"
+          },
+          {
+           "num": 311,
+           "name": "Killer Cat"
+          }
+         ]
+        },
+        {
+         "name": "殺意 Lv.7",
+         "energy": "110",
+         "difficulty": "★7",
+         "drop": "有機會獲得殺意牛鳥貓。(僅限1次)",
+         "enemies": [
+          {
+           "num": 678,
+           "name": "Killer Axe Cat Base"
+          },
+          {
+           "num": 633,
+           "name": "Killer Tank Cat"
+          },
+          {
+           "num": 770,
+           "name": "Killer Cowbird Cat"
+          },
+          {
+           "num": 719,
+           "name": "Killer Gross Cat"
+          },
+          {
+           "num": 311,
+           "name": "Killer Cat"
+          }
+         ]
+        },
+        {
+         "name": "殺意 Lv.8",
+         "energy": "120",
+         "difficulty": "★7",
+         "drop": "百分之百獲得殺意坦克貓。(僅限1次)",
+         "enemies": [
+          {
+           "num": 678,
+           "name": "Killer Axe Cat Base"
+          },
+          {
+           "num": 633,
+           "name": "Killer Tank Cat"
+          },
+          {
+           "num": 770,
+           "name": "Killer Cowbird Cat"
+          },
+          {
+           "num": 719,
+           "name": "Killer Gross Cat"
+          },
+          {
+           "num": 311,
+           "name": "Killer Cat"
+          }
+         ]
+        },
+        {
+         "name": "殺意 Lv.9",
+         "energy": "130",
+         "difficulty": "★8",
+         "drop": "有時候獲得殺意噁心貓。(僅限1次)",
+         "enemies": [
+          {
+           "num": 678,
+           "name": "Killer Axe Cat Base"
+          },
+          {
+           "num": 633,
+           "name": "Killer Tank Cat"
+          },
+          {
+           "num": 770,
+           "name": "Killer Cowbird Cat"
+          },
+          {
+           "num": 719,
+           "name": "Killer Gross Cat"
+          },
+          {
+           "num": 311,
+           "name": "Killer Cat"
+          }
+         ]
+        },
+        {
+         "name": "殺意 Lv.10",
+         "energy": "140",
+         "difficulty": "★8",
+         "drop": "有時候獲得殺意牛鳥貓。(僅限1次)",
+         "enemies": [
+          {
+           "num": 678,
+           "name": "Killer Axe Cat Base"
+          },
+          {
+           "num": 633,
+           "name": "Killer Tank Cat"
+          },
+          {
+           "num": 770,
+           "name": "Killer Cowbird Cat"
+          },
+          {
+           "num": 719,
+           "name": "Killer Gross Cat"
+          },
+          {
+           "num": 311,
+           "name": "Killer Cat"
+          }
+         ]
+        },
+        {
+         "name": "殺意 Lv.11",
+         "energy": "150",
+         "difficulty": "★9",
+         "drop": "百分之百獲得殺意噁心貓。(僅限1次)",
+         "enemies": [
+          {
+           "num": 678,
+           "name": "Killer Axe Cat Base"
+          },
+          {
+           "num": 311,
+           "name": "Killer Cat"
+          },
+          {
+           "num": 46,
+           "name": "Doge Dark"
+          },
+          {
+           "num": 770,
+           "name": "Killer Cowbird Cat"
+          },
+          {
+           "num": 633,
+           "name": "Killer Tank Cat"
+          },
+          {
+           "num": 719,
+           "name": "Killer Gross Cat"
+          }
+         ]
+        },
+        {
+         "name": "殺意 Lv.12",
+         "energy": "160",
+         "difficulty": "★9",
+         "drop": "百分之百獲得殺意牛鳥貓。(僅限1次)",
+         "enemies": [
+          {
+           "num": 678,
+           "name": "Killer Axe Cat Base"
+          },
+          {
+           "num": 311,
+           "name": "Killer Cat"
+          },
+          {
+           "num": 46,
+           "name": "Doge Dark"
+          },
+          {
+           "num": 770,
+           "name": "Killer Cowbird Cat"
+          },
+          {
+           "num": 633,
+           "name": "Killer Tank Cat"
+          },
+          {
+           "num": 719,
+           "name": "Killer Gross Cat"
+          }
+         ]
+        },
+        {
+         "name": "殺意 Lv.13",
+         "energy": "170",
+         "difficulty": "★9",
+         "drop": "無獎勵",
+         "enemies": [
+          {
+           "num": 678,
+           "name": "Killer Axe Cat Base"
+          },
+          {
+           "num": 311,
+           "name": "Killer Cat"
+          },
+          {
+           "num": 46,
+           "name": "Doge Dark"
+          },
+          {
+           "num": 770,
+           "name": "Killer Cowbird Cat"
+          },
+          {
+           "num": 633,
+           "name": "Killer Tank Cat"
+          },
+          {
+           "num": 719,
+           "name": "Killer Gross Cat"
+          }
+         ]
+        },
+        {
+         "name": "殺意 Lv.14",
+         "energy": "180",
+         "difficulty": "★10",
+         "drop": "無獎勵",
+         "enemies": [
+          {
+           "num": 678,
+           "name": "Killer Axe Cat Base"
+          },
+          {
+           "num": 311,
+           "name": "Killer Cat"
+          },
+          {
+           "num": 46,
+           "name": "Doge Dark"
+          },
+          {
+           "num": 770,
+           "name": "Killer Cowbird Cat"
+          },
+          {
+           "num": 633,
+           "name": "Killer Tank Cat"
+          },
+          {
+           "num": 719,
+           "name": "Killer Gross Cat"
+          }
+         ]
+        },
+        {
+         "name": "殺意 Lv.MAX",
+         "energy": "190",
+         "difficulty": "★11",
+         "drop": "無獎勵",
+         "enemies": [
+          {
+           "num": 678,
+           "name": "Killer Axe Cat Base"
+          },
+          {
+           "num": 311,
+           "name": "Killer Cat"
+          },
+          {
+           "num": 46,
+           "name": "Doge Dark"
+          },
+          {
+           "num": 770,
+           "name": "Killer Cowbird Cat"
+          },
+          {
+           "num": 633,
+           "name": "Killer Tank Cat"
+          },
+          {
+           "num": 719,
+           "name": "Killer Gross Cat"
+          }
+         ]
+        }
+       ]
+      },
+      "baseline": true,
+      "foundAt": "2026-12-15T15:19:34.299616+00:00"
+     },
+     {
+      "key": "V",
+      "name": "貓咪塔",
+      "num": 11,
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/tw/V011.html",
+      "detail": {
+       "mapName": "魅惑的墮天樓",
+       "total": "全部30關卡",
+       "stages": [
+        {
+         "name": "1樓",
+         "energy": "40",
+         "difficulty": "★1",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・加速×1",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 3,
+           "name": "Hippoe"
+          }
+         ]
+        },
+        {
+         "name": "2樓",
+         "energy": "40",
+         "difficulty": "★1",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・土豪貓×1",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 14,
+           "name": "B.B.Bunny"
+          },
+          {
+           "num": 4,
+           "name": "Pigge"
+          },
+          {
+           "num": 8,
+           "name": "Sir Seal"
+          }
+         ]
+        },
+        {
+         "name": "3樓",
+         "energy": "40",
+         "difficulty": "★2",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・貓型電腦×1",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 1,
+           "name": "Snache"
+          },
+          {
+           "num": 2,
+           "name": "Those Guys"
+          },
+          {
+           "num": 15,
+           "name": "Squire Rel"
+          },
+          {
+           "num": 13,
+           "name": "Croco"
+          },
+          {
+           "num": 6,
+           "name": "Gory"
+          }
+         ]
+        },
+        {
+         "name": "4樓",
+         "energy": "40",
+         "difficulty": "★2",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・洞悉先機×1",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 4,
+           "name": "Pigge"
+          },
+          {
+           "num": 15,
+           "name": "Squire Rel"
+          },
+          {
+           "num": 11,
+           "name": "One Horn"
+          }
+         ]
+        },
+        {
+         "name": "5樓",
+         "energy": "80",
+         "difficulty": "★2",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・貓咪轉蛋券×5",
+         "enemies": [
+          {
+           "num": 22,
+           "name": "Mooth"
+          },
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 13,
+           "name": "Croco"
+          },
+          {
+           "num": 9,
+           "name": "Le'boin"
+          }
+         ]
+        },
+        {
+         "name": "6樓",
+         "energy": "80",
+         "difficulty": "★3",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・狙擊手×1",
+         "enemies": [
+          {
+           "num": 1,
+           "name": "Snache"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          },
+          {
+           "num": 15,
+           "name": "Squire Rel"
+          }
+         ]
+        },
+        {
+         "name": "7樓",
+         "energy": "80",
+         "difficulty": "★3",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・首領旗×1",
+         "enemies": [
+          {
+           "num": 13,
+           "name": "Croco"
+          },
+          {
+           "num": 2,
+           "name": "Those Guys"
+          },
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 12,
+           "name": "Teacher Bear"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          }
+         ]
+        },
+        {
+         "name": "8樓",
+         "energy": "80",
+         "difficulty": "★4",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・喵力達A×5",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 114,
+           "name": "Gabriel"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          },
+          {
+           "num": 17,
+           "name": "Shy Boy"
+          }
+         ]
+        },
+        {
+         "name": "9樓",
+         "energy": "80",
+         "difficulty": "★4",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・稀有券×1",
+         "enemies": [
+          {
+           "num": 284,
+           "name": "Zoge"
+          },
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 289,
+           "name": "Zory"
+          },
+          {
+           "num": 48,
+           "name": "St. Pigge the 2nd"
+          },
+          {
+           "num": 292,
+           "name": "Zroco"
+          }
+         ]
+        },
+        {
+         "name": "10樓",
+         "energy": "120",
+         "difficulty": "★5",
+         "drop": "百分之百獲得咖啡師貓。(僅限1次)",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 775,
+           "name": null
+          },
+          {
+           "num": 15,
+           "name": "Squire Rel"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          }
+         ]
+        },
+        {
+         "name": "11樓",
+         "energy": "120",
+         "difficulty": "★5",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・喵力達B×5",
+         "enemies": [
+          {
+           "num": 46,
+           "name": "Doge Dark"
+          },
+          {
+           "num": 51,
+           "name": "Gory Dark"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          },
+          {
+           "num": 52,
+           "name": "Shadow Boxer K"
+          }
+         ]
+        },
+        {
+         "name": "12樓",
+         "energy": "120",
+         "difficulty": "★5",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・喵力達C×3",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 14,
+           "name": "B.B.Bunny"
+          },
+          {
+           "num": 47,
+           "name": "Metal Hippoe"
+          },
+          {
+           "num": 751,
+           "name": "Malizabeth"
+          },
+          {
+           "num": 753,
+           "name": "Baron Face"
+          },
+          {
+           "num": 33,
+           "name": "Otta-smack-u"
+          }
+         ]
+        },
+        {
+         "name": "13樓",
+         "energy": "120",
+         "difficulty": "★6",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・綠色貓薄荷種子×5",
+         "enemies": [
+          {
+           "num": 118,
+           "name": "Ginger Snache"
+          },
+          {
+           "num": 23,
+           "name": "Dark Emperor Nyandam"
+          },
+          {
+           "num": 554,
+           "name": "Cerberus Kids"
+          },
+          {
+           "num": 552,
+           "name": "Aku Doge"
+          },
+          {
+           "num": 751,
+           "name": "Malizabeth"
+          },
+          {
+           "num": 556,
+           "name": "Aku Gory"
+          }
+         ]
+        },
+        {
+         "name": "14樓",
+         "energy": "120",
+         "difficulty": "★6",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・紫色貓薄荷種子×5",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 1,
+           "name": "Snache"
+          },
+          {
+           "num": 46,
+           "name": "Doge Dark"
+          },
+          {
+           "num": 2,
+           "name": "Those Guys"
+          },
+          {
+           "num": 14,
+           "name": "B.B.Bunny"
+          },
+          {
+           "num": 755,
+           "name": "Countess Koryessa"
+          },
+          {
+           "num": 51,
+           "name": "Gory Dark"
+          }
+         ]
+        },
+        {
+         "name": "15樓",
+         "energy": "160",
+         "difficulty": "★6",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・貓咪轉蛋券×5",
+         "enemies": [
+          {
+           "num": 168,
+           "name": "Kroxo"
+          },
+          {
+           "num": 753,
+           "name": "Baron Face"
+          },
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 169,
+           "name": "Hyppoh"
+          },
+          {
+           "num": 178,
+           "name": "Elizabeth the LVIth"
+          },
+          {
+           "num": 172,
+           "name": "LeMurr"
+          }
+         ]
+        },
+        {
+         "name": "16樓",
+         "energy": "160",
+         "difficulty": "★7",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・紅色貓薄荷種子×5",
+         "enemies": [
+          {
+           "num": 2,
+           "name": "Those Guys"
+          },
+          {
+           "num": 754,
+           "name": "Archbaron Face"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          },
+          {
+           "num": 52,
+           "name": "Shadow Boxer K"
+          }
+         ]
+        },
+        {
+         "name": "17樓",
+         "energy": "160",
+         "difficulty": "★7",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・藍色貓薄荷種子×5",
+         "enemies": [
+          {
+           "num": 114,
+           "name": "Gabriel"
+          },
+          {
+           "num": 751,
+           "name": "Malizabeth"
+          },
+          {
+           "num": 756,
+           "name": "High Countess Koryessa"
+          },
+          {
+           "num": 115,
+           "name": "Angelic Gory"
+          }
+         ]
+        },
+        {
+         "name": "18樓",
+         "energy": "160",
+         "difficulty": "★8",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・黃色貓薄荷種子×5",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 169,
+           "name": "Hyppoh"
+          },
+          {
+           "num": 42,
+           "name": "Celeboodle"
+          },
+          {
+           "num": 182,
+           "name": "Scissoroo"
+          },
+          {
+           "num": 175,
+           "name": "Ursamajor"
+          },
+          {
+           "num": 38,
+           "name": "Bore"
+          },
+          {
+           "num": 40,
+           "name": "Rain D."
+          }
+         ]
+        },
+        {
+         "name": "19樓",
+         "energy": "160",
+         "difficulty": "★8",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・稀有券×1",
+         "enemies": [
+          {
+           "num": 754,
+           "name": "Archbaron Face"
+          },
+          {
+           "num": 146,
+           "name": "Trolly Blogger"
+          },
+          {
+           "num": 751,
+           "name": "Malizabeth"
+          },
+          {
+           "num": 755,
+           "name": "Countess Koryessa"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          }
+         ]
+        },
+        {
+         "name": "20樓",
+         "energy": "200",
+         "difficulty": "★8",
+         "drop": "百分之百獲得司令官貓。(僅限1次)",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          },
+          {
+           "num": 182,
+           "name": "Scissoroo"
+          },
+          {
+           "num": 751,
+           "name": "Malizabeth"
+          },
+          {
+           "num": 776,
+           "name": null
+          },
+          {
+           "num": 43,
+           "name": "H. Nah"
+          }
+         ]
+        },
+        {
+         "name": "21樓",
+         "energy": "200",
+         "difficulty": "★9",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・綠色貓薄荷×3",
+         "enemies": [
+          {
+           "num": 753,
+           "name": "Baron Face"
+          },
+          {
+           "num": 18,
+           "name": "The Face"
+          },
+          {
+           "num": 553,
+           "name": "Sinner Snache"
+          },
+          {
+           "num": 17,
+           "name": "Shy Boy"
+          },
+          {
+           "num": 174,
+           "name": "I.M. Phace"
+          },
+          {
+           "num": 751,
+           "name": "Malizabeth"
+          },
+          {
+           "num": 555,
+           "name": "Condemned Peng"
+          },
+          {
+           "num": 556,
+           "name": "Aku Gory"
+          }
+         ]
+        },
+        {
+         "name": "22樓",
+         "energy": "200",
+         "difficulty": "★9",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・紫色貓薄荷×3",
+         "enemies": [
+          {
+           "num": 607,
+           "name": "J.J. Jackrabbit"
+          },
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          },
+          {
+           "num": 751,
+           "name": "Malizabeth"
+          },
+          {
+           "num": 745,
+           "name": "Darkmadillo"
+          },
+          {
+           "num": 280,
+           "name": "Razorback"
+          },
+          {
+           "num": 185,
+           "name": "Professor A."
+          }
+         ]
+        },
+        {
+         "name": "23樓",
+         "energy": "200",
+         "difficulty": "★9",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・紅色貓薄荷×3",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 114,
+           "name": "Gabriel"
+          },
+          {
+           "num": 254,
+           "name": "Mr. Angel"
+          },
+          {
+           "num": 205,
+           "name": "Capy"
+          },
+          {
+           "num": 125,
+           "name": "Angelic Sleipnir"
+          },
+          {
+           "num": 754,
+           "name": "Archbaron Face"
+          }
+         ]
+        },
+        {
+         "name": "24樓",
+         "energy": "200",
+         "difficulty": "★9",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・藍色貓薄荷×3",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          },
+          {
+           "num": 751,
+           "name": "Malizabeth"
+          },
+          {
+           "num": 146,
+           "name": "Trolly Blogger"
+          },
+          {
+           "num": 173,
+           "name": "Helmut Krabbe"
+          },
+          {
+           "num": 207,
+           "name": "Brollow"
+          },
+          {
+           "num": 113,
+           "name": "Heavenly Hippoe"
+          },
+          {
+           "num": 289,
+           "name": "Zory"
+          }
+         ]
+        },
+        {
+         "name": "25樓",
+         "energy": "200",
+         "difficulty": "★9",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・貓咪轉蛋券×5",
+         "enemies": [
+          {
+           "num": 46,
+           "name": "Doge Dark"
+          },
+          {
+           "num": 52,
+           "name": "Shadow Boxer K"
+          },
+          {
+           "num": 168,
+           "name": "Kroxo"
+          },
+          {
+           "num": 210,
+           "name": "Elder Sloth"
+          },
+          {
+           "num": 175,
+           "name": "Ursamajor"
+          },
+          {
+           "num": 755,
+           "name": "Countess Koryessa"
+          }
+         ]
+        },
+        {
+         "name": "26樓",
+         "energy": "200",
+         "difficulty": "★9",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・黃色貓薄荷×3",
+         "enemies": [
+          {
+           "num": 56,
+           "name": "Metal One Horn"
+          },
+          {
+           "num": 54,
+           "name": "Super Metal Hippoe"
+          },
+          {
+           "num": 59,
+           "name": "Sir Metal Seal"
+          },
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          },
+          {
+           "num": 751,
+           "name": "Malizabeth"
+          }
+         ]
+        },
+        {
+         "name": "27樓",
+         "energy": "200",
+         "difficulty": "★10",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・貓眼石【EX】×3",
+         "enemies": [
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          },
+          {
+           "num": 33,
+           "name": "Otta-smack-u"
+          },
+          {
+           "num": 124,
+           "name": "Dark Otter"
+          },
+          {
+           "num": 34,
+           "name": "Kory"
+          },
+          {
+           "num": 756,
+           "name": "High Countess Koryessa"
+          }
+         ]
+        },
+        {
+         "name": "28樓",
+         "energy": "200",
+         "difficulty": "★10",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・貓眼石【稀有】×3",
+         "enemies": [
+          {
+           "num": 751,
+           "name": "Malizabeth"
+          },
+          {
+           "num": 292,
+           "name": "Zroco"
+          },
+          {
+           "num": 552,
+           "name": "Aku Doge"
+          },
+          {
+           "num": 468,
+           "name": "Zuche"
+          },
+          {
+           "num": 558,
+           "name": "Fallen Bear"
+          },
+          {
+           "num": 293,
+           "name": "Lord Gravey"
+          }
+         ]
+        },
+        {
+         "name": "29樓",
+         "energy": "200",
+         "difficulty": "★10",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・貓眼石【激稀有】×3",
+         "enemies": [
+          {
+           "num": 756,
+           "name": "High Countess Koryessa"
+          },
+          {
+           "num": 46,
+           "name": "Doge Dark"
+          },
+          {
+           "num": 51,
+           "name": "Gory Dark"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          },
+          {
+           "num": 754,
+           "name": "Archbaron Face"
+          },
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 118,
+           "name": "Ginger Snache"
+          },
+          {
+           "num": 8,
+           "name": "Sir Seal"
+          }
+         ]
+        },
+        {
+         "name": "頂樓",
+         "energy": "200",
+         "difficulty": "★10",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・貓眼石【超激稀有】×3",
+         "enemies": [
+          {
+           "num": 750,
+           "name": "Kaijin Doge"
+          },
+          {
+           "num": 752,
+           "name": "Madam Peng"
+          },
+          {
+           "num": 115,
+           "name": "Angelic Gory"
+          },
+          {
+           "num": 777,
+           "name": null
+          },
+          {
+           "num": 40,
+           "name": "Rain D."
+          },
+          {
+           "num": 114,
+           "name": "Gabriel"
+          },
+          {
+           "num": 261,
+           "name": "Boraphim"
+          },
+          {
+           "num": 722,
+           "name": "Puffzerker"
+          }
+         ]
+        }
+       ]
+      },
+      "baseline": true,
+      "foundAt": "2026-12-15T15:19:34.299616+00:00"
+     },
+     {
+      "key": "NA",
+      "name": "真・傳奇關卡",
+      "num": 48,
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/tw/NA048.html",
+      "detail": {
+       "mapName": "古代神木",
+       "total": "全部1關卡",
+       "stages": [
+        {
+         "name": "起源的覺醒",
+         "energy": "300",
+         "difficulty": "★11",
+         "drop": "百分之百獲得遠古的蛋：N000。(僅限1次)",
+         "enemies": [
+          {
+           "num": 632,
+           "name": "Origin Base"
+          },
+          {
+           "num": 629,
+           "name": "Zero Luza"
+          },
+          {
+           "num": 15,
+           "name": "Squire Rel"
+          },
+          {
+           "num": 412,
+           "name": "Sir Rel"
+          },
+          {
+           "num": 407,
+           "name": "Relic Doge"
+          },
+          {
+           "num": 603,
+           "name": "Wild Doge"
+          },
+          {
+           "num": 538,
+           "name": "Bore Jr."
+          },
+          {
+           "num": 42,
+           "name": "Celeboodle"
+          }
+         ]
+        }
+       ]
+      },
+      "baseline": true,
+      "foundAt": "2026-12-15T15:19:34.299616+00:00"
+     },
+     {
+      "key": "ND",
+      "name": "零傳奇關卡",
+      "num": 37,
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/tw/ND037.html",
+      "detail": {
+       "mapName": "舞動解放區",
+       "total": "全部6關卡",
+       "stages": [
+        {
+         "name": "倫巴風情酒吧",
+         "energy": "200",
+         "difficulty": "★12",
+         "drop": "奇蹟似的獲得洞悉先機×1。(不限次數)",
+         "enemies": [
+          {
+           "num": 46,
+           "name": "Doge Dark"
+          },
+          {
+           "num": 552,
+           "name": "Aku Doge"
+          },
+          {
+           "num": 697,
+           "name": "Diabrollow"
+          },
+          {
+           "num": 692,
+           "name": "Doctor K.O."
+          },
+          {
+           "num": 557,
+           "name": "Le'Behemoth"
+          },
+          {
+           "num": 23,
+           "name": "Dark Emperor Nyandam"
+          },
+          {
+           "num": 792,
+           "name": "Mini Perfect Cyclone"
+          }
+         ]
+        },
+        {
+         "name": "土下座華爾滋",
+         "energy": "180",
+         "difficulty": "★12",
+         "drop": "奇蹟似的獲得土豪貓×1。(不限次數)",
+         "enemies": [
+          {
+           "num": 497,
+           "name": "Croconator"
+          },
+          {
+           "num": 418,
+           "name": "Ribbo"
+          },
+          {
+           "num": 361,
+           "name": "Star Peng"
+          },
+          {
+           "num": 168,
+           "name": "Kroxo"
+          },
+          {
+           "num": 723,
+           "name": "Commander Ostromeda"
+          },
+          {
+           "num": 366,
+           "name": "Spacefish Jones"
+          },
+          {
+           "num": 56,
+           "name": "Metal One Horn"
+          },
+          {
+           "num": 694,
+           "name": "Techn-Old Hyena"
+          },
+          {
+           "num": 47,
+           "name": "Metal Hippoe"
+          }
+         ]
+        },
+        {
+         "name": "缺氧窒息之舞",
+         "energy": "210",
+         "difficulty": "★12",
+         "drop": "奇蹟似的獲得狙擊手×1。(不限次數)",
+         "enemies": [
+          {
+           "num": 146,
+           "name": "Trolly Blogger"
+          },
+          {
+           "num": 123,
+           "name": "Pigeon de Sable"
+          },
+          {
+           "num": 22,
+           "name": "Mooth"
+          },
+          {
+           "num": 498,
+           "name": "Gobble"
+          },
+          {
+           "num": 2,
+           "name": "Those Guys"
+          },
+          {
+           "num": 431,
+           "name": "Bakoo"
+          },
+          {
+           "num": 682,
+           "name": "Dark Dober"
+          }
+         ]
+        },
+        {
+         "name": "嘻哈國會質詢",
+         "energy": "220",
+         "difficulty": "★12",
+         "drop": "奇蹟似的獲得貓型電腦×1。(不限次數)",
+         "enemies": [
+          {
+           "num": 469,
+           "name": "The Thrillerz"
+          },
+          {
+           "num": 5,
+           "name": "Jackie Peng"
+          },
+          {
+           "num": 36,
+           "name": "Duche"
+          },
+          {
+           "num": 2,
+           "name": "Those Guys"
+          },
+          {
+           "num": 288,
+           "name": "Zackie Peng"
+          },
+          {
+           "num": 495,
+           "name": "Kappy Jr."
+          },
+          {
+           "num": 744,
+           "name": "Deathshund"
+          },
+          {
+           "num": 792,
+           "name": "Mini Perfect Cyclone"
+          }
+         ]
+        },
+        {
+         "name": "臨檢盤查舞步",
+         "energy": "210",
+         "difficulty": "★12",
+         "drop": "奇蹟似的獲得加速×1。(不限次數)",
+         "enemies": [
+          {
+           "num": 679,
+           "name": "Dogenstein"
+          },
+          {
+           "num": 254,
+           "name": "Mr. Angel"
+          },
+          {
+           "num": 184,
+           "name": "Mistress Celeboodle"
+          },
+          {
+           "num": 172,
+           "name": "LeMurr"
+          },
+          {
+           "num": 211,
+           "name": "Bun Bun Symbiote"
+          },
+          {
+           "num": 615,
+           "name": "Great Angel Chibinel"
+          },
+          {
+           "num": 680,
+           "name": "Tarsiriel"
+          },
+          {
+           "num": 379,
+           "name": "Winged Pigge"
+          }
+         ]
+        },
+        {
+         "name": "熬夜後跳森巴",
+         "energy": "240",
+         "difficulty": "★12",
+         "drop": "奇蹟似的獲得土豪貓×1。(不限次數)",
+         "enemies": [
+          {
+           "num": 114,
+           "name": "Gabriel"
+          },
+          {
+           "num": 10,
+           "name": "Kang Roo"
+          },
+          {
+           "num": 554,
+           "name": "Cerberus Kids"
+          },
+          {
+           "num": 585,
+           "name": "Sathankhamun VIII"
+          },
+          {
+           "num": 513,
+           "name": "St. Dober"
+          },
+          {
+           "num": 658,
+           "name": "Mini Angel Cyclone"
+          }
+         ]
+        }
+       ]
+      },
+      "baseline": true,
+      "foundAt": "2026-12-15T15:19:34.299616+00:00"
+     },
+     {
+      "key": "N",
+      "name": "傳奇關卡",
+      "num": 48,
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/tw/N048.html",
+      "detail": {
+       "mapName": "古代研究所",
+       "total": "全部1關卡",
+       "stages": [
+        {
+         "name": "太古之力",
+         "energy": "200",
+         "difficulty": "★9",
+         "drop": "百分之百獲得噴噴貓騎士。(僅限1次)",
+         "enemies": [
+          {
+           "num": 272,
+           "name": "Li'l Bun Bun"
+          },
+          {
+           "num": 0,
+           "name": "Doge"
+          },
+          {
+           "num": 1,
+           "name": "Snache"
+          },
+          {
+           "num": 2,
+           "name": "Those Guys"
+          },
+          {
+           "num": 114,
+           "name": "Gabriel"
+          },
+          {
+           "num": 13,
+           "name": "Croco"
+          },
+          {
+           "num": 46,
+           "name": "Doge Dark"
+          },
+          {
+           "num": 118,
+           "name": "Ginger Snache"
+          },
+          {
+           "num": 405,
+           "name": "Mecha-Bun"
+          }
+         ]
+        }
+       ]
+      },
+      "baseline": true,
+      "foundAt": "2026-12-15T15:19:34.299616+00:00"
+     },
+     {
+      "key": "B",
+      "name": "地底迷宮",
+      "num": 51,
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/tw/B051.html",
+      "detail": {
+       "mapName": "進化的惡貓薄荷",
+       "total": "全部4關卡",
+       "stages": [
+        {
+         "name": "惡魔的自言自語 超級難",
+         "energy": null,
+         "difficulty": "★8",
+         "drop": "偶爾獲得惡貓薄荷種子×1。(不限次數)",
+         "enemies": [
+          {
+           "num": 552,
+           "name": "Aku Doge"
+          },
+          {
+           "num": 46,
+           "name": "Doge Dark"
+          },
+          {
+           "num": 556,
+           "name": "Aku Gory"
+          },
+          {
+           "num": 51,
+           "name": "Gory Dark"
+          },
+          {
+           "num": 149,
+           "name": "Le'noir"
+          }
+         ]
+        },
+        {
+         "name": "惡魔的自言自語 極難",
+         "energy": null,
+         "difficulty": "★9",
+         "drop": "有機會獲得惡貓薄荷種子×1。(不限次數)",
+         "enemies": [
+          {
+           "num": 554,
+           "name": "Cerberus Kids"
+          },
+          {
+           "num": 552,
+           "name": "Aku Doge"
+          },
+          {
+           "num": 40,
+           "name": "Rain D."
+          },
+          {
+           "num": 41,
+           "name": "Dagshund"
+          },
+          {
+           "num": 33,
+           "name": "Otta-smack-u"
+          }
+         ]
+        },
+        {
+         "name": "惡魔的喃喃細語 極難",
+         "energy": null,
+         "difficulty": "★9",
+         "drop": "百分之百獲得惡貓薄荷種子×1。(不限次數)",
+         "enemies": [
+          {
+           "num": 574,
+           "name": "Aku Altar"
+          },
+          {
+           "num": 584,
+           "name": "Miz Devil"
+          },
+          {
+           "num": 114,
+           "name": "Gabriel"
+          },
+          {
+           "num": 552,
+           "name": "Aku Doge"
+          },
+          {
+           "num": 556,
+           "name": "Aku Gory"
+          },
+          {
+           "num": 160,
+           "name": "Chickful A"
+          }
+         ]
+        },
+        {
+         "name": "惡魔的喃喃細語 超極難",
+         "energy": null,
+         "difficulty": "★9",
+         "drop": "有機會獲得惡貓薄荷種子×2。(不限次數) 百分之百獲得惡貓薄荷種子×1。(不限次數) ※有複數獎勵時，每次只能獲得其中1種。 ※如果已經獲得獎勵「惡貓薄荷種子×2」，則無法獲得「惡貓薄荷種子×1」。",
+         "enemies": [
+          {
+           "num": 574,
+           "name": "Aku Altar"
+          },
+          {
+           "num": 554,
+           "name": "Cerberus Kids"
+          },
+          {
+           "num": 584,
+           "name": "Miz Devil"
+          },
+          {
+           "num": 553,
+           "name": "Sinner Snache"
+          },
+          {
+           "num": 555,
+           "name": "Condemned Peng"
+          },
+          {
+           "num": 558,
+           "name": "Fallen Bear"
+          }
+         ]
+        }
+       ]
+      },
+      "baseline": true,
+      "foundAt": "2026-12-15T15:19:34.299616+00:00"
+     },
+     {
+      "key": "CA",
+      "name": "合作強襲",
+      "num": 27,
+      "url": "https://ponosgames.com/information/appli/battlecats/stage/tw/CA027.html",
+      "detail": {
+       "mapName": "強襲！巨大PAC-MAN",
+       "total": "全部10關卡",
+       "stages": [
+        {
+         "name": "ROUND 1",
+         "energy": "50",
+         "difficulty": "★3",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・XP＋100,000",
+         "enemies": [
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 3,
+           "name": "Hippoe"
+          },
+          {
+           "num": 783,
+           "name": "Giant PAC-MAN"
+          }
+         ]
+        },
+        {
+         "name": "ROUND 2",
+         "energy": "60",
+         "difficulty": "★4",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・喵力達A×3",
+         "enemies": [
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 3,
+           "name": "Hippoe"
+          },
+          {
+           "num": 783,
+           "name": "Giant PAC-MAN"
+          }
+         ]
+        },
+        {
+         "name": "ROUND 3",
+         "energy": "70",
+         "difficulty": "★5",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・喵力達B×3",
+         "enemies": [
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 3,
+           "name": "Hippoe"
+          },
+          {
+           "num": 783,
+           "name": "Giant PAC-MAN"
+          }
+         ]
+        },
+        {
+         "name": "ROUND 4",
+         "energy": "80",
+         "difficulty": "★6",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・喵力達C×3",
+         "enemies": [
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 3,
+           "name": "Hippoe"
+          },
+          {
+           "num": 783,
+           "name": "Giant PAC-MAN"
+          }
+         ]
+        },
+        {
+         "name": "ROUND 5",
+         "energy": "90",
+         "difficulty": "★7",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・稀有券×1",
+         "enemies": [
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 3,
+           "name": "Hippoe"
+          },
+          {
+           "num": 783,
+           "name": "Giant PAC-MAN"
+          }
+         ]
+        },
+        {
+         "name": "ROUND 6",
+         "energy": "100",
+         "difficulty": "★8",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・貓眼石【EX】×1",
+         "enemies": [
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 42,
+           "name": "Celeboodle"
+          },
+          {
+           "num": 780,
+           "name": "Clyde Gory"
+          },
+          {
+           "num": 781,
+           "name": "Pinky Bear"
+          },
+          {
+           "num": 783,
+           "name": "Giant PAC-MAN"
+          }
+         ]
+        },
+        {
+         "name": "ROUND 7",
+         "energy": "110",
+         "difficulty": "★8",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・貓眼石【稀有】×1",
+         "enemies": [
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 42,
+           "name": "Celeboodle"
+          },
+          {
+           "num": 780,
+           "name": "Clyde Gory"
+          },
+          {
+           "num": 781,
+           "name": "Pinky Bear"
+          },
+          {
+           "num": 783,
+           "name": "Giant PAC-MAN"
+          }
+         ]
+        },
+        {
+         "name": "ROUND 8",
+         "energy": "120",
+         "difficulty": "★9",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・貓眼石【激稀有】×1",
+         "enemies": [
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 42,
+           "name": "Celeboodle"
+          },
+          {
+           "num": 780,
+           "name": "Clyde Gory"
+          },
+          {
+           "num": 781,
+           "name": "Pinky Bear"
+          },
+          {
+           "num": 783,
+           "name": "Giant PAC-MAN"
+          }
+         ]
+        },
+        {
+         "name": "ROUND 9",
+         "energy": "130",
+         "difficulty": "★9",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・貓眼石【超激稀有】×1",
+         "enemies": [
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 42,
+           "name": "Celeboodle"
+          },
+          {
+           "num": 780,
+           "name": "Clyde Gory"
+          },
+          {
+           "num": 781,
+           "name": "Pinky Bear"
+          },
+          {
+           "num": 783,
+           "name": "Giant PAC-MAN"
+          }
+         ]
+        },
+        {
+         "name": "ROUND 10",
+         "energy": "140",
+         "difficulty": "★10",
+         "drop": "百分之百可以獲得以下其中1個獎勵。(僅限1次) ・貓眼石【傳說】×1",
+         "enemies": [
+          {
+           "num": 779,
+           "name": "Inky Doge"
+          },
+          {
+           "num": 42,
+           "name": "Celeboodle"
+          },
+          {
+           "num": 780,
+           "name": "Clyde Gory"
+          },
+          {
+           "num": 781,
+           "name": "Pinky Bear"
+          },
+          {
+           "num": 783,
+           "name": "Giant PAC-MAN"
+          }
+         ]
+        }
+       ]
+      },
+      "baseline": true,
+      "foundAt": "2026-12-15T15:19:34.299616+00:00"
+     }
+    ],
+    "enemies": [],
+    "abilities": [
+     {
+      "num": 51,
+      "name": "生產時間縮短",
+      "desc": "縮短角色的生產所需時間。本角色每生產2次時會獲得此能力（效果無法重複）",
+      "url": "https://ponosgames.com/information/appli/battlecats/zukan/img/zukan_icon51.png",
+      "baseline": true,
+      "foundAt": "2026-12-15T15:19:34.299616+00:00"
+     }
+    ]
+   }
+  ]
+ },
  "schedule": {
   "tw": {
    "gachas": [
