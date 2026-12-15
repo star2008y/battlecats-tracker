@@ -163,9 +163,7 @@ function watchersHtml(){
   return header()+`<div class="row"><button class="btn btn-quiet btn-sm" onclick="go({page:'home'})">← 首頁</button>
     <span class="heading heading-lg">監測項目</span></div>`+blocks+footerHtml();
 }
-function footerHtml(){
-  return `<footer class="small muted">資料自己抓：PONOS 官網探測＋關卡頁解析＋官方圖鑑能力＋App Store 版本號，只顯示官方網站抓得到的內容。不用 APK、不用 JDB 資料。非官方網站，與 PONOS 無關。</footer>`;
-}
+function footerHtml(){return "";}
 function render(keepFocus){
   if(!DATA)return;
   const active=document.activeElement, sel=active&&active.selectionStart;
