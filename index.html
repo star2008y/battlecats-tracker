@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>貓戰活動追蹤｜貓咪大戰爭</title>
-<meta name="description" content="貓咪大戰爭台版／日版追蹤：PONOS 官網新發現、依版本分區的新關卡/新敵人/新能力/新增貓咪/三階/四階/本能/超本能/數值調整/轉蛋圖、轉蛋與活動排程。">
+<meta name="description" content="貓咪大戰爭台版／日版追蹤：PONOS 官網新發現、依版本分區的新關卡/新敵人/新能力/轉蛋圖。只抓官方網站抓得到的。">
 <link rel="stylesheet" href="https://ui.master.co/base.css">
 <link rel="stylesheet" href="https://ui.master.co/standalone.css">
 <style>
@@ -76,13 +76,6 @@ h2.sec{font-size:1.3rem;font-weight:900;margin:26px 0 10px;display:flex;justify-
 .icon-item{display:flex;gap:10px;align-items:center;border:1px solid var(--border);border-radius:10px;padding:8px 12px;background:var(--bg);max-width:100%}
 .icon-item img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:8px}
 .gacha-img{width:100%;max-width:430px;border-radius:10px;border:1px solid var(--border);display:block}
-.sched-grid{display:grid;gap:12px}
-@media(min-width:640px){.sched-grid{grid-template-columns:1fr 1fr}}
-.sched-row{display:block;padding:10px 14px;border-top:1px solid var(--border);text-decoration:none}
-.sched-row:first-child{border-top:none}
-.soon{color:var(--signal);font-weight:800}
-.live{color:var(--ok);font-weight:800}
-.soon-badge{background:light-dark(#fef3c7,#4a3a08);color:var(--signal);border-radius:99px;padding:0 8px;font-size:.74rem;font-weight:900}
 .watch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:640px){.watch-grid{grid-template-columns:repeat(3,1fr)}}
 .watch{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
@@ -104,7 +97,7 @@ footer{color:var(--muted);font-size:.85rem;margin-top:34px;border-top:1px solid 
     <button class="gold-btn" id="refreshBtn" type="button">立即更新</button>
   </div>
   <div id="notice"></div>
-  <input class="search" id="search" type="search" placeholder="搜尋關卡／敵人／貓咪／能力">
+  <input class="search" id="search" type="search" placeholder="搜尋關卡／敵人編號／能力">
   <div class="tabs" id="tabs">
     <button class="tab active" data-region="all" type="button">全部</button>
     <button class="tab" data-region="tw" type="button">台版</button>
@@ -123,7 +116,7 @@ footer{color:var(--muted);font-size:.85rem;margin-top:34px;border-top:1px solid 
     </span>
   </h2>
   <div id="verlog"></div>
-  <p class="note">從 v16.0 開始記，新抓到的歸到當時版本。新增貓咪／三階／四階／本能／超本能／數值調整是每次抓取與上次快照比對出來的（名稱為英文）；轉蛋圖是官網新角禮包圖，遊戲內轉蛋橫幅不在官網上、抓不到。</p>
+  <p class="note">從 v16.0 開始記，新抓到的歸到當時版本。只記官方網站抓得到的：新關卡、新敵人、新能力、轉蛋圖；新增貓咪／三階／四階／本能這些官網抓不到，不抓。敵人官方沒有名稱、只顯示編號；轉蛋圖是官網新角禮包圖，遊戲內轉蛋橫幅不在官網上、抓不到。</p>
 
   <h2 class="sec">更新紀錄 Log
     <span class="log-tabs" id="logTabs">
@@ -135,36 +128,36 @@ footer{color:var(--muted);font-size:.85rem;margin-top:34px;border-top:1px solid 
   <div id="batchlog"></div>
   <p class="note">依自己抓取的批次分筆，JA／TW 分開。</p>
 
-  <h2 class="sec">轉蛋與活動排程 <button class="small-btn" data-refresh type="button">更新排程</button></h2>
-  <div id="schedule"></div>
-  <p class="note">排程來自遊戲伺服器下發資料（經 Battle Cats Stats 整理），只涵蓋已下發期間，時間為遊戲內時間。</p>
 
   <h2 class="sec">監測項目</h2>
   <div id="watchers"></div>
   <p class="note">探測方式：對官網編號逐一檢查，存在＝已上傳、不存在＝還沒。官方常預先上傳，所以能在公告前發現。</p>
 
-  <footer>資料自己抓：PONOS 官網探測＋關卡頁解析＋官方圖鑑能力＋App Store 版本號；敵人／貓咪名稱與數值對照 Battle Cats Stats（英文名，太新的還沒名稱只顯示編號）。不用 APK、不用 JDB 資料。非官方網站，與 PONOS 無關。</footer>
+  <footer>只抓官方：PONOS 官網探測＋關卡頁解析＋官方圖鑑能力＋官網新角禮包圖＋App Store 版本號。官方抓不到的不抓。不用 APK、不用 JDB 資料。非官方網站，與 PONOS 無關。</footer>
 </main>
 
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let DATA = null, regionFilter = "all", verRegion = "all", logRegion = "all", query = "";
-const openStage = {}, openVer = {}, openBatch = {}, openSched = {};
+const openStage = {}, openVer = {}, openBatch = {};
 const REGIONS = ["tw", "jp"];
 const regionLabel = r => r === "tw" ? "台版" : "日版";
 const fmtTime = iso => { const d = new Date(iso); return isNaN(d) ? "" :
   d.toLocaleString("zh-TW", {timeZone:"Asia/Taipei", month:"numeric", day:"numeric", hour:"2-digit", minute:"2-digit", hour12:false}); };
 const matchQ = t => !query || String(t).toLowerCase().includes(query);
-const codeOf = f => f.key === "enemy_icon" ? "enemy_icon_" + f.num :
+const codeOf = f => f.key === "enemy_icon" ? "enemy_icon_" + String(f.num).padStart(3, "0") :
   f.key === "zukan_icon" ? "zukan_icon" + String(f.num).padStart(2, "0") :
   f.key === "intro_chara" ? "intro_chara" + f.num : f.key + String(f.num).padStart(3, "0");
 const findImg = f => f.key === "enemy_icon" || f.key === "zukan_icon" ? f.url :
   f.key === "intro_chara" ? "https://ponosgames.com/information/appli/battlecats/purchase/img/ticket/img_intro_chara" + f.num + (f.region === "tw" ? "_tw" : "") + ".png" : null;
 
+const imgFallback = "if(this.dataset.alt&&this.src!==this.dataset.alt){this.src=this.dataset.alt}else{this.style.opacity=.2}";
 function enemyHtml(e, region){
-  const url = "https://ponosgames.com/information/appli/battlecats/stage/" + (region === "tw" ? "tw/" : "") + "img/enemy/enemy_icon_" + e.num + ".png";
-  return `<div class="enemy"><img loading="lazy" src="${url}" alt="" onerror="this.style.opacity=.2"><div>${esc(e.name || "")}</div><div class="mono">#${e.num}</div></div>`;
+  const pad = String(e.num).padStart(3, "0");
+  const url = e.url || "https://ponosgames.com/information/appli/battlecats/stage/img/enemy/enemy_icon_" + pad + ".png";
+  const alt = e.altUrl || "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_" + pad + ".png";
+  return `<div class="enemy"><img loading="lazy" src="${esc(url)}" data-alt="${esc(alt)}" alt="" onerror="${imgFallback}"><div class="mono">#${e.num}</div></div>`;
 }
 function stageDetailHtml(detail, region){
   return (detail.stages || []).map(s => `<div class="stage-card">
@@ -182,7 +175,7 @@ function findRowHtml(f, idx, expandable){
   const isOpen = openStage[key] ?? (idx === 0);
   return `<div>
     <div class="row">
-      ${img ? `<img class="icon" loading="lazy" src="${esc(img)}" alt="" onerror="this.style.opacity=.2">`
+      ${img ? `<img class="icon" loading="lazy" src="${esc(img)}" data-alt="${esc(f.altUrl || "")}" alt="" onerror="${imgFallback}">`
             : `<div class="icon-fallback">${esc(codeOf(f).slice(0,4))}</div>`}
       <div class="row-main">
         <div class="row-top"><span class="region-tag ${f.region}">${regionLabel(f.region)}</span>
@@ -214,9 +207,7 @@ function renderFinds(){
     const k = b.dataset.stage; openStage[k] = !(openStage[k] ?? false); renderFinds();
   });
 }
-const CATS = [["stages","新關卡"],["enemies","新敵人"],["abilities","新能力"],["units","新增貓咪"],
-  ["form3","三階"],["form4","四階"],["talents","本能"],["ultraTalents","超本能"],
-  ["statChanges","數值調整"],["gachaImages","轉蛋圖"]];
+const CATS = [["stages","新關卡"],["enemies","新敵人"],["abilities","新能力"],["gachaImages","轉蛋圖"]];
 function verCounts(s){ return CATS.map(([k, label]) => (s[k] || []).length ? label + " " + s[k].length : null).filter(Boolean).join("・") || "尚無紀錄"; }
 function catHtml(region, key, label, items){
   items = items.filter(x => matchQ(JSON.stringify(x)));
@@ -231,10 +222,10 @@ function catHtml(region, key, label, items){
       <a href="${esc(g.page)}" target="_blank" rel="noopener"><img class="gacha-img" loading="lazy" src="${esc(g.url)}" alt="" onerror="this.style.opacity=.2"></a>
       <div class="meta">新角禮包 #${g.num}${g.note ? "・" + esc(g.note) : ""}</div></div>`).join("");
   else body = `<div class="icon-row">${items.map(x => `<div class="icon-item">
-      ${x.url ? `<img loading="lazy" src="${esc(x.url)}" alt="" onerror="this.style.opacity=.2">` : ""}
+      ${x.url ? `<img loading="lazy" src="${esc(x.url)}" data-alt="${esc(x.altUrl || "")}" alt="" onerror="${imgFallback}">` : ""}
       <div><strong>${esc(x.name || ("#" + x.num))}</strong>${x.baseline ? '<span class="badge">基準</span>' : '<span class="badge new">NEW</span>'}
       <div class="meta">${key === "enemies" ? "敵人 #" + x.num : key === "abilities" ? esc(x.desc || "") :
-        "#" + x.num + (x.changes ? "・" + esc(x.changes.join("、")) : "") + (x.source ? "・" + esc(x.source) : "")}</div></div></div>`).join("")}</div>`;
+        "#" + x.num}${x.source ? "・" + esc(x.source) : ""}</div></div></div>`).join("")}</div>`;
   return `<h3>${label}</h3>${body}`;
 }
 function renderVerLog(){
@@ -287,40 +278,6 @@ function renderBatchLog(){
     openBatch[region+k] = !openBatch[region+k]; renderBatchLog();
   });
 }
-function schedRow(e, kind){
-  const now = new Date();
-  const start = e.startDate ? new Date(String(e.startDate).replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3") + "T" + String(Math.floor((e.startTime||0)/100)).padStart(2,"0") + ":" + String((e.startTime||0)%100).padStart(2,"0") + ":00+09:00") : null;
-  const soon = start && start > now;
-  const fmt = (d, t) => !d ? "常駐" : String(d).slice(4,6).replace(/^0/,"") + "/" + String(d).slice(6,8).replace(/^0/,"") +
-    " " + String(Math.floor((t||0)/100)).padStart(2,"0") + ":" + String((t||0)%100).padStart(2,"0");
-  const title = e.title || e.name || (kind === "gacha" ? "轉蛋 set " + e.setId : "地圖 " + (e.mapIds || []).join(","));
-  const detail = kind === "gacha" ? [e.detail, e.setId ? "set " + e.setId : ""].filter(Boolean).join("・")
-                                  : [e.detail, (e.mapIds || []).join(",")].filter(Boolean).join("・");
-  return `<div class="sched-row">
-    <div class="mono ${soon ? "soon" : "live"}">${fmt(e.startDate, e.startTime)} → ${fmt(e.endDate, e.endTime)} ${soon ? '<span class="soon-badge">即將開始</span>' : ""}</div>
-    <div class="title">${esc(title)}</div>
-    ${detail ? `<div class="url mono">${esc(detail)}</div>` : ""}</div>`;
-}
-function renderSchedule(){
-  const regions = regionFilter === "all" ? REGIONS : [regionFilter];
-  $("schedule").innerHTML = regions.map(region => {
-    const s = (DATA.schedule || {})[region] || {gachas:[], stages:[]};
-    const card = (kind, label, rows) => {
-      const key = region + kind, showAll = openSched[key];
-      const shown = showAll ? rows : rows.slice(0, 12);
-      return `<div class="card"><div class="log-head"><span>${label}</span><span class="meta mono">${rows.length}</span></div>
-        ${shown.length ? shown.map(e => schedRow(e, kind)).join("") : '<div class="empty">尚無排程資料。</div>'}
-        ${rows.length > 12 ? `<button class="expand-btn" data-sched="${key}" type="button">${showAll ? "收合" : "展開全部 " + rows.length + " 筆"}</button>` : ""}</div>`;
-    };
-    return `<div style="margin-bottom:16px">
-      <div style="margin:8px 0"><span class="region-tag ${region}">${regionLabel(region)}</span>
-      <span class="meta mono">轉蛋 ${s.gachas.length}・活動關卡 ${s.stages.length}</span></div>
-      <div class="sched-grid">${card("gacha", "轉蛋", s.gachas)}${card("stage", "活動關卡", s.stages)}</div></div>`;
-  }).join("");
-  document.querySelectorAll("[data-sched]").forEach(b => b.onclick = () => {
-    openSched[b.dataset.sched] = !openSched[b.dataset.sched]; renderSchedule();
-  });
-}
 function renderWatchers(){
   const regions = regionFilter === "all" ? REGIONS : [regionFilter];
   $("watchers").innerHTML = regions.map(region => {
@@ -343,7 +300,7 @@ function render(){
   $("status").textContent = "更新於 " + fmtTime(DATA.updatedAt) + "（台北時間）";
   $("notice").innerHTML = (DATA.errors || []).length
     ? `<div class="notice">部分失敗：${DATA.errors.map(esc).join("；")}，顯示上次資料。</div>` : "";
-  renderFinds(); renderVerLog(); renderBatchLog(); renderSchedule(); renderWatchers();
+  renderFinds(); renderVerLog(); renderBatchLog(); renderWatchers();
 }
 async function load(){
   try {
