@@ -56,7 +56,7 @@ function enemyImg(e){
   return `<span class="enemy"><img loading="lazy" src="${esc(main)}" alt="敵人 ${esc(e.num)}" onerror="if('${esc(alt)}'&&!this.dataset.alt){this.dataset.alt=1;this.src='${esc(alt)}'}else{this.outerHTML='${fallback}'}"><span class="num">#${esc(e.num)}</span></span>`;
 }
 function enemyGrid(items){
-  const cols=Math.max(1,Math.min(10,items.length));
+  const cols=Math.max(6,Math.min(10,items.length));
   return `<div class="enemy-grid" style="--cols:${cols}">${items.map(enemyImg).join("")}</div>`;
 }
 function versionsOf(reg){return (DATA.log&&DATA.log[reg])||[];}
