@@ -1,8 +1,8 @@
 {
   "name": "貓咪大戰爭活動追蹤",
   "short_name": "貓戰追蹤",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/battlecats-tracker/",
+  "scope": "/battlecats-tracker/",
   "display": "standalone",
   "background_color": "#0d1117",
   "theme_color": "#0d1117",
@@ -19,5 +19,6 @@
       "type": "image/png",
       "purpose": "any"
     }
-  ]
+  ],
+  "id": "/battlecats-tracker/"
 }
