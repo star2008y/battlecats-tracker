@@ -126,8 +126,12 @@ function gachaHtml(list){
   return items.map(g=>`<figure class="figure gacha"><img loading="lazy" src="${esc(g.url)}" alt="禮包圖 ${esc(g.num)}" onerror="this.remove()">
     ${g.note?`<figcaption class="figure-caption small muted">${esc(g.note)}</figcaption>`:""}</figure>`).join("");
 }
+function dedupeBanners(list){
+  const seen=new Set();
+  return (list||[]).filter(g=>g.url&&!seen.has(g.url)&&seen.add(g.url));
+}
 function bannersHtml(list){
-  const items=(list||[]).filter(g=>matchQ("R"+g.num+" "+(g.title||"")));
+  const items=dedupeBanners(list).filter(g=>matchQ("R"+g.num+" "+(g.title||"")));
   if(!items.length)return `<p class="muted">尚無紀錄</p>`;
   return items.map(g=>`<figure class="figure banner"><img loading="lazy" src="${esc(g.url)}" alt="轉蛋圖 R${esc(g.num)}" onerror="this.remove()">
     <figcaption class="figure-caption small muted">R${String(g.num).padStart(3,"0")} ${esc(g.title||"稀有轉蛋")}${g.page?`・<a href="${esc(g.page)}" target="_blank" rel="noopener">官方獎池頁</a>`:""}</figcaption></figure>`).join("");
@@ -153,10 +157,10 @@ function versionHtml(reg,ver){
 function batchlogHtml(){
   const rows=[];
   for(const reg of Object.keys(REGIONS))for(const v of versionsOf(reg)){
-    const n=(v.stages||[]).length+(v.enemies||[]).length+(v.abilities||[]).length+(v.gachaImages||[]).length+(v.gachaBanners||[]).length;
+    const n=(v.stages||[]).length+(v.enemies||[]).length+(v.abilities||[]).length+(v.gachaImages||[]).length+dedupeBanners(v.gachaBanners).length;
     rows.push(`<div class="list-row"><div class="list-body">
       <span class="list-title">${REGIONS[reg].short} v${esc(v.version)}</span>
-      <span class="list-description muted">關卡 ${(v.stages||[]).length}・敵人 ${(v.enemies||[]).length}・能力 ${(v.abilities||[]).length}・禮包圖 ${(v.gachaImages||[]).length}・轉蛋圖 ${(v.gachaBanners||[]).length}（共 ${n}）</span>
+      <span class="list-description muted">關卡 ${(v.stages||[]).length}・敵人 ${(v.enemies||[]).length}・能力 ${(v.abilities||[]).length}・禮包圖 ${(v.gachaImages||[]).length}・轉蛋圖 ${dedupeBanners(v.gachaBanners).length}（共 ${n}）</span>
       </div><button class="btn btn-quiet btn-sm" onclick="go({page:'version',reg:'${reg}',ver:'${esc(v.version)}'})">查看</button></div>`);
   }
   const finds=(DATA.finds||[]).map(f=>`<div class="list-row"><div class="list-body">
