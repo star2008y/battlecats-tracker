@@ -12,7 +12,9 @@
 :root{color-scheme:light dark}
 *{box-sizing:border-box}
 html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
-body{margin:0}
+body{margin:0;background:#0d1117;color:#e6edf3;font-size:14px}
+a{-webkit-tap-highlight-color:transparent}
+.topbar{display:flex;align-items:center;gap:12px}.topbar b{font-size:15px}.dev-home{margin-left:auto;font-size:13px;color:#4a9eff;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}.dev-home:active,.dev-home:focus{color:#4a9eff;outline:none}
 .wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
 .stack{display:flex;flex-direction:column;gap:16px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -46,7 +48,8 @@ footer{margin-top:28px}
 <meta name="theme-color" content="#0d1117">
 </head>
 <body>
-<main class="wrap stack" id="app">
+<div class="wrap" style="padding-bottom:0"><div class="topbar"><b>貓戰活動追蹤</b><a class="dev-home" href="https://xing-922.github.io/">開發者主頁</a></div></div>
+<main class="wrap stack" id="app" style="padding-top:14px">
   <p class="muted">載入中…</p>
 </main>
 <script>
