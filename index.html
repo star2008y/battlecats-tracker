@@ -32,7 +32,7 @@ details summary{cursor:pointer;font-weight:700}
 .gacha img{max-width:100%;border-radius:12px}
 .banner{margin:0 0 18px;width:100%}
 .banner:last-child{margin-bottom:0}
-.banner img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:12px;display:block}
+.banner img{width:100%!important;max-width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:12px;display:block;background:color-mix(in srgb,currentColor 10%,transparent)}
 .banner figcaption{padding-top:8px;line-height:1.5}
 .pool-item{margin:0 0 18px;width:100%}
 .pool-item:last-child{margin-bottom:0}
@@ -140,7 +140,7 @@ function dedupeBanners(list){
 function bannersHtml(list){
   const items=dedupeBanners(list).filter(g=>matchQ("R"+g.num+" "+(g.title||"")));
   if(!items.length)return `<p class="muted">尚無紀錄</p>`;
-  return items.map(g=>`<figure class="figure banner"><img loading="lazy" src="${esc(g.url)}" alt="轉蛋圖 R${esc(g.num)}" onerror="this.remove()">
+  return items.map(g=>`<figure class="figure banner"><img src="${esc(g.url)}" alt="轉蛋圖 R${esc(g.num)}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}">
     <figcaption class="figure-caption small muted">R${String(g.num).padStart(3,"0")} ${esc(g.title||"稀有轉蛋")}${g.page?`・<a href="${esc(g.page)}" target="_blank" rel="noopener">官方獎池頁</a>`:""}</figcaption></figure>`).join("");
 }
 function section(title,body){
@@ -198,7 +198,7 @@ function poolRows(list,prefix,fallback){
       <span class="list-description muted small">${fmtTime(p.foundAt)}</span></div>
       <a class="btn btn-quiet btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener">官方頁</a></div>`;
     return p.banners&&p.banners.length
-      ? `<figure class="figure banner pool-item"><img loading="lazy" src="${esc(p.banners[0])}" alt="轉蛋圖 ${prefix}${esc(p.num)}" onerror="this.remove()"><figcaption>${text}</figcaption></figure>`
+      ? `<figure class="figure banner pool-item"><img src="${esc(p.banners[0])}" alt="轉蛋圖 ${prefix}${esc(p.num)}" onerror="this.remove()"><figcaption>${text}</figcaption></figure>`
       : `<div class="pool-item">${text}</div>`;
   }).join("");
 }
@@ -206,7 +206,7 @@ function bannerHtml(reg){
   const rare=((DATA.gachaPools||{})[reg]||{}).rare||[];
   const latest=rare.find(p=>p.banners&&p.banners.length);
   if(!latest)return `<p class="muted">尚無紀錄</p>`;
-  return latest.banners.map(u=>`<figure class="figure banner"><img loading="lazy" src="${esc(u)}" alt="轉蛋圖 R${esc(latest.num)}" onerror="this.remove()">
+  return latest.banners.map(u=>`<figure class="figure banner"><img src="${esc(u)}" alt="轉蛋圖 R${esc(latest.num)}" onerror="this.remove()">
     <figcaption class="figure-caption small muted">最新 R${String(latest.num).padStart(3,"0")} ${esc(latest.title||"稀有轉蛋")}・<a href="${esc(latest.url)}" target="_blank" rel="noopener">官方獎池頁</a></figcaption></figure>`).join("");
 }
 function poolsHtml(){
@@ -255,10 +255,9 @@ if('serviceWorker' in navigator){
   // 新版 SW 接管時自動重載一次，確保看到最新版面（同一分頁只重載一次避免迴圈）
   let reloaded=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
-    if(reloaded||sessionStorage.getItem('sw-reloaded'))return;
-    reloaded=true;sessionStorage.setItem('sw-reloaded','1');location.reload();
+    if(reloaded)return; reloaded=true;location.reload();
   });
-  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})
+  navigator.serviceWorker.register('sw.js?v=3',{updateViaCache:'none'})
     .then(reg=>reg.update()).catch(()=>{});
 }
 </script>
