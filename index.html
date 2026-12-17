@@ -30,8 +30,15 @@ body{margin:0}
 .stage:first-of-type{border-top:none}
 details summary{cursor:pointer;font-weight:700}
 .gacha img{max-width:100%;border-radius:12px}
-.banner img{width:100%;height:auto;border-radius:12px;display:block}
-.pool-thumb{width:120px;height:auto;border-radius:8px;flex:none}
+.banner{margin:0 0 18px;width:100%}
+.banner:last-child{margin-bottom:0}
+.banner img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:12px;display:block}
+.banner figcaption{padding-top:8px;line-height:1.5}
+.pool-item{margin:0 0 18px;width:100%}
+.pool-item:last-child{margin-bottom:0}
+.pool-text{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:8px;line-height:1.5}
+.pool-text .list-title{display:block}
+.pool-text .list-description{display:block}
 .search{width:100%}
 footer{margin-top:28px}
 </style>
@@ -185,19 +192,22 @@ function watchersHtml(){
 }
 function poolRows(list,prefix,fallback){
   if(!list||!list.length)return `<p class="muted">尚無紀錄</p>`;
-  return `<div class="list">`+list.map(p=>`<div class="list-row">
-    ${p.banners&&p.banners.length?`<img class="pool-thumb" loading="lazy" src="${esc(p.banners[0])}" alt="轉蛋圖 ${prefix}${esc(p.num)}" onerror="this.remove()">`:""}
-    <div class="list-body">
-    <span class="list-title">${p.new?'<span class="badge badge-danger">NEW</span> ':""}<span class="badge badge-outline">${prefix}${String(p.num).padStart(3,"0")}</span> ${esc(p.title||fallback)}</span>
-    <span class="list-description muted">${fmtTime(p.foundAt)}</span></div>
-    <a class="btn btn-quiet btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener">官方頁</a></div>`).join("")+`</div>`;
+  return list.map(p=>{
+    const text=`<div class="pool-text"><div>
+      <span class="list-title">${p.new?'<span class="badge badge-danger">NEW</span> ':""}<span class="badge badge-outline">${prefix}${String(p.num).padStart(3,"0")}</span> ${esc(p.title||fallback)}</span>
+      <span class="list-description muted small">${fmtTime(p.foundAt)}</span></div>
+      <a class="btn btn-quiet btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener">官方頁</a></div>`;
+    return p.banners&&p.banners.length
+      ? `<figure class="figure banner pool-item"><img loading="lazy" src="${esc(p.banners[0])}" alt="轉蛋圖 ${prefix}${esc(p.num)}" onerror="this.remove()"><figcaption>${text}</figcaption></figure>`
+      : `<div class="pool-item">${text}</div>`;
+  }).join("");
 }
 function bannerHtml(reg){
   const rare=((DATA.gachaPools||{})[reg]||{}).rare||[];
   const latest=rare.find(p=>p.banners&&p.banners.length);
   if(!latest)return `<p class="muted">尚無紀錄</p>`;
-  return latest.banners.map(u=>`<figure class="figure banner"><img loading="lazy" src="${esc(u)}" alt="轉蛋圖 R${esc(latest.num)}" onerror="this.remove()"></figure>`).join("")
-    +`<p class="small muted">最新 R${String(latest.num).padStart(3,"0")} ${esc(latest.title||"稀有轉蛋")}・<a href="${esc(latest.url)}" target="_blank" rel="noopener">官方獎池頁</a></p>`;
+  return latest.banners.map(u=>`<figure class="figure banner"><img loading="lazy" src="${esc(u)}" alt="轉蛋圖 R${esc(latest.num)}" onerror="this.remove()">
+    <figcaption class="figure-caption small muted">最新 R${String(latest.num).padStart(3,"0")} ${esc(latest.title||"稀有轉蛋")}・<a href="${esc(latest.url)}" target="_blank" rel="noopener">官方獎池頁</a></figcaption></figure>`).join("");
 }
 function poolsHtml(){
   const pools=DATA.gachaPools||{};
