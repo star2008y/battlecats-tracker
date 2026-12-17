@@ -58,8 +58,62 @@ LOG_CATS = ("stages", "enemies", "abilities", "gachaImages", "gachaBanners")
 # JA 16.0 於 2026-11-09、16.1 於 2026-12-14 上線；R1083-R1088 頁面與
 # 橫幅 Last-Modified 同為 2026-11-06（16.0 批次），R1089-R1093 為
 # 2026-11-17 至 2026-12-09（16.0 上線後、16.1 上線前批次），
-# 故 R1089-R1093 歸 16.1。招福 E 最新 E055 為 2026-09-14，無 16.1 新增。
+# 故 R1089-R1093 歸 16.1，R1083-R1088 歸 JA/TW 16.0（TW 頁面
+# 2026-11-26 同批、TW 16.0 於 2026-12-08 上線）。R1083/R1084 同組
+# 4 張圖，星河決定兩池各顯示一次，不合併。招福 E 最新 E055 為 2026-09-14，無 16.1 新增。
 VERSION_GACHA_BANNERS = {
+    ("jp", "16.0"): [
+        {"num": 1083, "title": "超古代勇者ウルトラソウルズ",
+         "url": PONOS + "gacha/img/series/ultrasouls_2026_gacha01.png"},
+        {"num": 1083, "title": "超古代勇者ウルトラソウルズ",
+         "url": PONOS + "gacha/img/series/ultrasouls_2026_gacha02.png"},
+        {"num": 1083, "title": "超古代勇者ウルトラソウルズ",
+         "url": PONOS + "gacha/img/series/ultrasouls_2026_gacha03.png"},
+        {"num": 1083, "title": "超古代勇者ウルトラソウルズ",
+         "url": PONOS + "gacha/img/series/ultrasouls_2026_gacha04.png"},
+        {"num": 1084, "title": "超古代勇者ウルトラソウルズ",
+         "url": PONOS + "gacha/img/series/ultrasouls_2026_gacha01.png"},
+        {"num": 1084, "title": "超古代勇者ウルトラソウルズ",
+         "url": PONOS + "gacha/img/series/ultrasouls_2026_gacha02.png"},
+        {"num": 1084, "title": "超古代勇者ウルトラソウルズ",
+         "url": PONOS + "gacha/img/series/ultrasouls_2026_gacha03.png"},
+        {"num": 1084, "title": "超古代勇者ウルトラソウルズ",
+         "url": PONOS + "gacha/img/series/ultrasouls_2026_gacha04.png"},
+        {"num": 1085, "title": "超ネコ祭",
+         "url": PONOS + "gacha/img/series/chouneko_2026_gacha01.png"},
+        {"num": 1086, "title": "極ネコ祭",
+         "url": PONOS + "gacha/img/series/gokuneko_2026_gacha01.png"},
+        {"num": 1087, "title": "プラチナガチャ",
+         "url": PONOS + "gacha/img/series/platinum_2020_gacha01.png"},
+        {"num": 1088, "title": "レジェンドガチャ",
+         "url": PONOS + "gacha/img/series/legend_2020_gacha01.png"},
+    ],
+    ("tw", "16.0"): [
+        {"num": 1083, "title": "超古代勇者 超級靈魂勇者",
+         "url": PONOS + "gacha/img/series/tw/ultrasouls_2026_gacha01_tw.png"},
+        {"num": 1083, "title": "超古代勇者 超級靈魂勇者",
+         "url": PONOS + "gacha/img/series/tw/ultrasouls_2026_gacha02_tw.png"},
+        {"num": 1083, "title": "超古代勇者 超級靈魂勇者",
+         "url": PONOS + "gacha/img/series/tw/ultrasouls_2026_gacha03_tw.png"},
+        {"num": 1083, "title": "超古代勇者 超級靈魂勇者",
+         "url": PONOS + "gacha/img/series/tw/ultrasouls_2026_gacha04_tw.png"},
+        {"num": 1084, "title": "超古代勇者 超級靈魂勇者",
+         "url": PONOS + "gacha/img/series/tw/ultrasouls_2026_gacha01_tw.png"},
+        {"num": 1084, "title": "超古代勇者 超級靈魂勇者",
+         "url": PONOS + "gacha/img/series/tw/ultrasouls_2026_gacha02_tw.png"},
+        {"num": 1084, "title": "超古代勇者 超級靈魂勇者",
+         "url": PONOS + "gacha/img/series/tw/ultrasouls_2026_gacha03_tw.png"},
+        {"num": 1084, "title": "超古代勇者 超級靈魂勇者",
+         "url": PONOS + "gacha/img/series/tw/ultrasouls_2026_gacha04_tw.png"},
+        {"num": 1085, "title": "超級貓咪祭",
+         "url": PONOS + "gacha/img/series/tw/chouneko_2026_gacha01_tw.png"},
+        {"num": 1086, "title": "特級貓咪祭",
+         "url": PONOS + "gacha/img/series/tw/gokuneko_2026_gacha01_tw.png"},
+        {"num": 1087, "title": "白金轉蛋",
+         "url": PONOS + "gacha/img/series/tw/platinum_2020_gacha01_tw.png"},
+        {"num": 1088, "title": "傳說轉蛋",
+         "url": PONOS + "gacha/img/series/tw/legend_2020_gacha01_tw.png"},
+    ],
     ("jp", "16.1"): [
         {"num": 1089, "title": "超選抜祭",
          "url": PONOS + "gacha/img/series/chosenbatsu_2026_gacha02.png"},
@@ -465,9 +519,12 @@ def build_log(prev, items, fresh, versions, now):
             banners, seen = [], set()
             seed = VERSION_GACHA_BANNERS.get((region, sec["version"]), [])
             for x in list(sec.get("gachaBanners", [])) + seed:
-                if x.get("num") in seen or not x.get("url"):
+                # 一池可有多張圖，R1083/R1084 同組圖各顯示一次：
+                # 去重鍵用編號+圖網址，不能只看編號
+                k = (x.get("num"), x.get("url"))
+                if k in seen or not x.get("url"):
                     continue
-                seen.add(x["num"])
+                seen.add(k)
                 banners.append({
                     "num": x["num"], "title": x.get("title"),
                     "url": x["url"],
@@ -531,14 +588,15 @@ def build_log(prev, items, fresh, versions, now):
                     "note": "官網新角禮包圖",
                     "source": "PONOS 官網新角禮包頁探測新發現"})
         elif f["key"] == "gacha_rare":
-            if not any(b["num"] == f["num"] for b in sec["gachaBanners"]):
-                title, banners = pool_info(f["url"])
-                for url in banners:
+            title, banners = pool_info(f["url"])
+            for url in banners:
+                if not any(b["num"] == f["num"] and b.get("url") == url
+                           for b in sec["gachaBanners"]):
                     sec["gachaBanners"].append({
                         "num": f["num"], "title": title, "url": url,
                         "page": f["url"], "foundAt": now,
                         "source": "PONOS 官網稀有轉蛋頁橫幅圖新發現"})
-                sec["gachaBanners"].sort(key=lambda x: x["num"])
+            sec["gachaBanners"].sort(key=lambda x: x["num"])
         elif f["key"] == "zukan_icon":
             item = by_region_key.get((region, "zukan_icon"), {})
             ab = (item.get("abilities") or {}).get(str(f["num"])) or f.get("ability") or {}
