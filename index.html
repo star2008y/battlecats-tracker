@@ -78,6 +78,7 @@ function homeHtml(){
       </div></button>`;
   }).join("");
   return header()+cards+`<div class="row">
+    <button class="btn btn-quiet" onclick="go({page:'pools'})">轉蛋池</button>
     <button class="btn btn-quiet" onclick="go({page:'batchlog'})">更新紀錄</button>
     <button class="btn btn-quiet" onclick="go({page:'watchers'})">監測項目</button></div>`+footerHtml();
 }
@@ -169,12 +170,31 @@ function watchersHtml(){
   return header()+`<div class="row"><button class="btn btn-quiet btn-sm" onclick="go({page:'home'})">← 首頁</button>
     <span class="heading heading-lg">監測項目</span></div>`+blocks+footerHtml();
 }
+function poolRows(list,prefix,fallback){
+  if(!list||!list.length)return `<p class="muted">尚無紀錄</p>`;
+  return `<div class="list">`+list.map(p=>`<div class="list-row"><div class="list-body">
+    <span class="list-title">${p.new?'<span class="badge badge-danger">NEW</span> ':""}<span class="badge badge-outline">${prefix}${String(p.num).padStart(3,"0")}</span> ${esc(p.title||fallback)}</span>
+    <span class="list-description muted">${fmtTime(p.foundAt)}</span></div>
+    <a class="btn btn-quiet btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener">官方頁</a></div>`).join("")+`</div>`;
+}
+function poolsHtml(){
+  const pools=DATA.gachaPools||{};
+  const blocks=Object.keys(REGIONS).map(reg=>{
+    const p=pools[reg]||{};
+    return section(REGIONS[reg].label+" 稀有轉蛋池",poolRows(p.rare,"R","稀有轉蛋"))
+         + section(REGIONS[reg].label+" 招福轉蛋池",poolRows(p.event,"E","招福轉蛋"));
+  }).join("");
+  return header()+`<div class="row"><button class="btn btn-quiet btn-sm" onclick="go({page:'home'})">← 首頁</button>
+    <span class="heading heading-lg">轉蛋池</span></div>
+    <p class="muted small">官方獎池頁，最新在上面，新發現標 NEW。</p>`+blocks+footerHtml();
+}
 function footerHtml(){return "";}
 function render(keepFocus){
   if(!DATA)return;
   const active=document.activeElement, sel=active&&active.selectionStart;
   $app.innerHTML = route.page==="region"?regionHtml(route.reg)
     : route.page==="version"?versionHtml(route.reg,route.ver)
+    : route.page==="pools"?poolsHtml()
     : route.page==="batchlog"?batchlogHtml()
     : route.page==="watchers"?watchersHtml()
     : homeHtml();

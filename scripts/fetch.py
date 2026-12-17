@@ -6,6 +6,7 @@
 - PONOS 官網新敵人 icon 探測
 - PONOS 官方圖鑑（zukan）新能力
 - PONOS 官網新角禮包頁／禮包圖（轉蛋圖）
+- PONOS 官網轉蛋獎池頁（稀有 R／招福 E，只探已知最高編號之後的新頁）
 - App Store 官方商店版本號
 
 新增貓咪、三階、四階、本能、超本能、數值調整、活動排程、敵人名稱
@@ -228,6 +229,18 @@ def build_watchers(prev):
             "url_of": (lambda region: lambda n: enemy_icon_url(n, region))(region),
             "baseline": prev_max.get((region, "enemy_icon")) or (803 if region == "jp" else 792),
         })
+        # 轉蛋獎池頁：稀有 R（gacha/rare/{tw/}R###.html）、
+        # 招福 E（gacha/event/{tw/}E###.html）。編號有跳號，只從已知最高往後探。
+        # 種子最高編號 2026-12-17 實測：JA R1093／E055、TW R1088／E055。
+        for key, name, path, seed in [
+                ("gacha_rare", "稀有轉蛋池", f"gacha/rare/{seg}R", 1093 if region == "jp" else 1088),
+                ("gacha_event", "招福轉蛋池", f"gacha/event/{seg}E", 55)]:
+            watchers.append({
+                "region": region, "regionLabel": label, "key": key,
+                "name": name, "mode": "scan",
+                "url_of": (lambda path: lambda n: f"{PONOS}{path}{n:03d}.html")(path),
+                "baseline": prev_max.get((region, key)) or seed,
+            })
         # 頁面型監測（幫助選單／貓咪圖鑑）：只看還抓不抓得到
         for key, name, path in [
                 ("help", "幫助選單", f"help/{seg}index.html"),
@@ -490,6 +503,61 @@ def build_log(prev, items, fresh, versions, now):
     return cleaned
 
 
+POOL_KEYS = {"gacha_rare": "rare", "gacha_event": "event"}
+POOL_KEEP = 30
+
+
+def pool_title(url):
+    """轉蛋池頁標題。舊頁標題只有「PONOS | …」等於沒填，回 None。"""
+    try:
+        html = get_html(url)
+    except Exception:
+        return None
+    m = re.search(r"<title>(.*?)</title>", html, re.S | re.I)
+    if not m:
+        return None
+    title = strip_tags(m.group(1))
+    if not title or title.upper().startswith("PONOS"):
+        return None
+    return title
+
+
+def build_gacha_pools(prev, items, fresh, now):
+    """轉蛋池清單：地區 -> rare/event -> [{num,title,url,foundAt,new}]（新到舊）。
+    沿用舊清單；新發現加在最前面標 new（舊的 new 取消）。
+    首次沒有清單時，從目前最高編號往回探存在頁面種子（最多 POOL_KEEP 頁）。"""
+    pools = (prev or {}).get("gachaPools") or {}
+    by_rk = {(i["region"], i["key"]): i for i in items}
+    out = {}
+    for region in ("jp", "tw"):
+        out[region] = {}
+        for key, kind in POOL_KEYS.items():
+            item = by_rk.get((region, key)) or {}
+            lst = [dict(x, new=False) for x in (pools.get(region) or {}).get(kind, [])]
+            if not lst and item.get("current"):
+                cur = item["current"]
+                nums = list(range(cur, max(0, cur - 60), -1))
+                with concurrent.futures.ThreadPoolExecutor(16) as ex:
+                    statuses = list(ex.map(
+                        lambda n: head_status(
+                            f"{PONOS}gacha/{kind}/{'tw/' if region == 'tw' else ''}"
+                            f"{'R' if kind == 'rare' else 'E'}{n:03d}.html"), nums))
+                exist = [n for n, s in zip(nums, statuses) if s == 200][:POOL_KEEP]
+                for n in exist:
+                    url = (f"{PONOS}gacha/{kind}/{'tw/' if region == 'tw' else ''}"
+                           f"{'R' if kind == 'rare' else 'E'}{n:03d}.html")
+                    lst.append({"num": n, "title": pool_title(url), "url": url,
+                                "foundAt": now, "new": False})
+            seen = {x["num"] for x in lst}
+            for f in fresh:
+                if f["region"] == region and f["key"] == key and f["num"] not in seen:
+                    lst.insert(0, {"num": f["num"], "title": pool_title(f["url"]),
+                                   "url": f["url"], "foundAt": now, "new": True})
+                    seen.add(f["num"])
+            out[region][kind] = sorted(lst, key=lambda x: -x["num"])[:POOL_KEEP]
+    return out
+
+
 def main():
     prev = None
     if os.path.exists(OUT):
@@ -528,6 +596,7 @@ def main():
         f.setdefault("version", (versions.get(f["region"]) or {}).get("version"))
 
     log = build_log(prev, items, fresh, versions, now)
+    gacha_pools = build_gacha_pools(prev, items, fresh, now)
     for item in items:
         item.pop("abilities", None)  # 全表不存進 data.json，Log 裡已有名稱
 
@@ -537,6 +606,7 @@ def main():
         "watchers": items,
         "finds": all_finds,
         "log": log,
+        "gachaPools": gacha_pools,
         "errors": errors,
     }
     with open(OUT, "w", encoding="utf-8") as f:

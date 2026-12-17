@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T03:59:56.150914+00:00",
+ "updatedAt": "2026-12-17T04:19:41.620778+00:00",
  "versions": {
   "jp": {
    "version": "16.1.0",
@@ -4632,6 +4632,34 @@
   {
    "region": "jp",
    "regionLabel": "日版",
+   "key": "gacha_rare",
+   "name": "稀有轉蛋池",
+   "current": 1093,
+   "next": 1094,
+   "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1093.html",
+   "altUrl": null,
+   "ok": true,
+   "image": false,
+   "detail": null,
+   "ability": null
+  },
+  {
+   "region": "jp",
+   "regionLabel": "日版",
+   "key": "gacha_event",
+   "name": "招福轉蛋池",
+   "current": 55,
+   "next": 56,
+   "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E055.html",
+   "altUrl": null,
+   "ok": true,
+   "image": false,
+   "detail": null,
+   "ability": null
+  },
+  {
+   "region": "jp",
+   "regionLabel": "日版",
    "key": "help",
    "name": "幫助選單",
    "current": null,
@@ -8782,6 +8810,34 @@
    "altUrl": "https://ponosgames.com/information/appli/battlecats/stage/tw/img/enemy/enemy_icon_792.png",
    "ok": true,
    "image": true,
+   "detail": null,
+   "ability": null
+  },
+  {
+   "region": "tw",
+   "regionLabel": "台版",
+   "key": "gacha_rare",
+   "name": "稀有轉蛋池",
+   "current": 1088,
+   "next": 1089,
+   "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1088.html",
+   "altUrl": null,
+   "ok": true,
+   "image": false,
+   "detail": null,
+   "ability": null
+  },
+  {
+   "region": "tw",
+   "regionLabel": "台版",
+   "key": "gacha_event",
+   "name": "招福轉蛋池",
+   "current": 55,
+   "next": 56,
+   "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E055.html",
+   "altUrl": null,
+   "ok": true,
+   "image": false,
    "detail": null,
    "ability": null
   },
@@ -14551,6 +14607,860 @@
     "gachaImages": []
    }
   ]
+ },
+ "gachaPools": {
+  "jp": {
+   "rare": [
+    {
+     "num": 1093,
+     "title": "エクセレント4セレクション",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1093.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1092,
+     "title": "ミラクル4セレクション",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1092.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1091,
+     "title": "ウルトラ4セレクション",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1091.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1090,
+     "title": "極選抜祭",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1090.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1089,
+     "title": "超選抜祭",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1089.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1088,
+     "title": "レジェンドガチャ",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1088.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1087,
+     "title": "プラチナガチャ",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1087.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1086,
+     "title": "極ネコ祭",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1086.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1085,
+     "title": "超ネコ祭",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1085.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1084,
+     "title": "超古代勇者ウルトラソウルズ",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1084.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1083,
+     "title": "超古代勇者ウルトラソウルズ",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1083.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1082,
+     "title": "「るろうに剣心 -明治剣客浪漫譚-」コラボガチャ",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1082.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1080,
+     "title": "熱血！大運動会 黒組",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1080.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1079,
+     "title": "熱血！大運動会 赤組",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1079.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1078,
+     "title": "超国王祭",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1078.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1077,
+     "title": "DL記念選抜ガチャ",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1077.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1074,
+     "title": "サマーガールズ ブルーオーシャン",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1074.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1073,
+     "title": "サマーガールズ サンシャイン",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1073.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1072,
+     "title": "レジェンドガチャ",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1072.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1071,
+     "title": "プラチナガチャ",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1071.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1070,
+     "title": "極ネコ祭",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1070.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1069,
+     "title": "超ネコ祭",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1069.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1068,
+     "title": "超激ダイナマイツ",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1068.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1067,
+     "title": "超激ダイナマイツ",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1067.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1066,
+     "title": "劇場版「Fate/stay night [Heaven's Feel]」コラボガチャ",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1066.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1065,
+     "title": "ジューンブライドガチャ",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1065.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1064,
+     "title": "レジェンドガチャ",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1064.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1063,
+     "title": "プラチナガチャ",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1063.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1062,
+     "title": "極ネコ祭",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1062.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1061,
+     "title": "超ネコ祭",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1061.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    }
+   ],
+   "event": [
+    {
+     "num": 55,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E055.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 54,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E054.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 53,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E053.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 52,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E052.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 51,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E051.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 50,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E050.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 49,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E049.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 48,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E048.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 47,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E047.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 46,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E046.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 45,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E045.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 44,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E044.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 42,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E042.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 41,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E041.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 40,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E040.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 39,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E039.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 38,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E038.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 37,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E037.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 36,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E036.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 34,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E034.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 33,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E033.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 32,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E032.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 31,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E031.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 29,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E029.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 28,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E028.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 27,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E027.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 26,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E026.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 24,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E024.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 23,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E023.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 21,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E021.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    }
+   ]
+  },
+  "tw": {
+   "rare": [
+    {
+     "num": 1088,
+     "title": "傳說轉蛋",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1088.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1087,
+     "title": "白金轉蛋",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1087.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1086,
+     "title": "特級貓咪祭",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1086.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1085,
+     "title": "超級貓咪祭",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1085.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1084,
+     "title": "超古代勇者 超級靈魂勇者",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1084.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1083,
+     "title": "超古代勇者 超級靈魂勇者",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1083.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1081,
+     "title": "劇場版「Fate/stay night[Heaven's Feel]」合作轉蛋",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1081.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1080,
+     "title": "熱血！大運動會 黑隊",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1080.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1079,
+     "title": "熱血！大運動會 紅隊",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1079.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1078,
+     "title": "超國王祭",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1078.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1077,
+     "title": "下載紀念選拔轉蛋",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1077.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1076,
+     "title": "夏日美少女團 悠然海洋",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1076.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1075,
+     "title": "夏日美少女團 絢爛陽光",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1075.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1072,
+     "title": "傳說轉蛋",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1072.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1071,
+     "title": "白金轉蛋",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1071.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1070,
+     "title": "特級貓咪祭",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1070.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1069,
+     "title": "超級貓咪祭",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1069.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1068,
+     "title": "超激烈爆彈",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1068.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1067,
+     "title": "超激烈爆彈",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1067.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1065,
+     "title": "完美新娘轉蛋",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1065.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1064,
+     "title": "傳說轉蛋",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1064.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1063,
+     "title": "白金轉蛋",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1063.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1062,
+     "title": "特級貓咪祭",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1062.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1061,
+     "title": "超級貓咪祭",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1061.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1060,
+     "title": "超破壞大帝 龍皇因佩拉斯",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1060.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1059,
+     "title": "超破壞大帝 龍皇因佩拉斯",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1059.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1058,
+     "title": "傳說轉蛋",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1058.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1057,
+     "title": "白金轉蛋",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1057.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1054,
+     "title": "無敵4精選",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1054.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 1053,
+     "title": "特極選拔祭",
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1053.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    }
+   ],
+   "event": [
+    {
+     "num": 55,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E055.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 54,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E054.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 53,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E053.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 52,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E052.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 51,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E051.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 50,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E050.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 48,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E048.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 47,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E047.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 46,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E046.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 45,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E045.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 44,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E044.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 43,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E043.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 42,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E042.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 40,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E040.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 39,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E039.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 38,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E038.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 37,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E037.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 35,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E035.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 34,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E034.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 32,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E032.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 31,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E031.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 30,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E030.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 29,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E029.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 26,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E026.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 25,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E025.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 24,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E024.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 23,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E023.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 22,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E022.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 20,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E020.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    },
+    {
+     "num": 19,
+     "title": null,
+     "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E019.html",
+     "foundAt": "2026-12-17T04:19:41.620778+00:00",
+     "new": false
+    }
+   ]
+  }
  },
  "errors": []
 }
