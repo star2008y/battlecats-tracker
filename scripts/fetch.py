@@ -6,7 +6,8 @@
 - PONOS 官網新敵人 icon 探測
 - PONOS 官方圖鑑（zukan）新能力
 - PONOS 官網新角禮包頁／禮包圖
-- PONOS 官網轉蛋獎池頁（稀有 R／招福 E，只探已知最高編號之後的新頁）
+- PONOS 官網轉蛋獎池頁（稀有 R／招福 E，只探已知最高編號之後的新頁；
+  稀有 R 頁內的官方轉蛋橫幅圖 img/series/*_gacha*.png）
 - App Store 官方商店版本號
 
 新增貓咪、三階、四階、本能、超本能、數值調整、活動排程、敵人名稱
@@ -21,6 +22,7 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
@@ -507,19 +509,25 @@ POOL_KEYS = {"gacha_rare": "rare", "gacha_event": "event"}
 POOL_KEEP = 30
 
 
-def pool_title(url):
-    """轉蛋池頁標題。舊頁標題只有「PONOS | …」等於沒填，回 None。"""
+def pool_info(url):
+    """轉蛋池頁標題＋官方轉蛋橫幅圖。橫幅在稀有 R 頁內：
+    img/series/{tw/}*_gacha*.png（960x480，如 legend_2020_gacha01_tw.png），
+    招福 E 頁沒有橫幅。舊頁標題只有「PONOS | …」等於沒填，title 回 None。"""
     try:
         html = get_html(url)
     except Exception:
-        return None
+        return None, []
     m = re.search(r"<title>(.*?)</title>", html, re.S | re.I)
-    if not m:
-        return None
-    title = strip_tags(m.group(1))
+    title = strip_tags(m.group(1)) if m else None
     if not title or title.upper().startswith("PONOS"):
-        return None
-    return title
+        title = None
+    banners = []
+    for src in re.findall(r'src=["\']([^"\']+)["\']', html):
+        if "/img/series/" in src and "_gacha" in src:
+            full = urllib.parse.urljoin(url, src)
+            if full not in banners:
+                banners.append(full)
+    return title, banners
 
 
 def build_gacha_pools(prev, items, fresh, now):
@@ -546,15 +554,28 @@ def build_gacha_pools(prev, items, fresh, now):
                 for n in exist:
                     url = (f"{PONOS}gacha/{kind}/{'tw/' if region == 'tw' else ''}"
                            f"{'R' if kind == 'rare' else 'E'}{n:03d}.html")
-                    lst.append({"num": n, "title": pool_title(url), "url": url,
+                    title, banners = pool_info(url)
+                    lst.append({"num": n, "title": title, "url": url,
+                                "banners": banners,
                                 "foundAt": now, "new": False})
             seen = {x["num"] for x in lst}
             for f in fresh:
                 if f["region"] == region and f["key"] == key and f["num"] not in seen:
-                    lst.insert(0, {"num": f["num"], "title": pool_title(f["url"]),
-                                   "url": f["url"], "foundAt": now, "new": True})
+                    title, banners = pool_info(f["url"])
+                    lst.insert(0, {"num": f["num"], "title": title,
+                                   "url": f["url"], "banners": banners,
+                                   "foundAt": now, "new": True})
                     seen.add(f["num"])
-            out[region][kind] = sorted(lst, key=lambda x: -x["num"])[:POOL_KEEP]
+            lst = sorted(lst, key=lambda x: -x["num"])[:POOL_KEEP]
+            missing = [x for x in lst if "banners" not in x]
+            if missing:
+                with concurrent.futures.ThreadPoolExecutor(8) as ex:
+                    for x, (title, banners) in zip(
+                            missing, ex.map(lambda x: pool_info(x["url"]), missing)):
+                        x["banners"] = banners
+                        if not x.get("title"):
+                            x["title"] = title
+            out[region][kind] = lst
     return out
 
 
