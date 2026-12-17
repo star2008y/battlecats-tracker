@@ -251,14 +251,14 @@ load();
 setInterval(()=>{if(DATA)load();},5*60*1000);
 </script>
 <script>
+// 舊 service worker 快取卡死：不再註冊，清掉既有註冊與全部快取。
+// sw.js 已換自毀版，舊註冊更新時也會自己清掉並強制重載。
 if('serviceWorker' in navigator){
-  // 新版 SW 接管時自動重載一次，確保看到最新版面（同一分頁只重載一次避免迴圈）
-  let reloaded=false;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{
-    if(reloaded)return; reloaded=true;location.reload();
-  });
-  navigator.serviceWorker.register('sw.js?v=3',{updateViaCache:'none'})
-    .then(reg=>reg.update()).catch(()=>{});
+  navigator.serviceWorker.getRegistrations()
+    .then(regs=>Promise.all(regs.map(r=>r.unregister()))).catch(()=>{});
+  if(window.caches){
+    caches.keys().then(keys=>Promise.all(keys.map(k=>caches.delete(k)))).catch(()=>{});
+  }
 }
 </script>
 </body>
