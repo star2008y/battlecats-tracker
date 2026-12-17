@@ -5,7 +5,7 @@
 - PONOS 官網關卡頁探測與解析（含出現敵人 icon 編號）
 - PONOS 官網新敵人 icon 探測
 - PONOS 官方圖鑑（zukan）新能力
-- PONOS 官網新角禮包頁／禮包圖（轉蛋圖）
+- PONOS 官網新角禮包頁／禮包圖
 - PONOS 官網轉蛋獎池頁（稀有 R／招福 E，只探已知最高編號之後的新頁）
 - App Store 官方商店版本號
 
@@ -368,7 +368,7 @@ def clean_source(old, generic):
 
 
 def build_log(prev, items, fresh, versions, now):
-    """版本 Log：地區 -> 版本（16.0 起）-> 關卡/敵人/能力/轉蛋圖四區。
+    """版本 Log：地區 -> 版本（16.0 起）-> 關卡/敵人/能力/禮包圖四區。
     只保留官方頁面存在驗證得到的既有紀錄（來源標示改誠實），
     之後的新發現歸到當時版本累積保存、去重。"""
     log = (prev or {}).get("log") or {}
@@ -423,7 +423,7 @@ def build_log(prev, items, fresh, versions, now):
                     "source": clean_source(x.get("source"), "PONOS 官方圖鑑"),
                 })
             out["abilities"] = abilities
-            # 轉蛋圖：官網新角禮包圖
+            # 禮包圖：官網新角禮包圖
             gachas, seen = [], set()
             for x in sec.get("gachaImages", []):
                 if x.get("num") in seen:
@@ -435,7 +435,7 @@ def build_log(prev, items, fresh, versions, now):
                     "foundAt": x.get("foundAt") or now,
                     "url": f"{PONOS}purchase/img/ticket/img_intro_chara{x['num']}{suffix}.png",
                     "page": f"{PONOS}purchase/{'tw/' if region == 'tw' else ''}android/intro_chara{x['num']}.html",
-                    "note": "官網新角禮包圖；遊戲內轉蛋橫幅只在程式資料裡，官方網站抓不到",
+                    "note": "官網新角禮包圖",
                     "source": clean_source(x.get("source"), "PONOS 官網新角禮包頁探測"),
                 })
             out["gachaImages"] = gachas
@@ -484,7 +484,7 @@ def build_log(prev, items, fresh, versions, now):
                     "num": f["num"], "baseline": False, "foundAt": now,
                     "url": f"{PONOS}purchase/img/ticket/img_intro_chara{f['num']}{suffix}.png",
                     "page": f["url"],
-                    "note": "官網新角禮包圖；遊戲內轉蛋橫幅只在程式資料裡，官方網站抓不到",
+                    "note": "官網新角禮包圖",
                     "source": "PONOS 官網新角禮包頁探測新發現"})
         elif f["key"] == "zukan_icon":
             item = by_region_key.get((region, "zukan_icon"), {})

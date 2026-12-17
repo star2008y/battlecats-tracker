@@ -121,7 +121,7 @@ function abilitiesHtml(list){
 function gachaHtml(list){
   const items=list.filter(g=>matchQ(g.num));
   if(!items.length)return `<p class="muted">尚無紀錄</p>`;
-  return items.map(g=>`<figure class="figure gacha"><img loading="lazy" src="${esc(g.url)}" alt="轉蛋圖 ${esc(g.num)}" onerror="this.remove()">
+  return items.map(g=>`<figure class="figure gacha"><img loading="lazy" src="${esc(g.url)}" alt="禮包圖 ${esc(g.num)}" onerror="this.remove()">
     ${g.note?`<figcaption class="figure-caption small muted">${esc(g.note)}</figcaption>`:""}</figure>`).join("");
 }
 function section(title,body){
@@ -139,7 +139,7 @@ function versionHtml(reg,ver){
     ${section("新關卡",stagesHtml(v.stages||[]))}
     ${section("新敵人",enemiesHtml(v.enemies||[]))}
     ${section("新能力",abilitiesHtml(v.abilities||[]))}
-    ${section("轉蛋圖",gachaHtml(v.gachaImages||[]))}`+footerHtml();
+    ${section("禮包圖",gachaHtml(v.gachaImages||[]))}`+footerHtml();
 }
 function batchlogHtml(){
   const rows=[];
@@ -147,7 +147,7 @@ function batchlogHtml(){
     const n=(v.stages||[]).length+(v.enemies||[]).length+(v.abilities||[]).length+(v.gachaImages||[]).length;
     rows.push(`<div class="list-row"><div class="list-body">
       <span class="list-title">${REGIONS[reg].short} v${esc(v.version)}</span>
-      <span class="list-description muted">關卡 ${(v.stages||[]).length}・敵人 ${(v.enemies||[]).length}・能力 ${(v.abilities||[]).length}・轉蛋圖 ${(v.gachaImages||[]).length}（共 ${n}）</span>
+      <span class="list-description muted">關卡 ${(v.stages||[]).length}・敵人 ${(v.enemies||[]).length}・能力 ${(v.abilities||[]).length}・禮包圖 ${(v.gachaImages||[]).length}（共 ${n}）</span>
       </div><button class="btn btn-quiet btn-sm" onclick="go({page:'version',reg:'${reg}',ver:'${esc(v.version)}'})">查看</button></div>`);
   }
   const finds=(DATA.finds||[]).map(f=>`<div class="list-row"><div class="list-body">
