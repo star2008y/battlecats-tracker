@@ -199,15 +199,15 @@ function versionHtml(reg,ver){
     ${section("新敵人",enemiesHtml(v.enemies||[]))}
     ${section("新能力",abilitiesHtml(v.abilities||[]))}
     ${section("禮包圖",gachaHtml(v.gachaImages||[]))}
-    ${section("轉蛋圖",bannersHtml(v.gachaBanners||[]))}`+footerHtml();
+`+footerHtml();
 }
 function batchlogHtml(){
   const rows=[];
   for(const reg of Object.keys(REGIONS))for(const v of versionsOf(reg)){
-    const n=(v.stages||[]).length+(v.enemies||[]).length+(v.abilities||[]).length+(v.gachaImages||[]).length+dedupeBanners(v.gachaBanners).length;
+    const n=(v.stages||[]).length+(v.enemies||[]).length+(v.abilities||[]).length+(v.gachaImages||[]).length;
     rows.push(`<div class="list-row"><div class="list-body">
       <span class="list-title">${REGIONS[reg].short} v${esc(v.version)}</span>
-      <span class="list-description muted">關卡 ${(v.stages||[]).length}・敵人 ${(v.enemies||[]).length}・能力 ${(v.abilities||[]).length}・禮包圖 ${(v.gachaImages||[]).length}・轉蛋圖 ${dedupeBanners(v.gachaBanners).length}（共 ${n}）</span>
+      <span class="list-description muted">關卡 ${(v.stages||[]).length}・敵人 ${(v.enemies||[]).length}・能力 ${(v.abilities||[]).length}・禮包圖 ${(v.gachaImages||[]).length}（共 ${n}）</span>
       </div><button class="btn btn-quiet btn-sm" onclick="go({page:'version',reg:'${reg}',ver:'${esc(v.version)}'})">查看</button></div>`);
   }
   const finds=(DATA.finds||[]).map(f=>`<div class="list-row"><div class="list-body">
@@ -237,9 +237,7 @@ function poolRows(list,prefix,fallback){
       <span style="display:block">${p.new?'<span class="badge badge-danger">NEW</span> ':""}<span class="badge badge-outline">${prefix}${String(p.num).padStart(3,"0")}</span> ${esc(p.title||fallback)}</span>
       <span class="muted small" style="display:block">${fmtTime(p.foundAt)}</span></div>
       <a class="btn btn-quiet btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener">官方頁</a></div>`;
-    return p.banners&&p.banners.length
-      ? bannerBlock(p.banners[0],"轉蛋圖 "+prefix+p.num,text,"this.remove()")
-      : `<div style="display:block;width:100%;max-width:100%;margin:0 0 18px">${text}</div>`;
+    return `<div style="display:block;width:100%;max-width:100%;margin:0 0 18px">${text}</div>`;
   }).join("");
 }
 function bannerHtml(reg){
@@ -254,8 +252,7 @@ function poolsHtml(){
   const pools=DATA.gachaPools||{};
   const blocks=Object.keys(REGIONS).map(reg=>{
     const p=pools[reg]||{};
-    return section(REGIONS[reg].label+" 轉蛋圖",bannerHtml(reg))
-         + section(REGIONS[reg].label+" 稀有轉蛋池",poolRows(p.rare,"R","稀有轉蛋"))
+    return section(REGIONS[reg].label+" 稀有轉蛋池",poolRows(p.rare,"R","稀有轉蛋"))
          + section(REGIONS[reg].label+" 招福轉蛋池",poolRows(p.event,"E","招福轉蛋"));
   }).join("");
   return header()+`<div class="row"><button class="btn btn-quiet btn-sm" onclick="go({page:'home'})">← 首頁</button>
