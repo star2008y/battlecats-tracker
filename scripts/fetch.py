@@ -51,8 +51,28 @@ STAGE_PREFIXES = [
 # 編號有跳號的項目，從基準往前探測的範圍
 SCAN_AHEAD = 40
 
-# 版本紀錄每版只剩官方抓得到的四區
-LOG_CATS = ("stages", "enemies", "abilities", "gachaImages")
+# 版本紀錄每版只剩官方抓得到的五區
+LOG_CATS = ("stages", "enemies", "abilities", "gachaImages", "gachaBanners")
+
+# 已確認歸屬版本的轉蛋圖（稀有 R 頁內官方橫幅）。
+# JA 16.0 於 2026-11-09、16.1 於 2026-12-14 上線；R1083-R1088 頁面與
+# 橫幅 Last-Modified 同為 2026-11-06（16.0 批次），R1089-R1093 為
+# 2026-11-17 至 2026-12-09（16.0 上線後、16.1 上線前批次），
+# 故 R1089-R1093 歸 16.1。招福 E 最新 E055 為 2026-09-14，無 16.1 新增。
+VERSION_GACHA_BANNERS = {
+    ("jp", "16.1"): [
+        {"num": 1089, "title": "超選抜祭",
+         "url": PONOS + "gacha/img/series/chosenbatsu_2026_gacha02.png"},
+        {"num": 1090, "title": "極選抜祭",
+         "url": PONOS + "gacha/img/series/gokusenbatsu_2026_gacha02.png"},
+        {"num": 1091, "title": "ウルトラ4セレクション",
+         "url": PONOS + "gacha/img/series/ultra4_2026_gacha01.png"},
+        {"num": 1092, "title": "ミラクル4セレクション",
+         "url": PONOS + "gacha/img/series/miracle4_2026_gacha02.png"},
+        {"num": 1093, "title": "エクセレント4セレクション",
+         "url": PONOS + "gacha/img/series/excellent4_2026_gacha01.png"},
+    ],
+}
 
 
 def enemy_icon_url(num, region="jp"):
@@ -370,7 +390,7 @@ def clean_source(old, generic):
 
 
 def build_log(prev, items, fresh, versions, now):
-    """版本 Log：地區 -> 版本（16.0 起）-> 關卡/敵人/能力/禮包圖四區。
+    """版本 Log：地區 -> 版本（16.0 起）-> 關卡/敵人/能力/禮包圖/轉蛋圖五區。
     只保留官方頁面存在驗證得到的既有紀錄（來源標示改誠實），
     之後的新發現歸到當時版本累積保存、去重。"""
     log = (prev or {}).get("log") or {}
@@ -441,6 +461,23 @@ def build_log(prev, items, fresh, versions, now):
                     "source": clean_source(x.get("source"), "PONOS 官網新角禮包頁探測"),
                 })
             out["gachaImages"] = gachas
+            # 轉蛋圖：稀有 R 頁內官方橫幅，保留舊紀錄並補已確認歸屬
+            banners, seen = [], set()
+            seed = VERSION_GACHA_BANNERS.get((region, sec["version"]), [])
+            for x in list(sec.get("gachaBanners", [])) + seed:
+                if x.get("num") in seen or not x.get("url"):
+                    continue
+                seen.add(x["num"])
+                banners.append({
+                    "num": x["num"], "title": x.get("title"),
+                    "url": x["url"],
+                    "page": x.get("page") or
+                    f"{PONOS}gacha/rare/{'tw/' if region == 'tw' else ''}R{x['num']:03d}.html",
+                    "foundAt": x.get("foundAt") or now,
+                    "source": clean_source(x.get("source"),
+                                           "PONOS 官網稀有轉蛋頁橫幅圖"),
+                })
+            out["gachaBanners"] = sorted(banners, key=lambda x: x["num"])
             secs.append(out)
         cleaned[region] = secs
 
@@ -449,7 +486,12 @@ def build_log(prev, items, fresh, versions, now):
             if s["version"] == version:
                 return s
         s = {"version": version, "stages": [], "enemies": [],
-             "abilities": [], "gachaImages": []}
+             "abilities": [], "gachaImages": [], "gachaBanners": []}
+        for x in VERSION_GACHA_BANNERS.get((region, version), []):
+            s["gachaBanners"].append(dict(
+                x, page=f"{PONOS}gacha/rare/"
+                        f"{'tw/' if region == 'tw' else ''}R{x['num']:03d}.html",
+                foundAt=now, source="PONOS 官網稀有轉蛋頁橫幅圖"))
         cleaned[region].append(s)
         return s
 
@@ -488,6 +530,15 @@ def build_log(prev, items, fresh, versions, now):
                     "page": f["url"],
                     "note": "官網新角禮包圖",
                     "source": "PONOS 官網新角禮包頁探測新發現"})
+        elif f["key"] == "gacha_rare":
+            if not any(b["num"] == f["num"] for b in sec["gachaBanners"]):
+                title, banners = pool_info(f["url"])
+                for url in banners:
+                    sec["gachaBanners"].append({
+                        "num": f["num"], "title": title, "url": url,
+                        "page": f["url"], "foundAt": now,
+                        "source": "PONOS 官網稀有轉蛋頁橫幅圖新發現"})
+                sec["gachaBanners"].sort(key=lambda x: x["num"])
         elif f["key"] == "zukan_icon":
             item = by_region_key.get((region, "zukan_icon"), {})
             ab = (item.get("abilities") or {}).get(str(f["num"])) or f.get("ability") or {}
@@ -512,7 +563,8 @@ POOL_KEEP = 30
 def pool_info(url):
     """轉蛋池頁標題＋官方轉蛋橫幅圖。橫幅在稀有 R 頁內：
     img/series/{tw/}*_gacha*.png（960x480，如 legend_2020_gacha01_tw.png），
-    招福 E 頁沒有橫幅。舊頁標題只有「PONOS | …」等於沒填，title 回 None。"""
+    招福 E 頁沒有橫幅。E 頁 <title> 只有「PONOS」等於沒填，
+    真標題在 h1（如 E035 台版「春節 活動轉蛋」），title 抓不到就改抓 h1-h3。"""
     try:
         html = get_html(url)
     except Exception:
@@ -520,7 +572,10 @@ def pool_info(url):
     m = re.search(r"<title>(.*?)</title>", html, re.S | re.I)
     title = strip_tags(m.group(1)) if m else None
     if not title or title.upper().startswith("PONOS"):
-        title = None
+        h = re.search(r"<h[1-3][^>]*>(.*?)</h[1-3]>", html, re.S | re.I)
+        title = strip_tags(h.group(1)) if h else None
+        if title and title.upper().startswith("PONOS"):
+            title = None
     banners = []
     for src in re.findall(r'src=["\']([^"\']+)["\']', html):
         if "/img/series/" in src and "_gacha" in src:
@@ -567,13 +622,15 @@ def build_gacha_pools(prev, items, fresh, now):
                                    "foundAt": now, "new": True})
                     seen.add(f["num"])
             lst = sorted(lst, key=lambda x: -x["num"])[:POOL_KEEP]
-            missing = [x for x in lst if "banners" not in x]
+            # 標題沒抓到（舊版 E 頁只看 <title>）或缺橫幅欄位的回填
+            missing = [x for x in lst if "banners" not in x or not x.get("title")]
             if missing:
                 with concurrent.futures.ThreadPoolExecutor(8) as ex:
                     for x, (title, banners) in zip(
                             missing, ex.map(lambda x: pool_info(x["url"]), missing)):
-                        x["banners"] = banners
-                        if not x.get("title"):
+                        if "banners" not in x or banners:
+                            x["banners"] = banners
+                        if title:
                             x["title"] = title
             out[region][kind] = lst
     return out

@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T04:43:48.605935+00:00",
+ "updatedAt": "2026-12-17T04:45:18.270006+00:00",
  "versions": {
   "jp": {
    "version": "16.1.0",
@@ -10964,6 +10964,48 @@
       "note": "官網新角禮包圖",
       "source": "PONOS 官網探測"
      }
+    ],
+    "gachaBanners": [
+     {
+      "num": 1089,
+      "title": "超選抜祭",
+      "url": "https://ponosgames.com/information/appli/battlecats/gacha/img/series/chosenbatsu_2026_gacha02.png",
+      "page": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1089.html",
+      "foundAt": "2026-12-17T04:43:57.979479+00:00",
+      "source": "PONOS 官網稀有轉蛋頁橫幅圖"
+     },
+     {
+      "num": 1090,
+      "title": "極選抜祭",
+      "url": "https://ponosgames.com/information/appli/battlecats/gacha/img/series/gokusenbatsu_2026_gacha02.png",
+      "page": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1090.html",
+      "foundAt": "2026-12-17T04:43:57.979479+00:00",
+      "source": "PONOS 官網稀有轉蛋頁橫幅圖"
+     },
+     {
+      "num": 1091,
+      "title": "ウルトラ4セレクション",
+      "url": "https://ponosgames.com/information/appli/battlecats/gacha/img/series/ultra4_2026_gacha01.png",
+      "page": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1091.html",
+      "foundAt": "2026-12-17T04:43:57.979479+00:00",
+      "source": "PONOS 官網稀有轉蛋頁橫幅圖"
+     },
+     {
+      "num": 1092,
+      "title": "ミラクル4セレクション",
+      "url": "https://ponosgames.com/information/appli/battlecats/gacha/img/series/miracle4_2026_gacha02.png",
+      "page": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1092.html",
+      "foundAt": "2026-12-17T04:43:57.979479+00:00",
+      "source": "PONOS 官網稀有轉蛋頁橫幅圖"
+     },
+     {
+      "num": 1093,
+      "title": "エクセレント4セレクション",
+      "url": "https://ponosgames.com/information/appli/battlecats/gacha/img/series/excellent4_2026_gacha01.png",
+      "page": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1093.html",
+      "foundAt": "2026-12-17T04:43:57.979479+00:00",
+      "source": "PONOS 官網稀有轉蛋頁橫幅圖"
+     }
     ]
    },
    {
@@ -12795,7 +12837,8 @@
       "source": "PONOS 官網探測"
      }
     ],
-    "gachaImages": []
+    "gachaImages": [],
+    "gachaBanners": []
    }
   ],
   "tw": [
@@ -14604,7 +14647,8 @@
       "source": "PONOS 官網探測"
      }
     ],
-    "gachaImages": []
+    "gachaImages": [],
+    "gachaBanners": []
    }
   ]
  },
@@ -14925,7 +14969,7 @@
    "event": [
     {
      "num": 55,
-     "title": null,
+     "title": "ダウンロード記念！ スペシャルイベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E055.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -14933,7 +14977,7 @@
     },
     {
      "num": 54,
-     "title": null,
+     "title": "ハロウィンパーティ スペシャルイベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E054.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -14941,7 +14985,7 @@
     },
     {
      "num": 53,
-     "title": null,
+     "title": "ねこのなつやすみリバイバル編イベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E053.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -14949,7 +14993,7 @@
     },
     {
      "num": 52,
-     "title": null,
+     "title": "パックマンイベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E052.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -14957,7 +15001,7 @@
     },
     {
      "num": 51,
-     "title": null,
+     "title": "ねこのなつやすみパラダイス編イベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E051.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -14965,7 +15009,7 @@
     },
     {
      "num": 50,
-     "title": null,
+     "title": "悪魔のジューンブライド",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E050.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -14973,7 +15017,7 @@
     },
     {
      "num": 49,
-     "title": null,
+     "title": "にゃんこレンジャー イベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E049.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -14981,7 +15025,7 @@
     },
     {
      "num": 48,
-     "title": null,
+     "title": "ダウンロード記念！ スペシャルイベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E048.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -14989,7 +15033,7 @@
     },
     {
      "num": 47,
-     "title": null,
+     "title": "トキメキにゃんこ学園イベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E047.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -14997,7 +15041,7 @@
     },
     {
      "num": 46,
-     "title": null,
+     "title": "春節イベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E046.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15005,7 +15049,7 @@
     },
     {
      "num": 45,
-     "title": null,
+     "title": "にゃんこレンジャー イベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E045.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15013,7 +15057,7 @@
     },
     {
      "num": 44,
-     "title": null,
+     "title": "ハロウィンパーティ スペシャルイベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E044.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15021,7 +15065,7 @@
     },
     {
      "num": 42,
-     "title": null,
+     "title": "ダウンロード記念！ スペシャルイベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E042.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15029,7 +15073,7 @@
     },
     {
      "num": 41,
-     "title": null,
+     "title": "ねこのなつやすみパラダイス編イベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E041.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15037,7 +15081,7 @@
     },
     {
      "num": 40,
-     "title": null,
+     "title": "ねこのなつやすみサバイバル編イベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E040.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15045,7 +15089,7 @@
     },
     {
      "num": 39,
-     "title": null,
+     "title": "範馬刃牙イベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E039.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15053,7 +15097,7 @@
     },
     {
      "num": 38,
-     "title": null,
+     "title": "プレミアムフェア スペシャルイベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E038.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15061,7 +15105,7 @@
     },
     {
      "num": 37,
-     "title": null,
+     "title": "トキメキにゃんこ学園イベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E037.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15069,7 +15113,7 @@
     },
     {
      "num": 36,
-     "title": null,
+     "title": "春節イベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E036.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15077,7 +15121,7 @@
     },
     {
      "num": 34,
-     "title": null,
+     "title": "ハロウィンパーティ スペシャルイベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E034.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15085,7 +15129,7 @@
     },
     {
      "num": 33,
-     "title": null,
+     "title": "ビックリマンイベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E033.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15093,7 +15137,7 @@
     },
     {
      "num": 32,
-     "title": null,
+     "title": "ねこのなつやすみサバイバルイベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E032.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15101,7 +15145,7 @@
     },
     {
      "num": 31,
-     "title": null,
+     "title": "ねこのなつやすみイベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E031.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15109,7 +15153,7 @@
     },
     {
      "num": 29,
-     "title": null,
+     "title": "悪魔のジューンブライド",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E029.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15117,7 +15161,7 @@
     },
     {
      "num": 28,
-     "title": null,
+     "title": "春節イベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E028.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15125,7 +15169,7 @@
     },
     {
      "num": 27,
-     "title": null,
+     "title": "ネコメダル王の館",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E027.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15133,7 +15177,7 @@
     },
     {
      "num": 26,
-     "title": null,
+     "title": "ねこのなつやすみイベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E026.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15141,7 +15185,7 @@
     },
     {
      "num": 24,
-     "title": null,
+     "title": "悪魔のジューンブライド",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E024.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15149,7 +15193,7 @@
     },
     {
      "num": 23,
-     "title": null,
+     "title": "トキメキにゃんこ学園イベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E023.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15157,7 +15201,7 @@
     },
     {
      "num": 21,
-     "title": null,
+     "title": "10周年メモリアルイベントガチャ",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/E021.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15487,7 +15531,7 @@
    "event": [
     {
      "num": 55,
-     "title": null,
+     "title": "下載紀念！特別活動轉蛋",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E055.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15495,7 +15539,7 @@
     },
     {
      "num": 54,
-     "title": null,
+     "title": "萬聖節派對！ 特別★活動轉蛋",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E054.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15503,7 +15547,7 @@
     },
     {
      "num": 53,
-     "title": null,
+     "title": "貓咪的暑假我又回來了篇 活動轉蛋",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E053.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15511,7 +15555,7 @@
     },
     {
      "num": 52,
-     "title": null,
+     "title": "PAC-MAN活動轉蛋",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E052.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15519,7 +15563,7 @@
     },
     {
      "num": 51,
-     "title": null,
+     "title": "貓咪的暑假享樂天堂篇 活動轉蛋",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E051.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15527,7 +15571,7 @@
     },
     {
      "num": 50,
-     "title": null,
+     "title": "惡魔的完美新娘",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E050.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15535,7 +15579,7 @@
     },
     {
      "num": 48,
-     "title": null,
+     "title": "下載紀念！特別活動轉蛋",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E048.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15543,7 +15587,7 @@
     },
     {
      "num": 47,
-     "title": null,
+     "title": "心動時分貓咪學園",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E047.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15551,7 +15595,7 @@
     },
     {
      "num": 46,
-     "title": null,
+     "title": "春節活動轉蛋",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E046.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15559,7 +15603,7 @@
     },
     {
      "num": 45,
-     "title": null,
+     "title": "貓咪戰隊 活動轉蛋",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E045.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15567,7 +15611,7 @@
     },
     {
      "num": 44,
-     "title": null,
+     "title": "萬聖節派對！ 特別★活動轉蛋",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E044.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15575,7 +15619,7 @@
     },
     {
      "num": 43,
-     "title": null,
+     "title": "貓咪的暑假享樂天堂篇 活動轉蛋",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E043.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15583,7 +15627,7 @@
     },
     {
      "num": 42,
-     "title": null,
+     "title": "下載紀念！特別活動轉蛋",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E042.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15591,7 +15635,7 @@
     },
     {
      "num": 40,
-     "title": null,
+     "title": "貓咪的暑假野外求生篇 活動轉蛋",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E040.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15599,7 +15643,7 @@
     },
     {
      "num": 39,
-     "title": null,
+     "title": "範馬刃牙活動轉蛋",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E039.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15607,7 +15651,7 @@
     },
     {
      "num": 38,
-     "title": null,
+     "title": "貓咪購物節 特別★活動轉蛋",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E038.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15615,7 +15659,7 @@
     },
     {
      "num": 37,
-     "title": null,
+     "title": "心動時分貓咪學園",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E037.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15623,7 +15667,7 @@
     },
     {
      "num": 35,
-     "title": null,
+     "title": "春節 活動轉蛋",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E035.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15631,7 +15675,7 @@
     },
     {
      "num": 34,
-     "title": null,
+     "title": "萬聖節派對！ 特別★活動轉蛋",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E034.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15639,7 +15683,7 @@
     },
     {
      "num": 32,
-     "title": null,
+     "title": "貓咪的暑假野外求生活動轉蛋",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E032.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15647,7 +15691,7 @@
     },
     {
      "num": 31,
-     "title": null,
+     "title": "貓咪的暑假",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E031.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15655,7 +15699,7 @@
     },
     {
      "num": 30,
-     "title": null,
+     "title": "10週年大回顧活動轉蛋",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E030.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15663,7 +15707,7 @@
     },
     {
      "num": 29,
-     "title": null,
+     "title": "惡魔的完美新娘",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E029.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15671,7 +15715,7 @@
     },
     {
      "num": 26,
-     "title": null,
+     "title": "貓咪的暑假",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E026.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15679,7 +15723,7 @@
     },
     {
      "num": 25,
-     "title": null,
+     "title": "猜猜我是誰",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E025.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15687,7 +15731,7 @@
     },
     {
      "num": 24,
-     "title": null,
+     "title": "惡魔的完美新娘",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E024.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15695,7 +15739,7 @@
     },
     {
      "num": 23,
-     "title": null,
+     "title": "心動時分貓咪學園",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E023.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15703,7 +15747,7 @@
     },
     {
      "num": 22,
-     "title": null,
+     "title": "春節 活動轉蛋",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E022.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15711,7 +15755,7 @@
     },
     {
      "num": 20,
-     "title": null,
+     "title": "貓咪的暑假",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E020.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
@@ -15719,7 +15763,7 @@
     },
     {
      "num": 19,
-     "title": null,
+     "title": "惡魔的完美新娘",
      "url": "https://ponosgames.com/information/appli/battlecats/gacha/event/tw/E019.html",
      "foundAt": "2026-12-17T04:19:41.620778+00:00",
      "new": false,
