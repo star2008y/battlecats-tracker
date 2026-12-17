@@ -250,6 +250,17 @@ async function load(manual){
 load();
 setInterval(()=>{if(DATA)load();},5*60*1000);
 </script>
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
+<script>
+if('serviceWorker' in navigator){
+  // 新版 SW 接管時自動重載一次，確保看到最新版面（同一分頁只重載一次避免迴圈）
+  let reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(reloaded||sessionStorage.getItem('sw-reloaded'))return;
+    reloaded=true;sessionStorage.setItem('sw-reloaded','1');location.reload();
+  });
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})
+    .then(reg=>reg.update()).catch(()=>{});
+}
+</script>
 </body>
 </html>
