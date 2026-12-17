@@ -120,7 +120,6 @@ function homeHtml(){
       </div></button>`;
   }).join("");
   return header()+cards+`<div class="row">
-    <button class="btn btn-quiet" onclick="go({page:'pools'})">轉蛋池</button>
     <button class="btn btn-quiet" onclick="go({page:'batchlog'})">更新紀錄</button>
     <button class="btn btn-quiet" onclick="go({page:'watchers'})">監測項目</button></div>`+footerHtml();
 }
@@ -265,8 +264,7 @@ function render(keepFocus){
   const active=document.activeElement, sel=active&&active.selectionStart;
   $app.innerHTML = route.page==="region"?regionHtml(route.reg)
     : route.page==="version"?versionHtml(route.reg,route.ver)
-    : route.page==="pools"?poolsHtml()
-    : route.page==="batchlog"?batchlogHtml()
+        : route.page==="batchlog"?batchlogHtml()
     : route.page==="watchers"?watchersHtml()
     : homeHtml();
   if(keepFocus){const i=$app.querySelector("input[type=search]");if(i){i.focus();try{i.setSelectionRange(sel,sel)}catch(e){}}}
