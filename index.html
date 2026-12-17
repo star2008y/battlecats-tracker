@@ -22,10 +22,10 @@ body{margin:0}
 .entry{width:100%;text-align:left;cursor:pointer}
 .entry h2{margin:0;font-size:2rem;font-weight:900}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.enemy-grid{display:flex;flex-wrap:wrap;gap:10px}
-.enemy{display:flex;flex-direction:column;align-items:center;gap:2px;width:64px;text-align:center}
-.enemy img{width:52px;height:52px;object-fit:contain}
-.enemy .num{font-size:.78rem;opacity:.72}
+.enemy-grid{display:grid;grid-template-columns:repeat(var(--cols,10),1fr);gap:6px 4px;width:100%}
+.enemy{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;text-align:center}
+.enemy img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.enemy .num{font-size:clamp(.55rem,2.4vw,.78rem);opacity:.72;white-space:nowrap}
 .stage{border-top:1px solid color-mix(in srgb,currentColor 14%,transparent);padding:10px 0}
 .stage:first-of-type{border-top:none}
 details summary{cursor:pointer;font-weight:700}
@@ -52,6 +52,10 @@ function enemyImg(e){
   const alt=e.altUrl?e.altUrl.replace(/enemy_icon_\d+\.png/,"enemy_icon_"+num+".png"):"";
   const fallback=`<span class='badge badge-outline'>${esc(e.num)}</span>`;
   return `<span class="enemy"><img loading="lazy" src="${esc(main)}" alt="敵人 ${esc(e.num)}" onerror="if('${esc(alt)}'&&!this.dataset.alt){this.dataset.alt=1;this.src='${esc(alt)}'}else{this.outerHTML='${fallback}'}"><span class="num">#${esc(e.num)}</span></span>`;
+}
+function enemyGrid(items){
+  const cols=Math.max(1,Math.min(10,items.length));
+  return `<div class="enemy-grid" style="--cols:${cols}">${items.map(enemyImg).join("")}</div>`;
 }
 function versionsOf(reg){return (DATA.log&&DATA.log[reg])||[];}
 function watchersOf(reg){return (DATA.watchers||[]).filter(w=>w.region===reg);}
@@ -94,7 +98,7 @@ function stagesHtml(list){
       ${stages.map(st=>`<div class="stage"><strong>${esc(st.name)}</strong>
         <span class="muted small">統率力 ${esc(st.energy??"—")}・難度 ${esc(st.difficulty||"—")}</span>
         ${st.drop?`<div class="small muted">${esc(st.drop)}</div>`:""}
-        ${st.enemies&&st.enemies.length?`<div class="enemy-grid">${st.enemies.map(enemyImg).join("")}</div>`:""}
+        ${st.enemies&&st.enemies.length?enemyGrid(st.enemies):""}
       </div>`).join("")}
       ${s.url?`<p class="small"><a href="${esc(s.url)}" target="_blank" rel="noopener">官方關卡頁</a></p>`:""}
     </details>`;
@@ -103,7 +107,7 @@ function stagesHtml(list){
 function enemiesHtml(list){
   const items=list.filter(e=>matchQ("#"+e.num));
   if(!items.length)return `<p class="muted">尚無紀錄</p>`;
-  return `<div class="enemy-grid">${items.map(enemyImg).join("")}</div>`;
+  return enemyGrid(items);
 }
 function abilitiesHtml(list){
   const items=list.filter(a=>matchQ((a.name||"")+" "+a.num));
