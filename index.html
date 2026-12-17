@@ -137,11 +137,18 @@ function dedupeBanners(list){
   const seen=new Set();
   return (list||[]).filter(g=>g.url&&!seen.has(g.url)&&seen.add(g.url));
 }
+function bannerBlock(url,alt,caption,onerror){
+  return `<div style="display:block;width:100%;max-width:100%;margin:0 0 18px">
+    <img src="${esc(url)}" alt="${esc(alt)}" onerror="${onerror}"
+      style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:12px">
+    <div class="small muted" style="display:block;width:100%;max-width:100%;padding-top:8px;line-height:1.5">${caption}</div></div>`;
+}
 function bannersHtml(list){
   const items=dedupeBanners(list).filter(g=>matchQ("R"+g.num+" "+(g.title||"")));
   if(!items.length)return `<p class="muted">尚無紀錄</p>`;
-  return items.map(g=>`<figure class="figure banner"><img src="${esc(g.url)}" alt="轉蛋圖 R${esc(g.num)}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}">
-    <figcaption class="figure-caption small muted">R${String(g.num).padStart(3,"0")} ${esc(g.title||"稀有轉蛋")}${g.page?`・<a href="${esc(g.page)}" target="_blank" rel="noopener">官方獎池頁</a>`:""}</figcaption></figure>`).join("");
+  return items.map(g=>bannerBlock(g.url,"轉蛋圖 R"+g.num,
+    `R${String(g.num).padStart(3,"0")} ${esc(g.title||"稀有轉蛋")}${g.page?`・<a href="${esc(g.page)}" target="_blank" rel="noopener">官方獎池頁</a>`:""}`,
+    "if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}")).join("");
 }
 function section(title,body){
   return `<section class="card"><div class="card-header"><span class="card-title">${title}</span></div>
@@ -193,21 +200,22 @@ function watchersHtml(){
 function poolRows(list,prefix,fallback){
   if(!list||!list.length)return `<p class="muted">尚無紀錄</p>`;
   return list.map(p=>{
-    const text=`<div class="pool-text"><div>
-      <span class="list-title">${p.new?'<span class="badge badge-danger">NEW</span> ':""}<span class="badge badge-outline">${prefix}${String(p.num).padStart(3,"0")}</span> ${esc(p.title||fallback)}</span>
-      <span class="list-description muted small">${fmtTime(p.foundAt)}</span></div>
+    const text=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;max-width:100%"><div>
+      <span style="display:block">${p.new?'<span class="badge badge-danger">NEW</span> ':""}<span class="badge badge-outline">${prefix}${String(p.num).padStart(3,"0")}</span> ${esc(p.title||fallback)}</span>
+      <span class="muted small" style="display:block">${fmtTime(p.foundAt)}</span></div>
       <a class="btn btn-quiet btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener">官方頁</a></div>`;
     return p.banners&&p.banners.length
-      ? `<figure class="figure banner pool-item"><img src="${esc(p.banners[0])}" alt="轉蛋圖 ${prefix}${esc(p.num)}" onerror="this.remove()"><figcaption>${text}</figcaption></figure>`
-      : `<div class="pool-item">${text}</div>`;
+      ? bannerBlock(p.banners[0],"轉蛋圖 "+prefix+p.num,text,"this.remove()")
+      : `<div style="display:block;width:100%;max-width:100%;margin:0 0 18px">${text}</div>`;
   }).join("");
 }
 function bannerHtml(reg){
   const rare=((DATA.gachaPools||{})[reg]||{}).rare||[];
   const latest=rare.find(p=>p.banners&&p.banners.length);
   if(!latest)return `<p class="muted">尚無紀錄</p>`;
-  return latest.banners.map(u=>`<figure class="figure banner"><img src="${esc(u)}" alt="轉蛋圖 R${esc(latest.num)}" onerror="this.remove()">
-    <figcaption class="figure-caption small muted">最新 R${String(latest.num).padStart(3,"0")} ${esc(latest.title||"稀有轉蛋")}・<a href="${esc(latest.url)}" target="_blank" rel="noopener">官方獎池頁</a></figcaption></figure>`).join("");
+  return latest.banners.map(u=>bannerBlock(u,"轉蛋圖 R"+latest.num,
+    `最新 R${String(latest.num).padStart(3,"0")} ${esc(latest.title||"稀有轉蛋")}・<a href="${esc(latest.url)}" target="_blank" rel="noopener">官方獎池頁</a>`,
+    "this.remove()")).join("");
 }
 function poolsHtml(){
   const pools=DATA.gachaPools||{};
