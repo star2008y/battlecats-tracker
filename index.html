@@ -262,10 +262,12 @@ setInterval(()=>{if(DATA)load();},5*60*1000);
 // 舊 service worker 快取卡死：不再註冊，清掉既有註冊與全部快取。
 // sw.js 已換自毀版，舊註冊更新時也會自己清掉並強制重載。
 if('serviceWorker' in navigator){
+  // 只清貓戰自己的註冊與快取，不要動同網域其他站（個人頁面／星期五／杖劍工具）
+  const keepCache=k=>/^(personal-page|friday-bot|swordxstaff-tool)-/.test(k);
   navigator.serviceWorker.getRegistrations()
-    .then(regs=>Promise.all(regs.map(r=>r.unregister()))).catch(()=>{});
+    .then(regs=>Promise.all(regs.filter(r=>new URL(r.scope).pathname.startsWith('/battlecats-tracker/')).map(r=>r.unregister()))).catch(()=>{});
   if(window.caches){
-    caches.keys().then(keys=>Promise.all(keys.map(k=>caches.delete(k)))).catch(()=>{});
+    caches.keys().then(keys=>Promise.all(keys.filter(k=>!keepCache(k)).map(k=>caches.delete(k)))).catch(()=>{});
   }
 }
 </script>
