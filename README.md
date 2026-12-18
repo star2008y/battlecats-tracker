@@ -1,5 +1,8 @@
 # 貓戰活動追蹤
 
+網站：https://xing-922.github.io/battlecats-tracker/
+開發者主頁：https://xing-922.github.io/
+
 《貓咪大戰爭》台版／日版追蹤，**只抓官方網站抓得到的**：
 PONOS 官網新關卡頁（解析出關卡內容與出現敵人）、新敵人 icon、
 官方圖鑑新能力、官網新角禮包圖，加上 App Store 官方版本號。
