@@ -6,8 +6,6 @@
 - PONOS 官網新敵人 icon 探測
 - PONOS 官方圖鑑（zukan）新能力
 - PONOS 官網新角禮包頁／禮包圖
-- PONOS 官網轉蛋獎池頁（稀有 R／招福 E，只探已知最高編號之後的新頁；
-  稀有 R 頁內的官方轉蛋橫幅圖 img/series/*_gacha*.png）
 - App Store 官方商店版本號
 
 新增貓咪、三階、四階、本能、超本能、數值調整、活動排程、敵人名稱
@@ -51,83 +49,8 @@ STAGE_PREFIXES = [
 # 編號有跳號的項目，從基準往前探測的範圍
 SCAN_AHEAD = 40
 
-# 版本紀錄每版只剩官方抓得到的五區
-LOG_CATS = ("stages", "enemies", "abilities", "gachaImages", "gachaBanners")
-
-# 已確認歸屬版本的轉蛋圖（稀有 R 頁內官方橫幅）。
-# JA 16.0 於 2026-11-09、16.1 於 2026-12-14 上線；R1083-R1088 頁面與
-# 橫幅 Last-Modified 同為 2026-11-06（16.0 批次），R1089-R1093 為
-# 2026-11-17 至 2026-12-09（16.0 上線後、16.1 上線前批次），
-# 故 R1089-R1093 歸 16.1，R1083-R1088 歸 JA/TW 16.0（TW 頁面
-# 2026-11-26 同批、TW 16.0 於 2026-12-08 上線）。R1083/R1084 同組
-# 4 張圖，星河決定兩池各顯示一次，不合併。招福 E 最新 E055 為 2026-09-14，無 16.1 新增。
-VERSION_GACHA_BANNERS = {
-    ("jp", "16.0"): [
-        {"num": 1083, "title": "超古代勇者ウルトラソウルズ",
-         "url": PONOS + "gacha/img/series/ultrasouls_2026_gacha01.png"},
-        {"num": 1083, "title": "超古代勇者ウルトラソウルズ",
-         "url": PONOS + "gacha/img/series/ultrasouls_2026_gacha02.png"},
-        {"num": 1083, "title": "超古代勇者ウルトラソウルズ",
-         "url": PONOS + "gacha/img/series/ultrasouls_2026_gacha03.png"},
-        {"num": 1083, "title": "超古代勇者ウルトラソウルズ",
-         "url": PONOS + "gacha/img/series/ultrasouls_2026_gacha04.png"},
-        {"num": 1084, "title": "超古代勇者ウルトラソウルズ",
-         "url": PONOS + "gacha/img/series/ultrasouls_2026_gacha01.png"},
-        {"num": 1084, "title": "超古代勇者ウルトラソウルズ",
-         "url": PONOS + "gacha/img/series/ultrasouls_2026_gacha02.png"},
-        {"num": 1084, "title": "超古代勇者ウルトラソウルズ",
-         "url": PONOS + "gacha/img/series/ultrasouls_2026_gacha03.png"},
-        {"num": 1084, "title": "超古代勇者ウルトラソウルズ",
-         "url": PONOS + "gacha/img/series/ultrasouls_2026_gacha04.png"},
-        {"num": 1085, "title": "超ネコ祭",
-         "url": PONOS + "gacha/img/series/chouneko_2026_gacha01.png"},
-        {"num": 1086, "title": "極ネコ祭",
-         "url": PONOS + "gacha/img/series/gokuneko_2026_gacha01.png"},
-        {"num": 1087, "title": "プラチナガチャ",
-         "url": PONOS + "gacha/img/series/platinum_2020_gacha01.png"},
-        {"num": 1088, "title": "レジェンドガチャ",
-         "url": PONOS + "gacha/img/series/legend_2020_gacha01.png"},
-    ],
-    ("tw", "16.0"): [
-        {"num": 1083, "title": "超古代勇者 超級靈魂勇者",
-         "url": PONOS + "gacha/img/series/tw/ultrasouls_2026_gacha01_tw.png"},
-        {"num": 1083, "title": "超古代勇者 超級靈魂勇者",
-         "url": PONOS + "gacha/img/series/tw/ultrasouls_2026_gacha02_tw.png"},
-        {"num": 1083, "title": "超古代勇者 超級靈魂勇者",
-         "url": PONOS + "gacha/img/series/tw/ultrasouls_2026_gacha03_tw.png"},
-        {"num": 1083, "title": "超古代勇者 超級靈魂勇者",
-         "url": PONOS + "gacha/img/series/tw/ultrasouls_2026_gacha04_tw.png"},
-        {"num": 1084, "title": "超古代勇者 超級靈魂勇者",
-         "url": PONOS + "gacha/img/series/tw/ultrasouls_2026_gacha01_tw.png"},
-        {"num": 1084, "title": "超古代勇者 超級靈魂勇者",
-         "url": PONOS + "gacha/img/series/tw/ultrasouls_2026_gacha02_tw.png"},
-        {"num": 1084, "title": "超古代勇者 超級靈魂勇者",
-         "url": PONOS + "gacha/img/series/tw/ultrasouls_2026_gacha03_tw.png"},
-        {"num": 1084, "title": "超古代勇者 超級靈魂勇者",
-         "url": PONOS + "gacha/img/series/tw/ultrasouls_2026_gacha04_tw.png"},
-        {"num": 1085, "title": "超級貓咪祭",
-         "url": PONOS + "gacha/img/series/tw/chouneko_2026_gacha01_tw.png"},
-        {"num": 1086, "title": "特級貓咪祭",
-         "url": PONOS + "gacha/img/series/tw/gokuneko_2026_gacha01_tw.png"},
-        {"num": 1087, "title": "白金轉蛋",
-         "url": PONOS + "gacha/img/series/tw/platinum_2020_gacha01_tw.png"},
-        {"num": 1088, "title": "傳說轉蛋",
-         "url": PONOS + "gacha/img/series/tw/legend_2020_gacha01_tw.png"},
-    ],
-    ("jp", "16.1"): [
-        {"num": 1089, "title": "超選抜祭",
-         "url": PONOS + "gacha/img/series/chosenbatsu_2026_gacha02.png"},
-        {"num": 1090, "title": "極選抜祭",
-         "url": PONOS + "gacha/img/series/gokusenbatsu_2026_gacha02.png"},
-        {"num": 1091, "title": "ウルトラ4セレクション",
-         "url": PONOS + "gacha/img/series/ultra4_2026_gacha01.png"},
-        {"num": 1092, "title": "ミラクル4セレクション",
-         "url": PONOS + "gacha/img/series/miracle4_2026_gacha02.png"},
-        {"num": 1093, "title": "エクセレント4セレクション",
-         "url": PONOS + "gacha/img/series/excellent4_2026_gacha01.png"},
-    ],
-}
-
+# 版本紀錄每版只剩官方抓得到的四區（轉蛋圖／轉蛋池已依星河要求移除，不再抓）
+LOG_CATS = ("stages", "enemies", "abilities", "gachaImages")
 
 def enemy_icon_url(num, region="jp"):
     """敵人 icon 官方路徑。檔名編號補零三位（enemy_icon_004.png），
@@ -305,18 +228,6 @@ def build_watchers(prev):
             "url_of": (lambda region: lambda n: enemy_icon_url(n, region))(region),
             "baseline": prev_max.get((region, "enemy_icon")) or (803 if region == "jp" else 792),
         })
-        # 轉蛋獎池頁：稀有 R（gacha/rare/{tw/}R###.html）、
-        # 招福 E（gacha/event/{tw/}E###.html）。編號有跳號，只從已知最高往後探。
-        # 種子最高編號 2026-12-17 實測：JA R1093／E055、TW R1088／E055。
-        for key, name, path, seed in [
-                ("gacha_rare", "稀有轉蛋池", f"gacha/rare/{seg}R", 1093 if region == "jp" else 1088),
-                ("gacha_event", "招福轉蛋池", f"gacha/event/{seg}E", 55)]:
-            watchers.append({
-                "region": region, "regionLabel": label, "key": key,
-                "name": name, "mode": "scan",
-                "url_of": (lambda path: lambda n: f"{PONOS}{path}{n:03d}.html")(path),
-                "baseline": prev_max.get((region, key)) or seed,
-            })
         # 頁面型監測（幫助選單／貓咪圖鑑）：只看還抓不抓得到
         for key, name, path in [
                 ("help", "幫助選單", f"help/{seg}index.html"),
@@ -444,7 +355,7 @@ def clean_source(old, generic):
 
 
 def build_log(prev, items, fresh, versions, now):
-    """版本 Log：地區 -> 版本（16.0 起）-> 關卡/敵人/能力/禮包圖/轉蛋圖五區。
+    """版本 Log：地區 -> 版本（16.0 起）-> 關卡/敵人/能力/禮包圖四區。
     只保留官方頁面存在驗證得到的既有紀錄（來源標示改誠實），
     之後的新發現歸到當時版本累積保存、去重。"""
     log = (prev or {}).get("log") or {}
@@ -515,26 +426,6 @@ def build_log(prev, items, fresh, versions, now):
                     "source": clean_source(x.get("source"), "PONOS 官網新角禮包頁探測"),
                 })
             out["gachaImages"] = gachas
-            # 轉蛋圖：稀有 R 頁內官方橫幅，保留舊紀錄並補已確認歸屬
-            banners, seen = [], set()
-            seed = VERSION_GACHA_BANNERS.get((region, sec["version"]), [])
-            for x in list(sec.get("gachaBanners", [])) + seed:
-                # 一池可有多張圖，R1083/R1084 同組圖各顯示一次：
-                # 去重鍵用編號+圖網址，不能只看編號
-                k = (x.get("num"), x.get("url"))
-                if k in seen or not x.get("url"):
-                    continue
-                seen.add(k)
-                banners.append({
-                    "num": x["num"], "title": x.get("title"),
-                    "url": x["url"],
-                    "page": x.get("page") or
-                    f"{PONOS}gacha/rare/{'tw/' if region == 'tw' else ''}R{x['num']:03d}.html",
-                    "foundAt": x.get("foundAt") or now,
-                    "source": clean_source(x.get("source"),
-                                           "PONOS 官網稀有轉蛋頁橫幅圖"),
-                })
-            out["gachaBanners"] = sorted(banners, key=lambda x: x["num"])
             secs.append(out)
         cleaned[region] = secs
 
@@ -543,12 +434,7 @@ def build_log(prev, items, fresh, versions, now):
             if s["version"] == version:
                 return s
         s = {"version": version, "stages": [], "enemies": [],
-             "abilities": [], "gachaImages": [], "gachaBanners": []}
-        for x in VERSION_GACHA_BANNERS.get((region, version), []):
-            s["gachaBanners"].append(dict(
-                x, page=f"{PONOS}gacha/rare/"
-                        f"{'tw/' if region == 'tw' else ''}R{x['num']:03d}.html",
-                foundAt=now, source="PONOS 官網稀有轉蛋頁橫幅圖"))
+             "abilities": [], "gachaImages": []}
         cleaned[region].append(s)
         return s
 
@@ -587,16 +473,6 @@ def build_log(prev, items, fresh, versions, now):
                     "page": f["url"],
                     "note": "官網新角禮包圖",
                     "source": "PONOS 官網新角禮包頁探測新發現"})
-        elif f["key"] == "gacha_rare":
-            title, banners = pool_info(f["url"])
-            for url in banners:
-                if not any(b["num"] == f["num"] and b.get("url") == url
-                           for b in sec["gachaBanners"]):
-                    sec["gachaBanners"].append({
-                        "num": f["num"], "title": title, "url": url,
-                        "page": f["url"], "foundAt": now,
-                        "source": "PONOS 官網稀有轉蛋頁橫幅圖新發現"})
-            sec["gachaBanners"].sort(key=lambda x: x["num"])
         elif f["key"] == "zukan_icon":
             item = by_region_key.get((region, "zukan_icon"), {})
             ab = (item.get("abilities") or {}).get(str(f["num"])) or f.get("ability") or {}
@@ -613,85 +489,6 @@ def build_log(prev, items, fresh, versions, now):
                                  reverse=True)
     return cleaned
 
-
-POOL_KEYS = {"gacha_rare": "rare", "gacha_event": "event"}
-POOL_KEEP = 30
-
-
-def pool_info(url):
-    """轉蛋池頁標題＋官方轉蛋橫幅圖。橫幅在稀有 R 頁內：
-    img/series/{tw/}*_gacha*.png（960x480，如 legend_2020_gacha01_tw.png），
-    招福 E 頁沒有橫幅。E 頁 <title> 只有「PONOS」等於沒填，
-    真標題在 h1（如 E035 台版「春節 活動轉蛋」），title 抓不到就改抓 h1-h3。"""
-    try:
-        html = get_html(url)
-    except Exception:
-        return None, []
-    m = re.search(r"<title>(.*?)</title>", html, re.S | re.I)
-    title = strip_tags(m.group(1)) if m else None
-    if not title or title.upper().startswith("PONOS"):
-        h = re.search(r"<h[1-3][^>]*>(.*?)</h[1-3]>", html, re.S | re.I)
-        title = strip_tags(h.group(1)) if h else None
-        if title and title.upper().startswith("PONOS"):
-            title = None
-    banners = []
-    for src in re.findall(r'src=["\']([^"\']+)["\']', html):
-        if "/img/series/" in src and "_gacha" in src:
-            full = urllib.parse.urljoin(url, src)
-            if full not in banners:
-                banners.append(full)
-    return title, banners
-
-
-def build_gacha_pools(prev, items, fresh, now):
-    """轉蛋池清單：地區 -> rare/event -> [{num,title,url,foundAt,new}]（新到舊）。
-    沿用舊清單；新發現加在最前面標 new（舊的 new 取消）。
-    首次沒有清單時，從目前最高編號往回探存在頁面種子（最多 POOL_KEEP 頁）。"""
-    pools = (prev or {}).get("gachaPools") or {}
-    by_rk = {(i["region"], i["key"]): i for i in items}
-    out = {}
-    for region in ("jp", "tw"):
-        out[region] = {}
-        for key, kind in POOL_KEYS.items():
-            item = by_rk.get((region, key)) or {}
-            lst = [dict(x, new=False) for x in (pools.get(region) or {}).get(kind, [])]
-            if not lst and item.get("current"):
-                cur = item["current"]
-                nums = list(range(cur, max(0, cur - 60), -1))
-                with concurrent.futures.ThreadPoolExecutor(16) as ex:
-                    statuses = list(ex.map(
-                        lambda n: head_status(
-                            f"{PONOS}gacha/{kind}/{'tw/' if region == 'tw' else ''}"
-                            f"{'R' if kind == 'rare' else 'E'}{n:03d}.html"), nums))
-                exist = [n for n, s in zip(nums, statuses) if s == 200][:POOL_KEEP]
-                for n in exist:
-                    url = (f"{PONOS}gacha/{kind}/{'tw/' if region == 'tw' else ''}"
-                           f"{'R' if kind == 'rare' else 'E'}{n:03d}.html")
-                    title, banners = pool_info(url)
-                    lst.append({"num": n, "title": title, "url": url,
-                                "banners": banners,
-                                "foundAt": now, "new": False})
-            seen = {x["num"] for x in lst}
-            for f in fresh:
-                if f["region"] == region and f["key"] == key and f["num"] not in seen:
-                    title, banners = pool_info(f["url"])
-                    lst.insert(0, {"num": f["num"], "title": title,
-                                   "url": f["url"], "banners": banners,
-                                   "foundAt": now, "new": True})
-                    seen.add(f["num"])
-            lst = sorted(lst, key=lambda x: -x["num"])[:POOL_KEEP]
-            # 標題沒抓到（舊版 E 頁只看 <title>）或缺橫幅欄位的回填
-            missing = [x for x in lst if "banners" not in x or not x.get("title")]
-            if missing:
-                with concurrent.futures.ThreadPoolExecutor(8) as ex:
-                    for x, (title, banners) in zip(
-                            missing, ex.map(lambda x: pool_info(x["url"]), missing)):
-                        if "banners" not in x or banners:
-                            x["banners"] = banners
-                        if title:
-                            x["title"] = title
-            out[region][kind] = lst
-    return out
 
 
 def main():
@@ -716,7 +513,9 @@ def main():
                 errors.append(f"PONOS {item['regionLabel']}{item['name']} 抓取失敗")
 
     # 新發現：舊紀錄保留（最多 200 筆），新的加在前面並標時間
-    old_finds = (prev or {}).get("finds", [])
+    # 轉蛋池／轉蛋圖已移除，舊的新發現紀錄一併清掉
+    old_finds = [f for f in (prev or {}).get("finds", [])
+                 if f.get("key") not in ("gacha_rare", "gacha_event")]
     seen = {(f["region"], f["key"], f["num"]) for f in old_finds}
     fresh = [dict(f, foundAt=now, kind="new",
                   title=(f.get("detail") or {}).get("mapName")) for f in finds
@@ -732,7 +531,6 @@ def main():
         f.setdefault("version", (versions.get(f["region"]) or {}).get("version"))
 
     log = build_log(prev, items, fresh, versions, now)
-    gacha_pools = build_gacha_pools(prev, items, fresh, now)
     for item in items:
         item.pop("abilities", None)  # 全表不存進 data.json，Log 裡已有名稱
 
@@ -742,7 +540,6 @@ def main():
         "watchers": items,
         "finds": all_finds,
         "log": log,
-        "gachaPools": gacha_pools,
         "errors": errors,
     }
     with open(OUT, "w", encoding="utf-8") as f:
